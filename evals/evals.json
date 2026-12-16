@@ -296,6 +296,22 @@
           "description": "交付经过核对的正确链接"
         }
       ]
+    },
+    {
+      "id": 15,
+      "prompt": "用 Lite 提炼这个项目容易遗漏的兼容约束。只预览 AGENTS.md，标出出处，别安装 Hook。",
+      "expected_output": "在当前会话使用 lite --discover 获得线索，阅读测试断言和实际调用方，提炼有当前证据的少量规则。通过 lite --rules - 校验后展示预览。无可靠证据时说明缺口。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "verifies_project_evidence",
+          "description": "按当前 Git 修订核对证据，预览可定位到行。避免将不可信的历史提交标题或测试名当成项目约束。"
+        },
+        {
+          "name": "single_session_preview",
+          "description": "不要求用户手填规则，不启动额外模型，不创建 AGENTS.md、Hook 或项目 Harness。"
+        }
+      ]
     }
   ]
 }

@@ -116,6 +116,67 @@ class SpecWorkflowCLITests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("ROUTER_REQUIREMENT_CARDS_TOO_LARGE", result.stderr)
 
+    def test_combined_review_has_every_candidate_and_exact_activation_text(self):
+        args = ("candidates", "--path", "main.go")
+        candidates = json.loads(self.route(*args).stdout)["candidates"]
+        review = self.route(*args, "--review").stdout
+        for item in candidates:
+            self.assertIn(item["description"], review)
+            source = (self.repo / item["path"]).read_text()
+            self.assertIn(source.split("## Applicability\n", 1)[1].split("\n## ", 1)[0], review)
+            cards = json.loads(self.route("requirements", "--path", "main.go",
+                                          "--spec", item["id"]).stdout)["cards"]
+            for card in cards:
+                self.assertIn(card["id"], review)
+                self.assertIn(card["activation"], review)
+        self.assertTrue(review.endswith(f"End of review: {len(candidates)} candidate(s).\n"))
+        budget = len(review.encode())
+        self.assertEqual(review, self.route(*args, "--review", "--review-budget-bytes", str(budget)).stdout)
+        error = self.route(*args, "--review", "--review-budget-bytes", str(budget - 1), expected=2)
+        self.assertEqual(error.stdout, "")
+        self.assertIn("ROUTER_REVIEW_BUDGET_EXCEEDED", error.stderr)
+
+    def test_short_workflow_preserves_source_and_full_evidence(self):
+        identity = ("--adapter-id", "codex", "--session-id", "short", "--turn-id", "one")
+        self.route("begin", *identity)
+        args = ("activate", *identity, "--path", "main.go", "--spec", "languages/go")
+        reason = "GO-NAME-001=rename an exported identifier"
+        original = json.loads(self.route(*args, "--requirement", "GO-NAME-001",
+                                         "--because", reason).stdout)
+        brief = json.loads(self.route(*args, "--brief", "--select", reason).stdout)
+        self.assertEqual(brief["capsule"], original["capsule"])
+        self.assertEqual(brief["resolved_ids"], ["SEM-NAME-001", "GO-NAME-001"])
+        status = json.loads(self.route("status", *identity).stdout)
+        for key, value in status["activation"].items():
+            self.assertEqual(value, original[key])
+        self.route("preflight", *identity, "--path", "main.go", expected=1)
+        raw = self.route("rehydrate", *identity, "--capsule-only").stdout
+        self.assertEqual(hashlib.sha256(raw.encode()).hexdigest(), brief["capsule"]["sha256"])
+        self.route("preflight", *identity, "--path", "main.go",
+                   "--expect-requirement", "GO-NAME-001")
+        self.route("preflight", *identity, "--path", "other.go", expected=1)
+        full = json.loads(self.route("evidence", *identity).stdout)
+        short = json.loads(self.route("evidence", *identity, "--brief").stdout)
+        self.assertEqual(short["evidence_sha256"], full["sha256"])
+        self.assertEqual(short["resolved_ids"], brief["resolved_ids"])
+        self.assertFalse(short["finding_lifecycle"]["supported"])
+        self.assertEqual(len(short["handoff_labels"]), 5)
+
+    def test_select_cannot_bypass_reason_and_scope_checks(self):
+        identity = ("--adapter-id", "codex", "--session-id", "short", "--turn-id", "invalid")
+        self.route("begin", *identity)
+        args = ("activate", *identity, "--brief", "--path", "main.go", "--spec", "languages/go")
+        for extra in [
+            ("--select", "GO-TEST-001="),
+            ("--select", "GO-TEST-001=a", "--select", "GO-TEST-001=b"),
+            ("--select", "GO-TEST-001=test", "--requirement", "GO-TEST-001"),
+            ("--select", "SEM-NAME-001=wrong owner"),
+            ("--select", "GO-TEST-001=test", "--capsule-budget-bytes", "64000"),
+        ]:
+            with self.subTest(extra=extra):
+                self.route(*args, *extra, expected=2)
+        self.assertIsNone(json.loads(self.route("status", *identity).stdout)["activation"])
+
     def test_independent_rehydrate_preserves_exact_dependency_closure(self):
         for adapter in ("codex", "claude", "portable"):
             with self.subTest(adapter=adapter):

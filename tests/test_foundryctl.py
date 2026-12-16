@@ -32,6 +32,53 @@ from tests.spec_git_fixture import (  # noqa: E402
 )
 
 
+class LiteGuidanceTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name)
+
+    def test_preview_and_apply_only_create_project_guidance(self):
+        command = [sys.executable, "-B", str(FOUNDRYCTL), "--repo", str(self.repo), "lite"]
+        preview = subprocess.check_output(command)
+        self.assertEqual(list(self.repo.iterdir()), [])
+        self.assertNotIn(b"go test", preview)
+        self.assertEqual(subprocess.check_output([*command, "--apply"]), preview)
+        target = self.repo / "AGENTS.md"
+        self.assertEqual(list(self.repo.iterdir()), [target])
+        self.assertEqual(target.read_bytes(), preview)
+        self.assertLess(len(preview), 512)
+
+    def test_go_advice_is_local_to_module_or_workspace_root(self):
+        for marker in ("go.mod", "go.work"):
+            with self.subTest(marker=marker):
+                (self.repo / marker).touch()
+                text = foundryctl.lite_guidance(self.repo, apply=False)
+                self.assertIn("go test -vet=all ./...", text)
+                self.assertLess(len(text.encode()), 768)
+                (self.repo / marker).unlink()
+
+    def test_existing_files_are_never_replaced(self):
+        for path in ("AGENTS.md", "AGENTS.override.md", ".codex/hooks.json", foundryctl.HARNESS_MANIFEST):
+            with self.subTest(path=path):
+                marker = self.repo / path
+                marker.parent.mkdir(parents=True, exist_ok=True)
+                marker.write_text("local")
+                self.assertTrue(foundryctl.lite_guidance(self.repo, apply=False))
+                with self.assertRaises(foundryctl.FoundryctlError):
+                    foundryctl.lite_guidance(self.repo, apply=True)
+                self.assertEqual(marker.read_text(), "local")
+                marker.unlink()
+                self.assertFalse((self.repo / "AGENTS.md").exists())
+
+    def test_dangling_link_is_never_followed(self):
+        target = self.repo / "outside"
+        (self.repo / "AGENTS.md").symlink_to(target)
+        with self.assertRaises(foundryctl.FoundryctlError):
+            foundryctl.lite_guidance(self.repo, apply=True)
+        self.assertFalse(target.exists())
+
+
 class FoundryctlTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
@@ -670,7 +717,7 @@ class FoundryctlTestCase(unittest.TestCase):
         )
         self.assertEqual(
             manifest["adapters"],
-            [{"id": "codex", "version": "2.4.5", "enforcement": "native"}],
+            [{"id": "codex", "version": "2.5.0", "enforcement": "native"}],
         )
         self.assertEqual(
             manifest["governance"],
@@ -680,7 +727,7 @@ class FoundryctlTestCase(unittest.TestCase):
             manifest["instruction_files"],
             foundryctl.instruction_files_for_versions(
                 foundryctl.CORE_HARNESS_VERSION,
-                (("codex", "2.4.5"),),
+                (("codex", "2.5.0"),),
             ),
         )
         self.assertEqual(
@@ -1047,7 +1094,7 @@ class FoundryctlTestCase(unittest.TestCase):
             "--apply",
         )
         migrated = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual(migrated["core"]["version"], "1.6.3")
+        self.assertEqual(migrated["core"]["version"], "1.8.0")
         self.assertEqual(
             next(
                 adapter["version"]
@@ -1059,7 +1106,7 @@ class FoundryctlTestCase(unittest.TestCase):
         self.assertEqual(
             [item["id"] for item in migrated["applied_migrations"]],
             [
-                "core-1.5.1-to-1.6.3",
+                "core-1.5.1-to-1.8.0",
                 "adapter-portable-1.3.0-to-1.3.4",
                 f"distribution-0.8.8-to-{foundryctl.REPO_FOUNDRY_VERSION}",
             ],
@@ -1240,7 +1287,7 @@ class FoundryctlTestCase(unittest.TestCase):
         self.assertEqual(migrated["schema_version"], 3)
         self.assertEqual(
             migrated["adapters"],
-            [{"id": "codex", "version": "2.4.5", "enforcement": "native"}],
+            [{"id": "codex", "version": "2.5.0", "enforcement": "native"}],
         )
         self.assertEqual(
             migrated["governance"],
@@ -1373,7 +1420,7 @@ class FoundryctlTestCase(unittest.TestCase):
             migrated["core"]["version"],
             foundryctl.CORE_HARNESS_VERSION,
         )
-        self.assertEqual(migrated["adapters"][0]["version"], "2.4.5")
+        self.assertEqual(migrated["adapters"][0]["version"], "2.5.0")
         self.assertEqual(
             migrated["governance"],
             {"policy_schema": 1, "profile": "strict"},
@@ -1383,7 +1430,7 @@ class FoundryctlTestCase(unittest.TestCase):
             [
                 "components-add-engineering-design",
                 f"core-1.0.0-to-{foundryctl.CORE_HARNESS_VERSION}",
-                "adapter-codex-2.0.0-to-2.4.5",
+                "adapter-codex-2.0.0-to-2.5.0",
             ],
         )
         self.run_cli("validate", "--harness")
@@ -1418,7 +1465,7 @@ class FoundryctlTestCase(unittest.TestCase):
             [
                 "components-add-engineering-design",
                 f"core-1.0.0-to-{foundryctl.CORE_HARNESS_VERSION}",
-                "adapter-codex-2.0.0-to-2.4.5",
+                "adapter-codex-2.0.0-to-2.5.0",
             ],
         )
         self.run_cli("validate", "--harness")
@@ -1664,7 +1711,7 @@ class FoundryctlTestCase(unittest.TestCase):
             [item["id"] for item in migrated["applied_migrations"]],
             [
                 f"core-1.3.0-to-{foundryctl.CORE_HARNESS_VERSION}",
-                "adapter-codex-2.3.0-to-2.4.5",
+                "adapter-codex-2.3.0-to-2.5.0",
                 "adapter-claude-1.2.0-to-1.3.4",
                 f"adapter-portable-1.2.0-to-{foundryctl.PORTABLE_ADAPTER_VERSION}",
                 f"distribution-0.4.0-to-{foundryctl.REPO_FOUNDRY_VERSION}",

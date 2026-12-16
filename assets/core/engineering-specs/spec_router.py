@@ -30,6 +30,7 @@ REQUIREMENT_INDEX_PATH = "docs/agent-guides/managed/requirements.json"
 MAX_JSON_BYTES = 1024 * 1024
 MAX_CONTEXT_BYTES = 128 * 1024
 DEFAULT_CARD_BUDGET_BYTES = 16 * 1024
+DEFAULT_REVIEW_BUDGET_BYTES = 24 * 1024
 DEFAULT_CAPSULE_BUDGET_BYTES = 32 * 1024
 MAX_ENTRIES = 256
 SPEC_ID_RE = re.compile(
@@ -1322,6 +1323,9 @@ def _initialize_turn(root: Path, payload: dict[str, object]) -> dict[str, object
         "session_id": session_id,
         "turn_id": turn_id,
         "prompt_sha256": _sha256(str(payload.get("prompt", "")).encode("utf-8")),
+        "focus_topics": (
+            _focus_topics(prompt) if governance_profile == "adaptive" else []
+        ),
         "context_ep_ref": ep_refs[0] if ep_refs else None,
         "context_direct_ep_refs": direct_ep_refs[:32],
         "context_direct_ep_overflow": len(direct_ep_refs) > 32,
@@ -1743,11 +1747,51 @@ def compile_context_capsule(
     return capsule, mode
 
 
+def _candidate_review(
+    root: Path, state: SpecState, candidates: tuple[SpecEntry, ...], budget: int
+) -> str:
+    """Read exact applicability and activation text once. Never emit a partial set."""
+    sections = []
+    footer = f"End of review: {len(candidates)} candidate(s).\n"
+    used = len(footer.encode("utf-8"))
+    for entry in candidates:
+        spec = state.requirement_index.by_spec[entry.key]
+        content = _verified_spec_content(root, spec)
+        lines = [f"# {entry.key} ({entry.path})", entry.description]
+        applicability = spec.sections.get("Applicability")
+        if applicability:
+            lines.append(_slice(content, applicability))
+        else:
+            lines.append("Read the source for applicability before deciding.")
+        if spec.mode == "whole-spec":
+            lines.append("Whole-Spec review required.")
+        else:
+            lines.extend(
+                f"{r.requirement_id} [{r.block_bytes} B]: {r.activation}"
+                for r in spec.requirements
+            )
+        section = "\n".join(lines) + "\n"
+        used += len(section.encode("utf-8"))
+        if used > budget:
+            raise RouterError(
+                f"ROUTER_REVIEW_BUDGET_EXCEEDED: review exceeds {budget} bytes. "
+                "Use candidates without --review and requirements per Spec, "
+                "or increase --review-budget-bytes."
+            )
+        sections.append(section)
+    return "".join(sections) + footer
+
+
 def command_candidates(args: argparse.Namespace) -> int:
     root = repository_root(args.repo)
     state = load_state(root)
     paths = tuple(_normalize_planned_path(root, value) for value in args.path)
     candidates = candidate_entries(state, paths)
+    if args.review:
+        budget = _bounded_budget(args.review_budget_bytes, "ROUTER_REVIEW_BUDGET_INVALID")
+        review = _candidate_review(root, state, candidates, budget)
+        sys.stdout.buffer.write(review.encode("utf-8"))
+        return 0
     _json_output(
         {
             "router_version": ROUTER_VERSION,
@@ -1781,6 +1825,7 @@ def command_begin(args: argparse.Namespace) -> int:
             "prompt": args.prompt or "",
         },
     )
+    focus = _session_focus(root, runtime)
     _json_output(
         {
             "router_version": ROUTER_VERSION,
@@ -1792,6 +1837,7 @@ def command_begin(args: argparse.Namespace) -> int:
             "governance_mode": runtime["governance_mode"],
             "governance_reasons": runtime["governance_reasons"],
             "initialized": True,
+            **({"advisory_focus": focus} if focus else {}),
             "next": (
                 "Explore bounded reversible work, or run classify to promote "
                 "before crossing a Build or Governed trigger. Build and "
@@ -1897,9 +1943,14 @@ def command_activate(args: argparse.Namespace) -> int:
     candidates = {entry.key for entry in candidate_entries(state, paths)}
     requested = tuple(dict.fromkeys(args.spec or ()))
     direct_ids = tuple(dict.fromkeys(args.requirement or ()))
+    if args.select and (args.requirement or args.because):
+        raise RouterError("ROUTER_DECISION_INVALID: use --select or --requirement with --because")
+    reasons = _because_map(args.select or args.because or ())
+    if args.select:
+        direct_ids = tuple(reasons)
     explicit_whole = tuple(dict.fromkeys(args.whole_spec or ()))
     if args.none:
-        if requested or direct_ids or explicit_whole:
+        if requested or direct_ids or explicit_whole or reasons:
             raise RouterError(
                 "ROUTER_DECISION_INVALID: --none cannot be combined with "
                 "Spec or Requirement selections"
@@ -1934,7 +1985,6 @@ def command_activate(args: argparse.Namespace) -> int:
             raise RouterError(
                 "ROUTER_SPEC_NOT_CANDIDATE: " + ", ".join(irrelevant)
             )
-        reasons = _because_map(args.because or ())
         if direct_ids:
             if not requested:
                 raise RouterError(
@@ -2098,6 +2148,16 @@ def command_activate(args: argparse.Namespace) -> int:
         _state_path(root, args.adapter_id, args.session_id, args.turn_id),
         runtime,
     )
+    if args.brief:
+        _json_output({
+            "decision": decision,
+            "planned_paths": list(paths),
+            "resolved_ids": [item.requirement_id for item in resolved],
+            "whole_specs": list(whole_ids),
+            "capsule": activation["capsule"],
+            "next": "Verify exact delivery, then preflight before editing.",
+        })
+        return 0
     _json_output(
         {
             "adapter_id": args.adapter_id,
@@ -2217,24 +2277,42 @@ def command_evidence(args: argparse.Namespace) -> int:
         separators=(",", ":"),
     ).encode("utf-8")
     evidence["sha256"] = _sha256(canonical)
-    _json_output(evidence)
+    if args.brief:
+        _json_output({
+            "evidence_sha256": evidence["sha256"],
+            "finding_lifecycle": evidence["finding_lifecycle"],
+            "handoff_labels": HANDOFF_LABELS,
+            "activated_specs": [
+                f"{item['id']}@{item['version']}" for item in activation["activated_specs"]
+            ],
+            "resolved_ids": [item["id"] for item in requirements],
+        })
+    else:
+        _json_output(evidence)
     return 0
 
 
 def command_rehydrate(args: argparse.Namespace) -> int:
     root = repository_root(args.repo)
-    result = process_event(
-        root,
-        {
-            "protocol_version": PROTOCOL_VERSION,
-            "event": "context_resume",
-            "adapter_id": args.adapter_id,
-            "session_id": args.session_id,
-            "turn_id": args.turn_id,
-            "prompt": "",
-        },
-    )
-    _json_output(result)
+    payload = {
+        "protocol_version": PROTOCOL_VERSION,
+        "event": "context_resume",
+        "adapter_id": args.adapter_id,
+        "session_id": args.session_id,
+        "turn_id": args.turn_id,
+        "prompt": "",
+    }
+    if args.capsule_only:
+        runtime = _initialize_turn(root, payload)
+        capsule = _context_for_activation(root, _activation(runtime))
+        sys.stdout.buffer.write(capsule.encode("utf-8"))
+        sys.stdout.buffer.flush()
+        runtime["context_injected_epoch"] = runtime["context_epoch"]
+        _atomic_json(
+            _state_path(root, args.adapter_id, args.session_id, args.turn_id), runtime
+        )
+    else:
+        _json_output(process_event(root, payload))
     return 0
 
 
@@ -2406,15 +2484,14 @@ def _router_command(adapter_id: str, session_id: str, turn_id: str) -> str:
         f"python3 {relative} classify --adapter-id {adapter_id} "
         f"--session-id {session_id} --turn-id {turn_id} "
         "--mode <explore|build|governed> --reason <risk-reason>\n"
-        f"python3 {relative} candidates --path <planned-path>\n"
-        f"python3 {relative} requirements --path <planned-path> "
-        "--spec <applicable-spec>\n"
+        f"python3 {relative} candidates --review --path <planned-path>\n"
         f"python3 {relative} activate --adapter-id {adapter_id} "
         f"--session-id {session_id} --turn-id {turn_id} "
-        "--path <planned-path> "
-        "(--spec <applicable-spec> --requirement <ID> "
-        "--because 'ID=reason' | --whole-spec <id> "
-        "--whole-spec-reason <reason> | --none --reason <reason>)"
+        "--brief --path <planned-path> "
+        "(--spec <applicable-spec> --select 'ID=reason' | --whole-spec <id> "
+        "--whole-spec-reason <reason> | --none --reason <reason>)\n"
+        "Use separate calls for exact delivery (rehydrate --capsule-only), "
+        "preflight, and final evidence --brief. Preserve all five handoff labels."
     )
 
 
@@ -2622,6 +2699,120 @@ def _apply_memory_runtime(
         sys.dont_write_bytecode = previous
 
 
+# Short reminders are reviewed against the locked catalog. They never select
+# applicable Specs or participate in activation, receipts or enforcement.
+_FOCUS_CATALOG = "58a29e2e6c7d0388511023adaaa18d38ca9aeef441ead935f4b4e3d3acd04285"
+_FOCUS_REMINDERS = {
+    "boundary": (
+        ("DATA-ERROR-001",),
+        "Identify the invalid field and expectation without echoing sensitive input.",
+    ),
+    "stages": (
+        ("SIM-STAGE-001",),
+        "For multi-stage orchestration, use short numbered Chinese comments in execution order.",
+    ),
+    "options": (
+        ("GO-OPTION-TYPE-001", "GO-OPTION-VALIDATE-001"),
+        "Declare who can extend options. Validate final settings and name the failed invariant.",
+    ),
+    "factory": (
+        ("GO-FACTORY-DELEGATE-001", "GO-FACTORY-CONSTRUCT-001", "GO-FACTORY-ABSENCE-001"),
+        "Store named function delegates privately. Reject explicit nil. Name absent capabilities in inspectable errors.",
+    ),
+    "tests": (
+        ("GO-TEST-001",),
+        "Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable.",
+    ),
+    "performance": (
+        ("GO-PERF-CHANGE-001",),
+        "Link each optimization to a measured hotspot and test one causal change at a time.",
+    ),
+    "derived": (
+        ("DOC-DERIVED-AUTH-001", "DOC-DERIVED-PROV-001"),
+        "Label derived material and simulations. Cite the owning source and revision.",
+    ),
+    "diagram": (
+        ("DOC-A11Y-001",),
+        "Provide text equivalents for diagram-only decisions and failure paths.",
+    ),
+}
+
+
+def _focus_topics(prompt: object) -> list[str]:
+    """Retain only bounded topic keys, never user text, across context epochs."""
+    if not isinstance(prompt, str) or not prompt:
+        return []
+    text = prompt.casefold()
+    options = re.search(r"functional[ -]options?|函数式选项|函数选项", text)
+    golang = (
+        options
+        or re.search(r"\.go(?![a-z0-9])|\bgolang\b|\bgo (?:test|vet|mod)\b", text)
+        or re.search(r"(?<![a-zA-Z])Go(?![a-zA-Z]| to\b)", prompt)
+    )
+    diagram = re.search(r"mermaid|diagram|流程图|架构图|时序图|关系图", text)
+    go_change = golang and re.search(
+        r"\b(?:implement|fix|refactor|test|extend|add|update)\b|测试|实现|修复|重构|扩展|补全|新增|修改",
+        text,
+    )
+    matches = {
+        "boundary": re.search(
+            r"untrusted|input validation|request body|payload|消息入口|输入校验|请求体|反序列化", text
+        ),
+        "stages": re.search(
+            r"multi[- ]stage|orchestrat|batch (?:import|ingest)|多阶段|编排|批量导入|批量消息", text
+        ),
+        "options": options,
+        "factory": golang and re.search(
+            r"\bdelegat(?:e|es|ion)\b|factory|(?:读写|写入|读取|能力)代理|委托|工厂", text
+        ),
+        "tests": go_change,
+        "performance": golang and re.search(
+            r"performance|optimi[sz]|profiling|性能|优化|热点", text
+        ),
+        "derived": diagram or re.search(r"derived (?:guide|explanation)|衍生说明|衍生文档", text),
+        "diagram": diagram,
+    }
+    explicit = set(re.findall(r"[A-Z]+(?:-[A-Z0-9]+)+-[0-9]{3}", prompt))
+    return [
+        key for key, (ids, _) in _FOCUS_REMINDERS.items()
+        if matches[key] or explicit.intersection(ids)
+    ]
+
+
+def _session_focus(
+    root: Path, runtime: dict[str, object]
+) -> dict[str, object] | None:
+    topics = runtime.get("focus_topics")
+    if (
+        not isinstance(topics, list)
+        or not topics
+        or runtime.get("governance_profile") != "adaptive"
+        or runtime.get("governance_mode") != "explore"
+        or runtime.get("activation") is not None
+    ):
+        return None
+    state = load_state(root)
+    if state.catalog_digest != _FOCUS_CATALOG or any(
+        entry.project_owned for entry in state.entries
+    ):
+        return None
+    index = state.requirement_index.by_requirement
+    ids, lines = [], []
+    for topic, (required, reminder) in _FOCUS_REMINDERS.items():
+        if topic in topics and all(key in index for key in required):
+            ids.extend(required)
+            lines.append(f"- {', '.join(required)}: {reminder}")
+    if not lines:
+        return None
+    return {
+        "requirement_ids": ids,
+        "text": (
+            "Advisory reminders only. Check applicability before activation.\n"
+            + "\n".join(lines)
+        ),
+    }
+
+
 def _route_context(
     root: Path, payload: dict[str, object]
 ) -> tuple[str, dict[str, object]]:
@@ -2664,6 +2855,14 @@ def _route_context(
         f"Turn ID: `{turn_id}`\nContext epoch: `{runtime['context_epoch']}`\n\n"
         f"Commands:\n{_router_command(adapter_id, session_id, turn_id)}"
     )
+    index_text = "Current locked routing index:\n\n" + index
+    focus = _session_focus(root, runtime)
+    if focus:
+        compact = f"Full locked routing index: {INDEX_PATH}\n{focus['text']}"
+        if len(compact.encode("utf-8")) < len(index_text.encode("utf-8")):
+            index_text = compact
+        else:
+            focus = None
     context_plan = plan_session_context(
         (
             SessionContextSection(
@@ -2676,7 +2875,7 @@ def _route_context(
             SessionContextSection(
                 id="routing-index",
                 priority=20,
-                content="Current locked routing index:\n\n" + index,
+                content=index_text,
                 source=INDEX_PATH,
             ),
             *_session_artifact_sections(root, runtime),
@@ -2684,6 +2883,11 @@ def _route_context(
     )
     context_plan = _apply_memory_runtime(root, runtime, payload, context_plan)
     context = str(context_plan["text"])
+    if focus and any(
+        item["id"] == "routing-index" and item["selection"] == "content"
+        for item in context_plan["selections"]
+    ):
+        context_plan["advisory_requirement_ids"] = focus["requirement_ids"]
     activation = runtime.get("activation")
     if isinstance(activation, dict):
         capsule = _context_for_activation(root, activation)
@@ -3050,6 +3254,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     candidates = commands.add_parser("candidates", help="List scope-matched task candidates")
     candidates.add_argument("--path", action="append", required=True)
+    candidates.add_argument(
+        "--review", action="store_true",
+        help="Show applicability and activation criteria for every candidate together",
+    )
+    candidates.add_argument(
+        "--review-budget-bytes", type=int, default=DEFAULT_REVIEW_BUDGET_BYTES
+    )
     candidates.set_defaults(handler=command_candidates)
 
     classify = commands.add_parser(
@@ -3077,6 +3288,8 @@ def build_parser() -> argparse.ArgumentParser:
     requirements.set_defaults(handler=command_requirements)
 
     activate = commands.add_parser("activate", help="Record this turn's activation decision")
+    activate.add_argument("--select", action="append", metavar="ID=REASON",
+                          help="Select a direct Requirement with its task-specific reason")
     activate.add_argument("--adapter-id", required=True)
     activate.add_argument("--session-id", required=True)
     activate.add_argument("--turn-id", required=True)
@@ -3095,6 +3308,10 @@ def build_parser() -> argparse.ArgumentParser:
     activate.add_argument("--capsule-budget-reason")
     activate.add_argument("--none", action="store_true")
     activate.add_argument("--reason")
+    activate.add_argument(
+        "--brief", action="store_true",
+        help="Print a short receipt and retain full activation state",
+    )
     activate.set_defaults(handler=command_activate)
 
     preflight = commands.add_parser(
@@ -3121,6 +3338,10 @@ def build_parser() -> argparse.ArgumentParser:
     evidence.add_argument("--adapter-id", required=True)
     evidence.add_argument("--session-id", required=True)
     evidence.add_argument("--turn-id", required=True)
+    evidence.add_argument(
+        "--brief", action="store_true",
+        help="Verify full evidence and print its digest and handoff fields",
+    )
     evidence.set_defaults(handler=command_evidence)
 
     rehydrate = commands.add_parser(
@@ -3130,6 +3351,10 @@ def build_parser() -> argparse.ArgumentParser:
     rehydrate.add_argument("--adapter-id", required=True)
     rehydrate.add_argument("--session-id", required=True)
     rehydrate.add_argument("--turn-id", required=True)
+    rehydrate.add_argument(
+        "--capsule-only", action="store_true",
+        help="Emit only the verified capsule for initial CLI delivery",
+    )
     rehydrate.set_defaults(handler=command_rehydrate)
 
     audit = commands.add_parser("audit", help="Audit changed paths and optional handoff")

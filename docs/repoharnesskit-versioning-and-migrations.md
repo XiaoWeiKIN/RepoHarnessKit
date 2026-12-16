@@ -26,8 +26,9 @@ only to its own bundled distribution version; it cannot fetch a future migration
 just because a newer `VERSION` exists on `main`.
 
 For published release history, use [v0.15.4 release notes](releases/0.15.4.md).
-For the **unpublished 0.15.5 candidate** and its versioned workflow display
-changes, use [candidate notes](releases/0.15.5.md).
+See the [unpublished candidate notes](releases/0.17.0.md) for focused
+task reminders and Core migration details.
+
 Follow the [upgrade instructions](../references/upgrades.md) and preview all
 customized-file conflicts before applying. Repository Spec locks remain
 independent of the distribution version.

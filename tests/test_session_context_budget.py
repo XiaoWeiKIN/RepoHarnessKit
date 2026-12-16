@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 CORE = (
@@ -322,6 +326,101 @@ class SessionContextBudgetTestCase(unittest.TestCase):
             [item["selection"] for item in chosen["selections"]],
             ["content", "content"],
         )
+
+
+class FocusedSpecContextTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        index = self.root / core.INDEX_PATH
+        index.parent.mkdir(parents=True)
+        self.index = "Original locked index\n" * 100
+        index.write_text(self.index, encoding="utf-8")
+        (self.root / core.HARNESS_PATH).parent.mkdir(parents=True)
+        (self.root / core.HARNESS_PATH).write_text(json.dumps({
+            "governance": {"policy_schema": 1, "profile": "adaptive"}
+        }))
+        self.installed = {
+            key: object() for ids, _ in core._FOCUS_REMINDERS.values() for key in ids
+        }
+        self.state = SimpleNamespace(
+            entries=[], catalog_digest=core._FOCUS_CATALOG,
+            requirement_index=SimpleNamespace(by_requirement=self.installed),
+        )
+        loader = patch.object(core, "load_state", return_value=self.state)
+        self.load_state = loader.start()
+        self.addCleanup(loader.stop)
+
+    def start(self, prompt, turn="turn", event="session_start"):
+        return core.process_event(self.root, {
+            "protocol_version": 2, "adapter_id": "codex",
+            "event": event, "session_id": "test", "turn_id": turn,
+            "prompt": prompt,
+        })
+
+    def test_advisory_view_is_smaller_rehydratable_and_does_not_activate(self):
+        prompt = "实现 Go 批量消息入口并补测试，不启动子代理。private-42"
+        result = self.start(prompt)
+        ids = ["DATA-ERROR-001", "SIM-STAGE-001", "GO-TEST-001"]
+        self.assertEqual(result["context_plan"]["advisory_requirement_ids"], ids)
+        self.assertIn("go test -vet=all", result["context"])
+        self.assertIn(core.INDEX_PATH, result["context"])
+        self.assertNotIn("Original locked index", result["context"])
+        self.assertLess(result["context_plan"]["used_bytes"],
+                        self.start("Read this file", "plain")["context_plan"]["used_bytes"])
+        runtime = core._load_runtime(self.root, "codex", "test", "turn")
+        self.assertIsNone(runtime["activation"])
+        self.assertNotIn("private-42", json.dumps(runtime))
+        resumed = self.start("", event="context_resume")
+        self.assertEqual(resumed["context_plan"]["advisory_requirement_ids"], ids)
+
+    def test_diagram_preserves_accessible_failure_path_without_factory_noise(self):
+        result = self.start("用 Mermaid 流程图给出 Go 性能评审的衍生说明，不启动子代理")
+        self.assertEqual(result["context_plan"]["advisory_requirement_ids"], [
+            "GO-PERF-CHANGE-001", "DOC-DERIVED-AUTH-001",
+            "DOC-DERIVED-PROV-001", "DOC-A11Y-001",
+        ])
+        self.assertIn("failure paths", result["context"])
+
+    def test_only_installed_groups_and_explicit_ids(self):
+        del self.installed["GO-FACTORY-DELEGATE-001"]
+        result = self.start("Implement functional options and delegates in client.go")
+        self.assertEqual(result["context_plan"]["advisory_requirement_ids"], [
+            "GO-OPTION-TYPE-001", "GO-OPTION-VALIDATE-001", "GO-TEST-001",
+        ])
+        self.assertEqual(core._focus_topics("核查 DATA-ERROR-001"), ["boundary"])
+        self.assertEqual(core._focus_topics("Go to the help page and add a link"), [])
+
+    def test_no_guide_when_locked_index_is_short_or_budget_only_fits_reference(self):
+        index = self.root / core.INDEX_PATH
+        index.write_text("Brief index")
+        result = self.start("Fix client.go")
+        self.assertIn("Brief index", result["context"])
+        self.assertNotIn("advisory_requirement_ids", result["context_plan"])
+        index.write_text(self.index)
+        occupied = core.SessionContextSection("test", 1, "X" * 6400, "other.md")
+        with patch.object(core, "_session_artifact_sections", return_value=(occupied,)):
+            result = self.start("Fix client.go with functional options and factory", "tight")
+        self.assertIn("[ContextRef:routing-index]", result["context"])
+        self.assertNotIn("advisory_requirement_ids", result["context_plan"])
+
+    def test_unrelated_tasks_and_governance_do_not_read_optional_advice(self):
+        self.assertIn(self.index, self.start("Read README")["context"])
+        for mode in ("build", "governed"):
+            runtime = dict(governance_profile="adaptive", governance_mode=mode,
+                           focus_topics=["boundary"])
+            self.assertIsNone(core._session_focus(self.root, runtime))
+        (self.root / core.HARNESS_PATH).write_text("{}")
+        self.assertIn(self.index, self.start("Fix client.go", "strict")["context"])
+        self.load_state.assert_not_called()
+
+    def test_other_catalog_or_custom_specs_preserve_the_index(self):
+        self.state.entries.append(SimpleNamespace(project_owned=True))
+        self.assertIn(self.index, self.start("Fix service.go")["context"])
+        self.state.entries.clear()
+        self.state.catalog_digest = "0" * 64
+        self.assertIn(self.index, self.start("Fix service.go", "new")["context"])
 
 
 if __name__ == "__main__":

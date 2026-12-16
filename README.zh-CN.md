@@ -18,6 +18,26 @@ RepoHarnessKit 是面向 AI Coding Agent 的仓库原生工程 Harness 工具集
 
 系统不绑定某个模型、Agent、编辑器或代码托管平台。仓库始终是事实源。
 
+## 只想给 Codex 补充几条规则？
+
+在 Codex 中使用本版 `$repo-foundry-ai` 即可让当前 Agent 完成提炼。
+
+> 为当前项目生成 Lite AGENTS.md。从测试、调用方和修复历史里提取最容易遗漏的业务约束，标明出处。先给我预览。
+
+已有项目保留原入口。初始化时才读取证据，日常任务只加载短文件。没有可信证据的项目
+可以使用最小模板。根目录有 `go.mod` 或 `go.work` 时会附加 Go 验证提示。
+[单文件入口说明](references/lite.md) 包含证据核验、创建方式与限制。
+
+从本仓库运行 CLI 时，第一条列出发现线索，第二条预览最小模板。CLI 不调用模型。
+
+```bash
+python3 scripts/foundryctl.py --repo /path/to/project lite --discover
+python3 scripts/foundryctl.py --repo /path/to/project lite
+```
+
+Lite 不安装 Hook、Router 或规范目录，也不签发执行凭证。需要强制检查或审计时，
+使用[完整 Harness](references/bootstrap.md)。
+
 ## 一个系统包含四层能力
 
 ```mermaid
@@ -77,6 +97,10 @@ flowchart LR
 Explore 不要求持久制品或 Spec receipt；Build 只维护 intent、paths、acceptance 和
 compatibility；公共契约、安全、数据、不可逆操作、可靠性声明、发布或长期决定才进入
 Governed。人类授权、破坏性/外部写入、安全、数据与证据完整性在所有模式中始终是硬边界。
+
+Core 1.8.0 在自适应 Explore 中按任务提示少量容易遗漏的要求。比如修改 Go
+批量入口时，提示会涉及错误信息、多阶段注释和测试验证。完整索引仍可查阅，
+Build 和 Governed 仍加载精确原文。Codex 可批量读取候选规则、精简回执输出。见[任务提示与验证边界](references/specifications.md#自适应任务提示)。
 
 ## 证据向前流动，授权边界保持清晰
 
@@ -162,6 +186,10 @@ Bootstrap 不会编造仓库事实。未知命令、Owner、架构、SLO 和安�
 合规验证。Bootstrap 不向项目复制指导正文，也不安装专业 Skill；缺少 Skill 或指导时
 报告缺口并沿用项目约定。已有 `AGENTS.md` 保持原样；显式升级只替换来源可证明
 未修改的旧 seed。此入口尚未随稳定版发布。
+
+8 个 Skill 的入口只保留触发条件、关键决策与约束。6 个写作流程共用
+[简明指南](references/controlled-writing.md)，翻译、语义争议、可访问性检查或专项编辑时
+按章节查[详细说明](references/writing-details.md)。每个相关 Skill 都自带这两份文件，可独立离线使用。
 
 ## 一次安装，逐仓库启用
 
@@ -261,9 +289,8 @@ curl -fsSL https://raw.githubusercontent.com/XiaoWeiKIN/RepoHarnessKit/main/inst
 安装器把 Release tag 解析为不可变 commit，记录归档 SHA-256，并在激活前验证
 暂存包。
 
-目前已发布的稳定版是 **0.15.4**。源码中的 **0.15.5** 仅是未发布候选，
-用于 Core/Codex/Claude 的项目 Skill 展示名称升级；发布前不能假定已安装的
-0.15.4 CLI 能处理 `upgrade --to 0.15.5`。
+当前源码为未发布候选 **0.17.0**，包含自适应任务提示。已发布的 0.15.4 CLI
+只能处理其自带的版本。试用候选版请查看[升级说明](docs/releases/0.17.0.md)。
 
 项目迁移保持独立，并且默认只预览。发行包升级后，在每个既有项目中执行以下命令；
 需要迁移到其他版本时，把 `0.15.4` 替换为已安装的目标版本：

@@ -52,8 +52,8 @@ HARNESS_OWNER = "repo-foundry"
 LEGACY_HARNESS_OWNERS = frozenset({"engineering-workflow"})
 CODEX_HARNESS_PROFILE = "codex"
 CODEX_HARNESS_PROFILE_VERSION = "1.0.0"
-CORE_HARNESS_VERSION = "1.6.3"
-CODEX_ADAPTER_VERSION = "2.4.5"
+CORE_HARNESS_VERSION = "1.8.0"
+CODEX_ADAPTER_VERSION = "2.5.0"
 CLAUDE_ADAPTER_VERSION = "1.3.4"
 PORTABLE_ADAPTER_VERSION = "1.3.4"
 ACTIVATION_PROTOCOL_VERSION = 2
@@ -4447,6 +4447,38 @@ def requested_spec_ids(args: argparse.Namespace) -> tuple[str, ...] | None:
     return tuple(values) if values is not None else None
 
 
+def lite_guidance(repo: Path, *, apply: bool, rules: str | None = None, discover: str | None = None) -> str:
+    """One project-owned Codex file. No managed install or turn runtime."""
+    verification = ""
+    if any((repo / name).is_file() for name in ("go.mod", "go.work")):
+        verification = "\n" + asset_text("lite/go.md")
+    if rules is None and discover is None:
+        text = asset_text("lite/AGENTS.md") + verification
+    else:
+        import lite_rules
+
+        try:
+            if discover is not None:
+                if apply or rules is not None:
+                    raise FoundryctlError("lite --discover is read-only and cannot apply rules")
+                return json.dumps(lite_rules.discover(repo, discover), ensure_ascii=False, indent=2) + "\n"
+            text = lite_rules.render(repo, rules, verification)
+        except lite_rules.INPUT_ERRORS as exc:
+            raise FoundryctlError(f"Lite: {exc}") from exc
+    if not apply:
+        return text
+
+    for marker in (HARNESS_MANIFEST, ".codex/hooks.json", "AGENTS.override.md"):
+        if os.path.lexists(repo / marker):
+            raise FoundryctlError(f"Existing {marker} conflicts with Lite. Review the preview and merge manually.")
+    try:
+        with (repo / "AGENTS.md").open("x", encoding="utf-8") as output:
+            output.write(text)
+    except OSError as exc:
+        raise FoundryctlError(f"Cannot create AGENTS.md: {exc}") from exc
+    return text
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -4456,6 +4488,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--repo", default=".", help="Target repository root")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    lite = sub.add_parser("lite", help="Preview standalone Codex guidance without installing a Harness")
+    inputs = lite.add_mutually_exclusive_group()
+    inputs.add_argument("--discover", metavar="PATH", nargs="?", const=".",
+                        help="List tracked evidence for rules, optionally scoped to a repository path")
+    inputs.add_argument("--rules", metavar="JSON", help="Render reviewed project rules from a file or - for stdin")
+    lite.add_argument("--apply", action="store_true", help="Create AGENTS.md only if absent")
 
     bootstrap = sub.add_parser(
         "bootstrap",
@@ -4610,7 +4649,9 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         repo = normalize_repo(args.repo)
-        if args.command == "bootstrap":
+        if args.command == "lite":
+            print(lite_guidance(repo, apply=args.apply, rules=args.rules, discover=args.discover), end="")
+        elif args.command == "bootstrap":
             if args.all_adapters and (
                 args.profile is not None or args.adapter_ids is not None
             ):

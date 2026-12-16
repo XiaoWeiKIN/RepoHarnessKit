@@ -509,7 +509,7 @@ class RepositoryContractTestCase(unittest.TestCase):
         )
         self.assertEqual(
             (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
-            "0.15.5",
+            "0.17.0",
         )
         for relative in (
             "SKILL.md",
@@ -614,17 +614,17 @@ class RepositoryContractTestCase(unittest.TestCase):
         self.assertIn("# RepoHarnessKit", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
         self.assertIn('display_name: "RepoHarnessKit"', (ROOT / "agents/openai.yaml").read_text(encoding="utf-8"))
         self.assertIn("name: repo-foundry-ai", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.15.5")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.17.0")
 
     def test_public_naming_and_version_sources_are_consistent(self) -> None:
         import json
 
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         metadata = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(version, "0.15.5")
+        self.assertEqual(version, "0.17.0")
         self.assertEqual(metadata["distribution"], version)
-        self.assertEqual(metadata["core"], "1.6.3")
-        self.assertEqual(metadata["adapters"]["codex"], "2.4.5")
+        self.assertEqual(metadata["core"], "1.8.0")
+        self.assertEqual(metadata["adapters"]["codex"], "2.5.0")
         self.assertEqual(metadata["adapters"]["claude"], "1.3.4")
         self.assertEqual(metadata["adapters"]["portable"], "1.3.4")
         for relative in (
@@ -824,12 +824,14 @@ class RepositoryContractTestCase(unittest.TestCase):
         )
         router_skill = (router / "SKILL.md.template").read_text(encoding="utf-8")
         self.assertIn("name: engineering-specs", router_skill)
-        self.assertIn("`Applicability` section", router_skill)
-        self.assertIn("## Classify the task", router_skill)
+        self.assertIn("Applicability and Activation text", router_skill)
+        self.assertIn("classify --mode <build|governed>", router_skill)
         for mode in ("Explore", "Build", "Governed"):
             self.assertIn(mode, router_skill)
-        self.assertIn("bounded cards", router_skill)
-        self.assertIn("--requirement <ID>", router_skill)
+        self.assertIn("candidates --review --path", router_skill)
+        self.assertIn("requirements --path <file> --spec <candidate-spec-id>", router_skill)
+        self.assertIn('--select "ID=reason"', router_skill)
+        self.assertIn("evidence --brief", router_skill)
         self.assertIn("rehydrate", router_skill)
         self.assertTrue((router / "agents" / "openai.yaml").is_file())
         self.assertTrue((router / "scripts" / "spec_router.py").is_file())
