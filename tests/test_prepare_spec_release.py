@@ -84,6 +84,17 @@ class SpecDrivenReleaseTests(unittest.TestCase):
                 release.prepare(self.root, value)
         self.assertEqual(self.snapshot(), before)
 
+    def test_readme_version_changes_without_retargeting_release_notes(self) -> None:
+        notes = f"docs/releases/{self.old_rf}.md"
+        for name in ("README.md", "README.zh-CN.md"):
+            doc = self.root / name
+            doc.write_text(doc.read_text() + f"\n[Previous release]({notes})\n")
+        result = release.prepare(self.root, self.new_spec)
+        for name in ("README.md", "README.zh-CN.md"):
+            text = (self.root / name).read_text()
+            self.assertIn(f"**{result['rf_version']}**", text)
+            self.assertIn(f"[Previous release]({notes})", text)
+
     def test_historical_release_note_link_survives_next_spec_release(self) -> None:
         doc = self.root / "references/upgrades.md"
         before = doc.read_text()
