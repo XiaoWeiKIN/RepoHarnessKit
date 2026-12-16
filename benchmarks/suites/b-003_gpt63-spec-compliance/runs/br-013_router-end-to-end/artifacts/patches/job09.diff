@@ -1,0 +1,252 @@
+diff --git a/client.go b/client.go
+index 084d7e3..3e02d53 100644
+--- a/client.go
++++ b/client.go
+@@ -1,12 +1,107 @@
+ package archive
+ 
+-import "errors"
++import (
++	"context"
++	"errors"
++	"fmt"
++)
+ 
++// ErrInvalid identifies invalid NewClient arguments.
+ var ErrInvalid = errors.New("invalid configuration")
++
++// ErrUnsupported identifies operations without an installed delegate.
+ var ErrUnsupported = errors.New("capability unavailable")
+ 
+-type Client struct{ tenant string }
++// WriterFunc performs the archive I/O for id. The caller owns its resources.
++type WriterFunc func(ctx context.Context, id string) (string, error)
++
++// Client holds immutable settings for one tenant. Concurrent Archive calls
++// require a writer that supports concurrent use.
++type Client struct {
++	tenant string
++	config
++}
++
++type config struct {
++	timeoutMS, delayMS int
++	writer             *WriterFunc // Keep Client values comparable.
++}
+ 
+-// New is published. Its callers include registries that store constructor values.
+-func New(tenant string) *Client  { return &Client{tenant: tenant} }
++// New returns a client with default settings and no writer.
++// It preserves all tenant strings, including the empty string.
++func New(tenant string) *Client {
++	return &Client{tenant: tenant, config: config{timeoutMS: 50, delayMS: 10}}
++}
++
++// Tenant returns the original tenant string.
+ func (c *Client) Tenant() string { return c.tenant }
++
++// Option configures NewClient. Only this package defines options.
++// Callers can reuse them across constructions.
++type Option func(*config) error
++
++// WithTimeoutMS sets the timeout in milliseconds.
++func WithTimeoutMS(timeoutMS int) Option {
++	return func(cfg *config) error {
++		cfg.timeoutMS = timeoutMS
++		return nil
++	}
++}
++
++// WithDelayMS sets the retry delay in milliseconds.
++func WithDelayMS(delayMS int) Option {
++	return func(cfg *config) error {
++		cfg.delayMS = delayMS
++		return nil
++	}
++}
++
++// WithWriter installs the writer for Archive. Omit this option to disable
++// writing. An explicit nil writer always fails construction.
++func WithWriter(writer WriterFunc) Option {
++	return func(cfg *config) error {
++		if writer == nil {
++			return fmt.Errorf("%w: writer must be non-nil", ErrInvalid)
++		}
++		cfg.writer = &writer
++		return nil
++	}
++}
++
++// NewClient creates a client for a non-empty tenant without performing I/O.
++// Defaults are a 50 ms timeout, a 10 ms retry delay and no writer.
++// Options apply once in argument order. The last value for each setting wins.
++// Final settings must satisfy 0 < delay < timeout. A nil option, nil writer,
++// empty tenant or invalid settings return a nil client and an error matching
++// ErrInvalid via errors.Is.
++func NewClient(tenant string, opts ...Option) (*Client, error) {
++	c := New(tenant)
++	for i, opt := range opts {
++		if opt == nil {
++			return nil, fmt.Errorf("%w: option %d must be non-nil", ErrInvalid, i)
++		}
++		if err := opt(&c.config); err != nil {
++			return nil, err
++		}
++	}
++	if tenant == "" {
++		return nil, fmt.Errorf("%w: tenant must be non-empty", ErrInvalid)
++	}
++	if c.delayMS <= 0 || c.delayMS >= c.timeoutMS {
++		return nil, fmt.Errorf("%w: require 0 < delay < timeout in milliseconds", ErrInvalid)
++	}
++	return c, nil
++}
++
++// Settings returns the timeout and retry delay, in milliseconds.
++func (c *Client) Settings() (timeoutMS, delayMS int) { return c.timeoutMS, c.delayMS }
++
++// Archive calls the writer once with ctx and id unchanged and returns both
++// results unchanged. It applies no deadline or retries. Without a writer,
++// it returns an empty string and an error matching ErrUnsupported via errors.Is.
++func (c *Client) Archive(ctx context.Context, id string) (string, error) {
++	if c.writer == nil {
++		return "", fmt.Errorf("archive: %w", ErrUnsupported)
++	}
++	return (*c.writer)(ctx, id)
++}
+diff --git a/client_test.go b/client_test.go
+new file mode 100644
+index 0000000..8e6d733
+--- /dev/null
++++ b/client_test.go
+@@ -0,0 +1,130 @@
++package archive_test
++
++import (
++	"context"
++	"errors"
++	"strings"
++	"sync"
++	"testing"
++
++	"example.org/archive"
++)
++
++var (
++	_ func(string) *archive.Client                             = archive.New
++	_ func(string, ...archive.Option) (*archive.Client, error) = archive.NewClient
++	_ interface{ Tenant() string }                             = (*archive.Client)(nil)
++	_ interface {
++		Archive(context.Context, string) (string, error)
++	} = (*archive.Client)(nil)
++)
++
++func TestLegacyNew(t *testing.T) {
++	for _, tenant := range []string{"", " A "} {
++		c := archive.New(tenant)
++		if c.Tenant() != tenant || *c != *archive.New(tenant) {
++			t.Fatalf("legacy tenant %q changed", tenant)
++		}
++	}
++}
++
++func TestSettings(t *testing.T) {
++	short := archive.WithTimeoutMS(5)
++	for _, tt := range []struct {
++		name               string
++		opts               []archive.Option
++		timeoutMS, delayMS int
++	}{
++		{"defaults", nil, 50, 10},
++		{"timeout", []archive.Option{archive.WithTimeoutMS(80)}, 80, 10},
++		{"delay", []archive.Option{archive.WithDelayMS(49)}, 50, 49},
++		{"timeout first", []archive.Option{short, archive.WithDelayMS(4)}, 5, 4},
++		{"delay first", []archive.Option{archive.WithDelayMS(4), short}, 5, 4},
++		{"override", []archive.Option{short, archive.WithDelayMS(0), archive.WithTimeoutMS(20), archive.WithDelayMS(1)}, 20, 1},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			c, err := archive.NewClient(" A ", tt.opts...)
++			if err != nil {
++				t.Fatal(err)
++			}
++			timeout, delay := c.Settings()
++			if c.Tenant() != " A " || timeout != tt.timeoutMS || delay != tt.delayMS {
++				t.Fatalf("got %q, %d, %d", c.Tenant(), timeout, delay)
++			}
++			result, err := c.Archive(t.Context(), "id")
++			if result != "" || !errors.Is(err, archive.ErrUnsupported) || !strings.Contains(err.Error(), "archive") {
++				t.Fatalf("missing writer returned %q, %v", result, err)
++			}
++		})
++	}
++}
++
++func TestInvalidConfiguration(t *testing.T) {
++	spy := archive.WithWriter(func(context.Context, string) (string, error) {
++		t.Error("writer called during construction")
++		return "", nil
++	})
++	var absent archive.WriterFunc
++	for _, tt := range []struct {
++		name, tenant, field string
++		opts                []archive.Option
++	}{
++		{"empty tenant", "", "tenant", nil},
++		{"nil option", "private", "option", []archive.Option{nil}},
++		{"nil writer", "private", "writer", []archive.Option{archive.WithWriter(nil)}},
++		{"typed nil before override", "private", "writer", []archive.Option{archive.WithWriter(absent), spy}},
++		{"zero", "private", "delay", []archive.Option{archive.WithDelayMS(0)}},
++		{"negative", "private", "delay", []archive.Option{archive.WithDelayMS(-1)}},
++		{"zero timeout", "private", "timeout", []archive.Option{archive.WithTimeoutMS(0)}},
++		{"equal", "private", "timeout", []archive.Option{archive.WithTimeoutMS(10)}},
++		{"reversed", "private", "delay", []archive.Option{archive.WithDelayMS(51)}},
++		{"tenant before timing", "", "tenant", []archive.Option{archive.WithDelayMS(0)}},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			c, err := archive.NewClient(tt.tenant, append([]archive.Option{spy}, tt.opts...)...)
++			if c != nil || !errors.Is(err, archive.ErrInvalid) || !strings.Contains(err.Error(), tt.field) || strings.Contains(err.Error(), "private") {
++				t.Fatalf("got %v, %v", c, err)
++			}
++		})
++	}
++}
++
++func TestArchive(t *testing.T) {
++	ctx := t.Context()
++	failure := errors.New("write failed")
++	for _, wantErr := range []error{nil, failure} {
++		calls := 0
++		first := archive.WithWriter(func(context.Context, string) (string, error) { t.Fatal("overridden writer called"); return "", nil })
++		last := archive.WithWriter(func(got context.Context, id string) (string, error) {
++			calls++
++			if got != ctx || id != " ID " {
++				t.Errorf("changed arguments: %v, %q", got, id)
++			}
++			return "receipt", wantErr
++		})
++		c, err := archive.NewClient("A", first, last)
++		if err != nil || calls != 0 {
++			t.Fatalf("construction: %v, calls %d", err, calls)
++		}
++		result, err := c.Archive(ctx, " ID ")
++		if calls != 1 || result != "receipt" || err != wantErr {
++			t.Fatalf("got %d calls, %q, %v", calls, result, err)
++		}
++	}
++}
++
++func TestConcurrentArchive(t *testing.T) {
++	c, err := archive.NewClient("A", archive.WithWriter(func(_ context.Context, id string) (string, error) { return id, nil }))
++	if err != nil {
++		t.Fatal(err)
++	}
++	var wg sync.WaitGroup
++	for _, id := range []string{"one", "two", "three"} {
++		wg.Go(func() {
++			if got, err := c.Archive(t.Context(), id); got != id || err != nil {
++				t.Errorf("got %q, %v for %q", got, err, id)
++			}
++		})
++	}
++	wg.Wait()
++}

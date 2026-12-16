@@ -1,0 +1,230 @@
+{
+  "id": "job05",
+  "task": "timeline",
+  "version": 1,
+  "arm": "H",
+  "tree": "787a38033f0f207d373d542b7486d4f548eec8b6",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 86.096,
+  "commands": 10,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 243294,
+    "cached_input_tokens": 225799,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2066,
+    "reasoning_output_tokens": 13
+  },
+  "events_sha256": "7547d99aab52bc1ae22a8d5ba824fd9e73066b91409b49a3aa764be37ee66f0f",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2360,
+    "visible": true,
+    "expected_hint_ids": [
+      "GO-PERF-CHANGE-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 26460,
+    "direct": [
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "resolved": [
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "SEM-NAME-001",
+      "SEM-SURFACE-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 3939,
+    "usage_sum": [
+      243294,
+      225799,
+      2066
+    ],
+    "per_response": [
+      [
+        13302,
+        9472,
+        109
+      ],
+      [
+        14779,
+        12690,
+        62
+      ],
+      [
+        16248,
+        14776,
+        154
+      ],
+      [
+        16604,
+        16245,
+        59
+      ],
+      [
+        16954,
+        16601,
+        20
+      ],
+      [
+        18834,
+        16951,
+        151
+      ],
+      [
+        19234,
+        18831,
+        26
+      ],
+      [
+        24500,
+        19231,
+        46
+      ],
+      [
+        24729,
+        24497,
+        1030
+      ],
+      [
+        25786,
+        24726,
+        188
+      ],
+      [
+        25999,
+        25783,
+        23
+      ],
+      [
+        26325,
+        25996,
+        198
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "46e76dd4380c6256122b9d25cf9267a96b5f4383c43ac15db91edfa1f73cfb65",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "eb2f37dac48919f1293bc9494257dec25ec6444c675084280bd0b1bb53074254"
+}

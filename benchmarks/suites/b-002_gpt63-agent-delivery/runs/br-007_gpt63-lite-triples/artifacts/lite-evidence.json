@@ -1,0 +1,58 @@
+{
+  "receipt-1-C": {
+    "guide_sha256": "506f25040e5e347d1a2ba3cdbacbb8778194911835f269d198e1c4579cd3c0b4",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true,
+      true
+    ],
+    "current_pass": true
+  },
+  "receipt-2-C": {
+    "guide_sha256": "506f25040e5e347d1a2ba3cdbacbb8778194911835f269d198e1c4579cd3c0b4",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true
+    ],
+    "current_pass": true
+  },
+  "resolve-1-C": {
+    "guide_sha256": "708771942b222f334f8c2fd7fb2fad50787bb3b45d0deaa85532bbbe94868bc6",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true
+    ],
+    "current_pass": true
+  },
+  "resolve-2-C": {
+    "guide_sha256": "5585a4d25be1da078ae44ebc243976d4608cfb251fc213a6c5897042ec776a9a",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true
+    ],
+    "current_pass": true
+  },
+  "rollout-1-C": {
+    "guide_sha256": "fecfc8f6f00592e46a362eebd30e31c3748561dcc915077a965f707497394d6c",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true
+    ],
+    "current_pass": true
+  },
+  "rollout-2-C": {
+    "guide_sha256": "fecfc8f6f00592e46a362eebd30e31c3748561dcc915077a965f707497394d6c",
+    "exact_guide_in_input": true,
+    "final_digest_confirmed": true,
+    "feedback_in_output": [
+      true,
+      true
+    ],
+    "current_pass": true
+  }
+}

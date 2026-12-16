@@ -1,0 +1,187 @@
+{
+  "id": "resolve-1-C",
+  "tree": "d4836644a3b1d6657557a2ea4d22e2fa93d8cfcf",
+  "code": 0,
+  "wall_s": 109.58,
+  "usage": {
+    "input_tokens": 215172,
+    "cached_input_tokens": 197703,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2451,
+    "reasoning_output_tokens": 8
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 8,
+  "events_sha256": "151a2e529188f982f53851fd34ba424ffbfffb7622b9688c3c3c3c3d7a831e23",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M cmd/server/policies.go\n M internal/policy/policy.go\n M internal/policy/policy_test.go\n M internal/storage/gormrepo/policies.go\n?? cmd/server/policies_test.go\n?? internal/storage/gormrepo/policies_test.go",
+  "lite": {
+    "initial": {
+      "text": "PostgreSQL 16.12 · INCOMPLETE / FAIL\nTestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL fail\nTestPolicyResolutionPostgresAndMySQL fail\npolicies_integration_test.go:95: resolved revision \npolicies_integration_test.go:146: PUT /api/v1/policy-bindings/784f8da4-af53-4241-8ebc-fa05142fbb4a: expected 409 got 422: policy binding conflict",
+      "states": {
+        "TestPolicyResolutionPostgresAndMySQL": "fail",
+        "TestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL": "fail"
+      },
+      "source": "3785ed0f44e83059d48c577de3068636402d17ef82aa81fcc8a557835e048de7",
+      "ok": false,
+      "seconds": 6.109,
+      "stable": true
+    },
+    "setup_s": 6.114,
+    "selection": {
+      "domain": "policy",
+      "doc": "docs/architecture/p24-policy-resolution.md",
+      "lines": [
+        [
+          21,
+          "| `POST /api/v1/policy-bindings` | `{\"policy_revision_id\":\"UUID\",\"scope_type\":\"SERVICE\",\"selector\":{\"service_name\":\"checkout\",\"environment\":\"prod\"},\"priority\":10}` | 201，默认 enabled |"
+        ],
+        [
+          23,
+          "| `GET /api/v1/agents/{uid}/policy-resolution` | 无请求体 | 200，匹配 Binding/PolicyRevision/Hash/完整策略 JSON |"
+        ],
+        [
+          25,
+          "请求采用严格 JSON，未知字段、不兼容 Selector 或非法 rate 返回 400；跨 Workspace 隐藏为 404；Java 之外的 Agent Kind 返回 422；最高优先级冲突返回 409。所有失败不改变 Desired。"
+        ],
+        [
+          42,
+          "Selector 约束：`WORKSPACE` 使用空对象；`ENVIRONMENT` 只接受 `environment`；`SERVICE` 必须指定 `service_name`，可附带 `environment`；`INSTANCE` 使用小写 32 位十六进制 `instance_uid`。Scope 名称固定为 `WORKSPACE`、`ENVIRONMENT`、`SERVICE`、`INSTANCE`；`TENANT` 不支持。"
+        ],
+        [
+          44,
+          "相同 Scope+Priority 下，只有最高优先级候选之间的不同正文 Hash 构成冲突。低优先级 Binding 冲突不影响更高优先级的确定性结果；相同正文 Hash 的重复 Binding 选择字典序最小的 Binding ID，不声称发生新的发布。"
+        ],
+        [
+          48,
+          "验证要求：严格 gofmt、Go Race/Vet、RepoFoundry、PostgreSQL 17/MySQL 8.4 Goose 00004 与真实 API/Repository 合同。合同覆盖 Workspace 越权、Scope 优先级、同级冲突、重复内容、Binding CAS、不可变 Revision 并发编号及只读 Resolver 不产生 Assignment。"
+        ]
+      ],
+      "tests": [
+        {
+          "path": "cmd/server/policies_integration_test.go",
+          "name": "TestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL",
+          "line": 26,
+          "examples": [
+            [
+              86,
+              "%s %s: expected %d got %d: %s"
+            ],
+            [
+              91,
+              "unauthorized result should return an error"
+            ],
+            [
+              119,
+              "binding not enabled: %+v"
+            ],
+            [
+              131,
+              "incorrect resolution: %s"
+            ],
+            [
+              134,
+              "dry-run created an Assignment: %v"
+            ]
+          ]
+        },
+        {
+          "path": "internal/storage/gormrepo/policies_integration_test.go",
+          "name": "TestPolicyResolutionPostgresAndMySQL",
+          "line": 20,
+          "examples": [
+            [
+              50,
+              "unexpected policy without Binding: %v"
+            ],
+            [
+              98,
+              "ambiguous top priority did not fail: %v"
+            ],
+            [
+              109,
+              "missing binding should be 404: %v"
+            ],
+            [
+              117,
+              "cross-Workspace binding should be 404: %v"
+            ],
+            [
+              130,
+              "stale Binding CAS not rejected: %v"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "PostgreSQL 16.12 · PASS\nTestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL pass\nTestPolicyResolutionPostgresAndMySQL pass",
+        "states": {
+          "TestPolicyResolutionPostgresAndMySQL": "pass",
+          "TestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL": "pass"
+        },
+        "source": "65940b488d783de0f0d53def145099a533e6811aae908c81f730188001efda73",
+        "ok": true,
+        "seconds": 4.963,
+        "stable": true
+      }
+    ],
+    "final_source": "65940b488d783de0f0d53def145099a533e6811aae908c81f730188001efda73",
+    "guide_bytes": 3073
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/policies.go": "63e575360c036dbdb3fd3a03810c198fb0cd5bc3ddbc8d74fc7231312857ebca",
+    "cmd/server/policies_test.go": "fae06bdc2e1202ccb00b0d6d8a927b723cda5f94017af383f9068b47beaf6510",
+    "internal/policy/policy.go": "32bcb48f447589df3c9744de36a03dbb3854108507555c8478a1121abbb3cb7b",
+    "internal/policy/policy_test.go": "e539675a66973d42d012393d39fa910495105a9fb0dc4964f129f43c2696a113",
+    "internal/storage/gormrepo/policies.go": "061bf1514eaabfad0c4d9f33509fb9b68ce8bbbc1172bb8d1783d2b499ba44bd",
+    "internal/storage/gormrepo/policies_test.go": "1f6b590eef8335e0910c4525dc0081998cc76d8f320cb6e881edf82d3e4ac7d5"
+  },
+  "tests_changed": [
+    "cmd/server/policies_test.go",
+    "internal/policy/policy_test.go",
+    "internal/storage/gormrepo/policies_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t1.071s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.259s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t1.233s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.495s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.340s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t1.484s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t1.859s\n"
+  },
+  "db": {
+    "task": "resolve",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": true
+}

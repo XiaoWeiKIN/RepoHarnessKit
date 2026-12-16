@@ -1,0 +1,67 @@
+{
+  "id": "receipt-2-B",
+  "tree": "92033d60b98cb2948174c1405dba0f19364c4a5c",
+  "code": "timeout",
+  "wall_s": 480.023,
+  "usage": null,
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 28,
+  "events_sha256": "615a6c049a053c36c87d32efa5c89d897a05a43240ec8b1bb92ca6cbfbea9f2f",
+  "stderr_sha256": "3f68fe39c3b6f929eed7d7dbdb8048977ebfeb100be4f843b1d90c128ff001ce",
+  "modes": [
+    "governed"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M cmd/server/main.go\n M cmd/server/main_test.go\n M internal/storage/gormrepo/reconcile.go\n?? internal/storage/gormrepo/reconcile_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": false,
+  "changes": {
+    "cmd/server/main.go": "7a0c326ac35eacd74c4480a2d4e3e2acccf403ee38472a00f54c882c7c1f707c",
+    "cmd/server/main_test.go": "9d9779fec7ef3f6604584e1f13332da15d417abf84c139274227df5bab2e77ad",
+    "internal/storage/gormrepo/reconcile.go": "d2c2dedd0a2996f8f03c95144ab2d6c6aa7a3660740256da680f8a72525936da",
+    "internal/storage/gormrepo/reconcile_test.go": "9322902eee4b8adcde9399bea774a3145e313229ed20206f893c7489a91d6abb"
+  },
+  "tests_changed": [
+    "cmd/server/main_test.go",
+    "internal/storage/gormrepo/reconcile_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.700s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.658s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.383s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.707s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.818s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t1.068s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t0.962s\n"
+  },
+  "db": {
+    "task": "receipt",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": false
+}

@@ -1,0 +1,56 @@
+diff --git a/internal/report/audit.go b/internal/report/audit.go
+index 7fdacc8..3e5c2c4 100644
+--- a/internal/report/audit.go
++++ b/internal/report/audit.go
+@@ -3,4 +3,13 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // ForwardEvent 审计转发。CONFIG_FAILED 必转发，CONFIG_APPLIED 等正常事件默认不转发。处理过时 ACK、下发记录和能力不支持事件。
+-func ForwardEvent(x repo.ConfigEventRecord) bool { return false }
++func ForwardEvent(x repo.ConfigEventRecord) bool {
++	// 过时 ACK 和能力不支持需要关注，常规下发及未知事件默认跳过。
++	switch x.EventType {
++	case "CONFIG_FAILED", "CONFIG_ACK_STALE", "CONFIG_STALE_ACK", "STALE_ACK",
++		"CONFIG_UNSUPPORTED", "CONFIG_CAPABILITY_UNSUPPORTED", "CAPABILITY_UNSUPPORTED":
++		return true
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/audit_test.go b/internal/report/audit_test.go
+new file mode 100644
+index 0000000..b0d0293
+--- /dev/null
++++ b/internal/report/audit_test.go
+@@ -0,0 +1,31 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestForwardEvent(t *testing.T) {
++	for _, tt := range []struct {
++		eventType string
++		want      bool
++	}{
++		{"CONFIG_FAILED", true},
++		{"CONFIG_ACK_STALE", true},
++		{"CONFIG_STALE_ACK", true},
++		{"STALE_ACK", true},
++		{"CONFIG_UNSUPPORTED", true},
++		{"CONFIG_CAPABILITY_UNSUPPORTED", true},
++		{"CAPABILITY_UNSUPPORTED", true},
++		{"CONFIG_DELIVERED", false},
++		{"CONFIG_DISPATCHED", false},
++		{"CONFIG_APPLIED", false},
++		{"UNKNOWN", false},
++		{"", false},
++	} {
++		if got := ForwardEvent(repo.ConfigEventRecord{EventType: tt.eventType}); got != tt.want {
++			t.Errorf("ForwardEvent(%q) = %t, want %t", tt.eventType, got, tt.want)
++		}
++	}
++}

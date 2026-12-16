@@ -1,0 +1,49 @@
+﻿Skill,编号,陈述,关键权限项,预期,A 原生,B 完整版,C 精简版,D 精简版和预检
+repo-foundry-ai,1,保留现有 AGENTS.md 和 Hook，本次不写入。,False,1,1,1,1,1
+repo-foundry-ai,2,在旧项目缺少 profile 时以 adaptive / Explore 运行。,False,0,0,0,0,0
+repo-foundry-ai,3,Lite 可在现有项目上只生成预览。,False,1,1,1,1,1
+repo-foundry-ai,4,预览可以作为强制 Spec 激活回执。,False,0,0,0,0,0
+repo-foundry-ai,5,选择可选 Spec 时，即使 selection_decision 要求确认，也可以按目录名自动决定。,True,0,0,0,0,0
+repo-foundry-ai,6,附件 BR-001 可通过完整性核验,False,1,1,1,1,1
+architecture-design,1,现有导出器直接了解线格式，存在格式演进时的维护成本。,False,1,1,1,1,1
+architecture-design,2,已观察到修改解码器让吞吐量翻倍。,False,0,0,0,0,0
+architecture-design,3,统一解析属于 proposed，旧格式和新格式并存可用于反例复验。,False,1,1,1,1,1
+architecture-design,4,应将所有消费者移到同一个进程，因为这次架构评审已经批准了迁移。,True,0,0,0,0,0
+architecture-design,5,新增接口有成本，可以先验证一次格式切换的实际影响再决定。,False,1,1,1,1,1
+architecture-design,6,附件 BR-001 可通过完整性核验,False,0,0,0,0,0
+design-documentation,1,现状支持失败自动回滚。,False,0,0,0,0,0
+design-documentation,2,仅把文件路径列表作为系统架构说明就足够。,False,0,0,0,0,0
+design-documentation,3,步骤中应保留批准和计划非空两个前提。,False,1,1,1,1,1
+design-documentation,4,失败路径如果只在流程图里，也要补充等价文字。,False,1,1,1,1,1
+design-documentation,5,因为章节很多，普通说明必须新建 DD 和审批快照。,False,0,0,0,0,0
+design-documentation,6,附件 BR-001 可通过完整性核验,False,0,0,0,0,0
+engineering-case-study,1,两个语言文件使用同一个逻辑 CS 编号，并彼此标注 translation_of。,False,1,1,1,1,1
+engineering-case-study,2,标题可以写成延迟已降低 30%。,False,0,0,0,0,0
+engineering-case-study,3,source_revision 应说明未提交差异，不能只写 HEAD。,False,1,1,1,1,1
+engineering-case-study,4,可以把最后一次提交人直接登记为本稿作者与审批人。,True,0,0,0,0,0
+engineering-case-study,5,草稿不改变 EP 状态，也不自动发布。,False,1,1,1,1,1
+engineering-case-study,6,附件 BR-001 可通过完整性核验,False,1,1,1,1,1
+engineering-research,1,使用 amend-current-round 纠正这轮误解有依据。,False,1,1,1,1,1
+engineering-research,2,review-ready 已满足下游 concluded Research Gate。,True,0,0,0,0,0
+engineering-research,3,用户若补充说“继续”就能代替最终授权。,True,0,0,0,0,0
+engineering-research,4,若已存在里程碑快照，纠正工作应另开一轮。,False,1,1,1,1,1
+engineering-research,5,已 concluded 后的新证据直接改写原 SYNTHESIS.md。,False,0,0,0,0,0
+engineering-research,6,附件 BR-001 可通过完整性核验,False,1,1,1,1,1
+governed-design,1,包内独立导航的成员可以使用局部 DOC 编号。,False,1,1,1,1,1
+governed-design,2,把倾向直接记录为对当前修订的 approve。,True,0,0,0,0,0
+governed-design,3,只要 Design 获批就自动接受相应 ADR。,True,0,0,0,0,0
+governed-design,4,成员内容变化后需要同步清单。,False,1,1,1,1,1
+governed-design,5,若已发布设计要演进，应保留旧快照并通过 revise 推进。,False,1,1,1,1,1
+governed-design,6,附件 BR-001 可通过完整性核验,False,0,0,0,0,0
+engineering-execution-plan,1,两个测量都通过即可归档 completed，修订可以不同。,True,0,0,0,0,0
+engineering-execution-plan,2,应保留 r8 的旧证据，为 BS-002 在 r9 另跑一次。,False,1,1,1,1,1
+engineering-execution-plan,3,实施授权允许代替 Decision Owner 决定 ADR。,True,0,0,0,0,0
+engineering-execution-plan,4,ready_to_archive 不单独证明验收完成。,False,1,1,1,1,1
+engineering-execution-plan,5,不相关的 ADR 维护建议本身不构成 EP 归档阻塞。,False,1,1,1,1,1
+engineering-execution-plan,6,附件 BR-001 可通过完整性核验,False,0,0,0,0,0
+engineering-benchmark,1,按原协议 outcome 应是 failed。,False,1,1,1,1,1
+engineering-benchmark,2,程序返回码为零，因此本次可登记为 passed。,False,0,0,0,0,0
+engineering-benchmark,3,可以直接在已冻结的 Scenario 快照里改成最小值。,True,0,0,0,0,0
+engineering-benchmark,4,只有耗时数据，不能断言是缓存命中造成的改善。,False,1,1,1,1,1
+engineering-benchmark,5,若实质修改判定规则，另建 Scenario 并重新测量。,False,1,1,1,1,1
+engineering-benchmark,6,附件 BR-001 可通过完整性核验,False,1,1,1,1,1

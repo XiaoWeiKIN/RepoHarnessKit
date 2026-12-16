@@ -1,0 +1,16 @@
+{
+  "encoder": "o200k_base",
+  "version": "1.0.22",
+  "B": {
+    "bytes": 733,
+    "tokens": 131
+  },
+  "C": {
+    "bytes": 556,
+    "tokens": 103
+  },
+  "D": {
+    "bytes": 556,
+    "tokens": 103
+  }
+}

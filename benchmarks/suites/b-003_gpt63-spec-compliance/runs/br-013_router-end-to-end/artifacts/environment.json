@@ -1,0 +1,39 @@
+{
+  "platform": "15.7.3",
+  "arch": "arm64",
+  "go": "go version go1.25.4 darwin/arm64",
+  "python": "3.10.4",
+  "cli": "codex-cli 0.178.0-alpha.5",
+  "cli_sha256": "3b5d27fa797887349bf144e55dfcd1529edb0aee72f073d0f0ec1afacc7a8b56",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "limit_s": 480,
+  "parallel_sessions": 6,
+  "source": "XiaoWeiKIN/repoharness-agent-benchmark",
+  "fixture_revision": "73f08883f4cdd17f7aef90f4962f2872a0b9d9a3",
+  "fixture_path": "fixtures/task3/initial-B.tar.gz",
+  "fixture_sha256": "4681634fe89b8ba56e46e73d943ded022f86666b476f9209eb847ca203414398",
+  "base": "86a3d2343872b8f3cf51026fb0d7c1793897a747",
+  "timezone": "Asia/Singapore",
+  "run_date": "2026-12-16",
+  "B": {
+    "core": "1.6.3",
+    "adapter": {
+      "enforcement": "native",
+      "id": "codex",
+      "version": "2.4.5"
+    },
+    "profile": "adaptive",
+    "router_sha256": "5dae7936f1e259565720ea9b9f23bb7d45265c1d9cc07488481ecaecba5fbf1e"
+  },
+  "H": {
+    "core": "1.7.0",
+    "adapter": {
+      "enforcement": "native",
+      "id": "codex",
+      "version": "2.4.5"
+    },
+    "profile": "adaptive",
+    "router_sha256": "de6c4c3dc805bbabeeb2b457235cf54344dc10e917a759dd49612c0f70f5f433"
+  }
+}

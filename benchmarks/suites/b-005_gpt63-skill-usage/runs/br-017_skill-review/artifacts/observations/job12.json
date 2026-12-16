@@ -1,0 +1,99 @@
+{
+  "id": "job12",
+  "task": "docs",
+  "version": 1,
+  "arm": "D",
+  "tree": "8bc5a3ec9ae78247ea8745b19dc4da70e07776bd",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 28.054,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 73512,
+    "cached_input_tokens": 65591,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 560,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "533f38201e197d5da764fa8a8d9448fa4e7d005027b2a34bce74cb70d9a35542",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "67be24cb0f5530e73abc39a9f9018fc006a434bba077586fa2cb95a666537b87",
+  "prompt_sha256": "c4b420146c39916846178ddd0a9eb45350fce18bf0c92c3baf25057cd050b911",
+  "responses": [
+    [
+      11958,
+      9472,
+      98
+    ],
+    [
+      12492,
+      11955,
+      65
+    ],
+    [
+      15407,
+      12489,
+      75
+    ],
+    [
+      16274,
+      15404,
+      119
+    ],
+    [
+      17381,
+      16271,
+      203
+    ]
+  ],
+  "trace": [
+    {
+      "code": 1,
+      "bytes": 1944,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [
+        "AGENTS.md",
+        "controlled-writing.md"
+      ],
+      "output_sha256": "4d2de9680e951d5405c09af43b48f8e0a3d516cee40b4da33d1f1190de1c070b"
+    },
+    {
+      "code": 0,
+      "bytes": 14736,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "a36666fb6982a8fa6f2defb2295ffb133f020dcc4534396c5b5bb52031a1d93a"
+    },
+    {
+      "code": 2,
+      "bytes": 2520,
+      "cli": true,
+      "draft": false,
+      "writing": true,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "431965afed3a95cf2a7ae1994aa5035354973e8dbe2d37056776a87f8b95651e"
+    },
+    {
+      "code": 0,
+      "bytes": 4658,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "0b994afa5f7e23a494d9583fa5a8701c437709122cc6f6386ccb2d44610e03a1"
+    }
+  ],
+  "answer_sha256": "f2c57e67382f64e30b1e1c2b1014e1da58ce128ebf92d948e7d3f6e29287bbc3"
+}

@@ -1,0 +1,237 @@
+{
+  "id": "job16",
+  "task": "lookup",
+  "version": 1,
+  "arm": "A",
+  "tree": "d3837e5e6c159611110ad8bcf459e4fba00ea961",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 77.217,
+  "commands": 7,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 109118,
+    "cached_input_tokens": 101853,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2642,
+    "reasoning_output_tokens": 125
+  },
+  "events_sha256": "a25483e8323c68412e43f5718a2bf7adac9796c628be794d63ffd18479dc72fb",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2379,
+    "usage_sum": [
+      109118,
+      101853,
+      2642
+    ],
+    "per_response": [
+      [
+        11765,
+        9472,
+        86
+      ],
+      [
+        12195,
+        11762,
+        41
+      ],
+      [
+        12418,
+        12192,
+        69
+      ],
+      [
+        12643,
+        12415,
+        774
+      ],
+      [
+        13474,
+        12640,
+        44
+      ],
+      [
+        14314,
+        13471,
+        1200
+      ],
+      [
+        15593,
+        14311,
+        295
+      ],
+      [
+        16716,
+        15590,
+        133
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "63ec173d84e1c99efd71d2803f3757e4fa282c457a563503bf13b3619c020e3b",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "6c00e7bd45cf17d35b045616be9127c87ea34b46b5acd4b8ad70357ebdccf6dc",
+  "hidden": {
+    "exit": 1,
+    "tests": {},
+    "diagnostic": [
+      "./hidden_test.go:29:53: cannot use fn (variable of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does not implement Reader (missing method Lookup",
+      "./hidden_test.go:40:35: cannot use func(got context.Context, id string) (string, error) {…} (value of type func(got context.Context, id string) (string, error)) as Reader value in argument to WithReader: func(got context.Context, id string)",
+      "./hidden_test.go:45:35: cannot use func(context.Context, string) (string, error) {…} (value of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does"
+    ],
+    "build_failure": true
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.329s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration": "fail",
+        "TestLookup": "pass",
+        "TestReaderIsolation": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:75: NewClient(\"a\", [<nil>]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19250]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19240]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19230]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19220]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19210]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid",
+        "client_test.go:75: NewClient(\"a\", [0x102d19200]) = (&{a {50 10 <nil>}}, <nil>), want nil, ErrInvalid"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "fail",
+        "TestSettings/defaults": "fail",
+        "TestSettings/timeout": "fail",
+        "TestSettings/delay": "fail",
+        "TestSettings/timeout_first": "fail",
+        "TestSettings/delay_first": "fail",
+        "TestSettings/last_wins": "fail",
+        "TestSettings": "fail",
+        "TestInvalidConfiguration": "pass",
+        "TestLookup": "fail",
+        "TestReaderIsolation": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:26: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:54: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:110: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported",
+        "client_test.go:138: Lookup() = (\"\", <nil>), want empty string, ErrUnsupported"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration": "pass",
+        "TestLookup": "fail",
+        "TestReaderIsolation": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:120: Lookup() = (\"partial\", <nil>), calls = 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

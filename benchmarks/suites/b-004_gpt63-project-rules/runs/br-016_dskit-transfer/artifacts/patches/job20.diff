@@ -1,0 +1,52 @@
+diff --git a/multierror/multierror.go b/multierror/multierror.go
+index 68b73e2..a2723b5 100644
+--- a/multierror/multierror.go
++++ b/multierror/multierror.go
+@@ -73,3 +73,13 @@ func (es nonNilMultiError) Is(target error) bool {
+ 	}
+ 	return false
+ }
++
++// As searches the contained errors in order and stops at the first match.
++func (es nonNilMultiError) As(target any) bool {
++	for _, err := range es {
++		if errors.As(err, target) {
++			return true
++		}
++	}
++	return false
++}
+diff --git a/multierror/as_test.go b/multierror/as_test.go
+new file mode 100644
+index 0000000..8700267
+--- /dev/null
++++ b/multierror/as_test.go
+@@ -0,0 +1,28 @@
++package multierror
++
++import (
++	"errors"
++	"fmt"
++	"io/fs"
++	"testing"
++)
++
++func TestMultiErrorAsFirstMatch(t *testing.T) {
++	first := &fs.PathError{Op: "open", Err: fs.ErrNotExist}
++	second := &fs.PathError{Op: "read", Err: fs.ErrPermission}
++	err := New(errors.New("unrelated"), fmt.Errorf("wrapped: %w", first), second).Err()
++
++	var target *fs.PathError
++	if !errors.As(err, &target) || target != first {
++		t.Fatal("errors.As should return the first matching error through its wrapper")
++	}
++}
++
++func TestMultiErrorAsNoMatch(t *testing.T) {
++	original := &fs.PathError{}
++	target := original
++	err := New(errors.New("unrelated"), fs.ErrNotExist).Err()
++	if errors.As(err, &target) || target != original {
++		t.Fatal("errors.As should return false and leave the target unchanged")
++	}
++}

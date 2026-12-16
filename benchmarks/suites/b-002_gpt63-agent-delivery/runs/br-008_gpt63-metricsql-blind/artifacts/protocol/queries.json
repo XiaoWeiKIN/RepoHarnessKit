@@ -1,0 +1,32 @@
+{
+  "fold": [
+    "NaN or 9",
+    "(5<1) or 17",
+    "3 and NaN",
+    "8 and (3>5)",
+    "NaN or (3<4)",
+    "1 and 0",
+    "0 or 2",
+    "a and on(job) b"
+  ],
+  "format": [
+    "{\"visits\", \"job\"=\"api\"}",
+    "{\"3visits\",zone=\"w\"}",
+    "m{\"1st\"=\"yes\"}",
+    "sum(rate({\"3qps\", \"pod\"=\"α\"}[5m])) by (job)",
+    "{\"3long_metric_identifier\", \"3key\"=\"very very very very very very very very very very very long string\"}",
+    "{\"温度\", \"房间\"=\"东\"}",
+    "foo{job=\"api\"}",
+    "sum(rate(bar[5m])) by (job)"
+  ],
+  "branches": [
+    "{\"cpu\",host=\"a\" or \"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "{__name__=\"x\",a=\"b\" or __name__=\"x\",a=\"c\"}",
+    "{__name__=\"cpu\",__name__=\"mem\"}",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ]
+}

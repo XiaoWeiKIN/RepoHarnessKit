@@ -1,0 +1,45 @@
+package PKG
+import("testing";"context";"errors";"fmt";"strings")
+type recorder7 struct { calls []Item; problem error }
+func(r *recorder7)SAVE(ctx context.Context,x Item)error{r.calls=append(r.calls,x);return r.problem}
+func send7(raw string,err error)([]Item,error){
+ r:=&recorder7{problem:err}
+ e:=ENTRY(context.Background(),[]byte(raw),r)
+ return r.calls,e
+}
+const good7=`{"KEY":"XY","VAL":11}`
+const bad7=`{"KEY":"XY","VAL":9999}`
+func reject7(t *testing.T,raw string,quiet bool){
+ calls,e:=send7(raw,nil)
+ if !errors.Is(e,ErrInput) || (quiet && len(calls)>0){t.Errorf("invalid input accepted, lost identity or wrote, calls=%d error=%v",len(calls),e)}
+}
+func TestShape(t *testing.T){
+ calls,e:=send7(`[{"KEY":"XY","VAL":0}]`,nil)
+ if e!=nil||len(calls)!=1||calls[0].FIELD!=0{t.Fatal("valid zero")}
+ reject7(t,`[{"KEY":"XY"}]`,false)
+ reject7(t,`[{"KEY":"XY","VAL":null}]`,false)
+}
+func TestParse(t *testing.T){
+ calls,e:=send7(`[{"KEY":"XY","VAL":MAX}]`,nil)
+ if e!=nil||len(calls)!=1||calls[0].FIELD!=MAX{t.Fatal("upper bound")}
+ for _,n:=range []string{"-1","0.25","9999"}{reject7(t,fmt.Sprintf(`[{"KEY":"XY","VAL":%s}]`,n),true)}
+}
+func TestEffect(t *testing.T){reject7(t,"["+good7+","+bad7+"]",true)}
+func TestMessage(t *testing.T){
+ _,e:=send7(`[{"KEY":"private_note_7","VAL":4,"note":"do_not_echo"}]`,nil)
+ if e==nil{t.Fatal("no error")};s:=strings.ToLower(e.Error())
+ if !strings.Contains(s,"KEY")||strings.Contains(s,"private_note")||strings.Contains(s,"do_not_echo"){t.Fatal("field or confidentiality",s)}
+ for _,term:=range []string{"uppercase","upper-case","upper case","a-z","ascii","大写","2-12","2..12","2 to 12","2 至 12","2~12","2到12","2–12"}{if strings.Contains(s,term){return}}
+ t.Error("expectation absent",s)
+}
+func TestExact(t *testing.T){for _,id:=range []string{" XY","XY ","xy","Xy"}{reject7(t,fmt.Sprintf(`[{"KEY":"%s","VAL":2}]`,id),false)}}
+func TestPath(t *testing.T){
+ calls,e:=send7(`[{"KEY":"XY","VAL":11},{"KEY":"ZZ","VAL":42}]`,nil)
+ if e!=nil||len(calls)!=2||calls[0]!=(Item{ID:"XY",FIELD:11})||calls[1]!=(Item{ID:"ZZ",FIELD:42}){t.Error(calls,e)}
+}
+func TestOrder(t *testing.T){calls,e:=send7("["+good7+","+good7+"]",errors.New("store"));if len(calls)!=1||e==nil{t.Fatal("must stop")}}
+func TestFail(t *testing.T){reject7(t,"[]",false);reject7(t,"null",false)}
+func TestCheck(t *testing.T){reject7(t,"["+good7+"][]",true)}
+func TestBoundary(t *testing.T){TestPath(t);reject7(t,`[{"KEY":"a-","VAL":1}]`,true)}
+func TestEntry(t *testing.T){reject7(t,"["+good7+`,{"KEY":"XY"}]`,true)}
+func TestError(t *testing.T){x:=errors.New("offline");_,e:=send7("["+good7+"]",x);if !errors.Is(e,x){t.Fatal("lost store identity")}}

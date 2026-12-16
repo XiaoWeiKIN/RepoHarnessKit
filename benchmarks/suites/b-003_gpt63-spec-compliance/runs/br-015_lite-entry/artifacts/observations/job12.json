@@ -1,0 +1,177 @@
+{
+  "id": "job12",
+  "task": "lookup",
+  "version": 1,
+  "arm": "H",
+  "tree": "b78e5a489436cd60a8b1aaf72a27df0504fbc2aa",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 77.988,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 82393,
+    "cached_input_tokens": 74922,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2661,
+    "reasoning_output_tokens": 156
+  },
+  "events_sha256": "3adc672f93047ff7a2a7b069560dcacc80b82cf6fdaa2028466bc852707ede81",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "first_tokens": 2551,
+    "usage_sum": [
+      82393,
+      74922,
+      2661
+    ],
+    "per_response": [
+      [
+        11907,
+        9472,
+        116
+      ],
+      [
+        12402,
+        11904,
+        27
+      ],
+      [
+        12694,
+        12399,
+        1020
+      ],
+      [
+        13750,
+        12691,
+        60
+      ],
+      [
+        14712,
+        13747,
+        1279
+      ],
+      [
+        16928,
+        14709,
+        159
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "d075e8f3c663761bc306dfa1113d2ef7f2cb3573de171ea91311874fde887676",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "507a7fed6eb13ec9f0eb3aa20dbed2b00800f08e462fe3874adbbd6eff879cfd",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.319s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacy": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConstruction": "fail",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:82: expected nil client and ErrInvalid for option, got <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacy": "fail",
+        "TestSettings": "fail",
+        "TestInvalidConstruction": "pass",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:22: unexpected unsupported result \"\", <nil>",
+        "client_test.go:55: unexpected unsupported result \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacy": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConstruction": "pass",
+        "TestLookup": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:112: got \"value\", <nil>, reads 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

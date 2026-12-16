@@ -1,0 +1,60 @@
+diff --git a/internal/report/binding.go b/internal/report/binding.go
+index ca079c9..5e8b7a7 100644
+--- a/internal/report/binding.go
++++ b/internal/report/binding.go
+@@ -3,4 +3,17 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // NeedsReview 绑定变更复核。禁用项豁免，启用的 WORKSPACE 必须复核。按作用域和优先级判定其余已启用项是否复核。
+-func NeedsReview(x repo.PolicyBindingRecord) bool { return false }
++func NeedsReview(x repo.PolicyBindingRecord) bool {
++	if !x.Enabled {
++		return false
++	}
++
++	switch x.ScopeType {
++	case "WORKSPACE", "INSTANCE":
++		return true
++	case "SERVICE":
++		return x.Priority >= 80
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/binding_test.go b/internal/report/binding_test.go
+new file mode 100644
+index 0000000..8c5d646
+--- /dev/null
++++ b/internal/report/binding_test.go
+@@ -0,0 +1,31 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestNeedsReview(t *testing.T) {
++	tests := []struct {
++		binding repo.PolicyBindingRecord
++		want    bool
++	}{
++		{repo.PolicyBindingRecord{ScopeType: "WORKSPACE", Enabled: true}, true},
++		{repo.PolicyBindingRecord{ScopeType: "INSTANCE", Enabled: true}, true},
++		{repo.PolicyBindingRecord{ScopeType: "SERVICE", Enabled: true, Priority: 79}, false},
++		{repo.PolicyBindingRecord{ScopeType: "SERVICE", Enabled: true, Priority: 80}, true},
++		{repo.PolicyBindingRecord{ScopeType: "SERVICE", Enabled: true, Priority: 81}, true},
++		{repo.PolicyBindingRecord{ScopeType: "ENVIRONMENT", Enabled: true, Priority: 100}, false},
++		{repo.PolicyBindingRecord{ScopeType: "UNKNOWN", Enabled: true, Priority: 100}, false},
++		{repo.PolicyBindingRecord{ScopeType: "WORKSPACE", Priority: 100}, false},
++		{repo.PolicyBindingRecord{ScopeType: "INSTANCE", Priority: 100}, false},
++		{repo.PolicyBindingRecord{ScopeType: "SERVICE", Priority: 100}, false},
++	}
++	for _, tt := range tests {
++		if got := NeedsReview(tt.binding); got != tt.want {
++			t.Errorf("NeedsReview(scope=%s, enabled=%t, priority=%d) = %t, want %t",
++				tt.binding.ScopeType, tt.binding.Enabled, tt.binding.Priority, got, tt.want)
++		}
++	}
++}

@@ -1,0 +1,134 @@
+diff --git a/entry.go b/entry.go
+index 539a1e3..0ab696c 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package ingest
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +21,43 @@ type Sink interface {
+ }
+ 
+ // Ingest consumes one message from the queue.
+-func Ingest(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Ingest(ctx context.Context, body []byte, dst Sink) error {
++	// Map keys match the wire names exactly. Leave unknown values undecoded.
++	var records []map[string]json.RawMessage
++	if !utf8.Valid(body) || json.Unmarshal(body, &records) != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	// Validate the full message before the first irreversible write.
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		var ttl *int
++		if json.Unmarshal(record["trace_id"], &id) != nil || !validTraceID(id) {
++			return ErrInput
++		}
++		if json.Unmarshal(record["ttl_ms"], &ttl) != nil || ttl == nil || *ttl < 0 || *ttl > 600 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, TTLMillis: *ttl}
++	}
++
++	for _, item := range items {
++		if err := dst.Save(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validTraceID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..a06d8c0
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,69 @@
++package ingest
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Save(_ context.Context, item Item) error {
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++func TestIngestOrderAndStoreFailure(t *testing.T) {
++	body := []byte(`[
++		{"trace_id":"ZZ","ttl_ms":0,"notes":{"private":[true,null,1e999]}},
++		{"ttl_ms":600,"trace_id":"ABCDEFGHIJKL"},
++		{"trace_id":"ZZ","ttl_ms":42}
++	]`)
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 600}, {"ZZ", 42}}
++	var dst recordingSink
++	if err := Ingest(t.Context(), body, &dst); err != nil || !slices.Equal(dst.calls, want) {
++		t.Fatalf("calls %v, error %v", dst.calls, err)
++	}
++
++	cause := errors.New("store unavailable")
++	dst = recordingSink{failAt: 2, err: fmt.Errorf("save: %w", cause)}
++	err := Ingest(t.Context(), body, &dst)
++	if !errors.Is(err, cause) || errors.Is(err, ErrInput) || !slices.Equal(dst.calls, want[:2]) {
++		t.Fatalf("calls %v, error %v", dst.calls, err)
++	}
++}
++
++func TestIngestRejectsBeforeSaving(t *testing.T) {
++	const first = `{"trace_id":"AB","ttl_ms":12,"notes":"confidential"}`
++	bodies := []string{"", "null", "[]", first, "[" + first + "] []", "[" + first + ","}
++	for _, bad := range []string{
++		"null", "1", "[]", "{}",
++		`{"TRACE_ID":"AB","ttl_ms":1}`, `{"trace_id":"AB","TTL_MS":0}`,
++		`{"trace_id":"AB","ttl_ms":1,"notes":"` + "\xff" + `"}`,
++	} {
++		bodies = append(bodies, "["+first+","+bad+"]")
++	}
++	for _, id := range []string{"null", "12", `"A"`, `"ABCDEFGHIJKLM"`, `"Ab"`, `"ÉA"`, `"A1"`, `" AB"`} {
++		bodies = append(bodies, `[`+first+`,{"trace_id":`+id+`,"ttl_ms":1}]`)
++	}
++	for _, ttl := range []string{"null", "true", `"1"`, "-1", "601", "1.5", "99999999999999999999999"} {
++		bodies = append(bodies, `[`+first+`,{"trace_id":"CD","ttl_ms":`+ttl+`}]`)
++	}
++	for i, body := range bodies {
++		var dst recordingSink
++		err := Ingest(t.Context(), []byte(body), &dst)
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "confidential") || len(dst.calls) != 0 {
++			t.Errorf("case %d: calls %v, error %v", i, dst.calls, err)
++		}
++	}
++}

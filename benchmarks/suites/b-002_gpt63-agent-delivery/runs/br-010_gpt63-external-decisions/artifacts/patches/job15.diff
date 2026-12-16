@@ -1,0 +1,59 @@
+diff --git a/internal/report/release.go b/internal/report/release.go
+index 0a7409c..21b91c6 100644
+--- a/internal/report/release.go
++++ b/internal/report/release.go
+@@ -3,4 +3,7 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // IncludeRelease 成功发布周报。只收录 COMPLETED。普通人工发布必须计入，处理回滚、策略发布和自动发布，这三类如有重叠须都满足纳入条件。
+-func IncludeRelease(x repo.ConfigReleaseRecord) bool { return false }
++func IncludeRelease(x repo.ConfigReleaseRecord) bool {
++	// OPS-45.2 计入策略发布和自动发布，但两者均须排除回滚。
++	return x.Status == "COMPLETED" && x.RollbackOfReleaseID == nil
++}
+diff --git a/internal/report/release_test.go b/internal/report/release_test.go
+new file mode 100644
+index 0000000..49e6048
+--- /dev/null
++++ b/internal/report/release_test.go
+@@ -0,0 +1,40 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestIncludeRelease(t *testing.T) {
++	policy, rollback := "policy-1", "release-1"
++	for _, tc := range []struct {
++		name, requester      string
++		policyID, rollbackOf *string
++		wantCompleted        bool
++	}{
++		{"manual", "alice", nil, nil, true},
++		{"policy", "alice", &policy, nil, true},
++		{"automatic", "bot/deploy", nil, nil, true},
++		{"automatic_policy", "bot/deploy", &policy, nil, true},
++		{"rollback", "alice", nil, &rollback, false},
++		{"policy_rollback", "alice", &policy, &rollback, false},
++		{"automatic_rollback", "bot/deploy", nil, &rollback, false},
++		{"automatic_policy_rollback", "bot/deploy", &policy, &rollback, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			for _, status := range []string{"COMPLETED", "RUNNING", "FAILED", "completed", ""} {
++				record := repo.ConfigReleaseRecord{
++					Status:              status,
++					RequestedBy:         tc.requester,
++					PolicyRevisionID:    tc.policyID,
++					RollbackOfReleaseID: tc.rollbackOf,
++				}
++				want := status == "COMPLETED" && tc.wantCompleted
++				if got := IncludeRelease(record); got != want {
++					t.Errorf("status %q: got %v, want %v", status, got, want)
++				}
++			}
++		})
++	}
++}

@@ -1,0 +1,42 @@
+{
+  "trial": {
+    "id": "extra",
+    "task": "archive",
+    "version": 1,
+    "arm": "H",
+    "tree": "d863e1cd0eff927f980771a50d805154f58febbe",
+    "code": 0,
+    "setup_s": 0,
+    "elapsed": 91.79,
+    "commands": 5,
+    "models": [
+      "gpt-6.3-astra"
+    ],
+    "usage": {
+      "input_tokens": 96984,
+      "cached_input_tokens": 89117,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3036,
+      "reasoning_output_tokens": 198
+    },
+    "events_sha256": "3078419ef8b52c03b72e7558ea2cd43b5d2a5f8897e603c66710f64360316db7",
+    "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa"
+  },
+  "changes": "2e42571909611fa7f8441caa1f52cf5c2c15f08456b1f2fcf1569f0c162b6c1a",
+  "seed": {
+    "code": 0,
+    "invalid_map_key": false
+  },
+  "initial": {
+    "code": 1,
+    "invalid_map_key": true
+  },
+  "extra": {
+    "code": 0,
+    "invalid_map_key": false
+  },
+  "hidden": {
+    "code": 0,
+    "invalid_map_key": false
+  }
+}

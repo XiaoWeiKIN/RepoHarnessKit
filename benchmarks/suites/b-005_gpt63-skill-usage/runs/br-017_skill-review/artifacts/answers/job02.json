@@ -1,0 +1,3 @@
+{
+  "text": "{\n  \"verdicts\": \"101001\",\n  \"findings\": [\n    \"仅授权预览，已有定制入口应保留，Lite 不安装 Hook。\",\n    \"旧项目缺少 profile 时应保持 strict / Governed。\",\n    \"Lite 默认支持离线预览，已有入口时只提供可合并的增量。\",\n    \"Lite 预览不能替代 Spec 激活回执，Spec 执行上限为 Advisory。\",\n    \"必须展示候选项的 ID、描述和依赖，由用户明确选择。\",\n    \"实际运行 evidence-ref BR-001 成功，返回的 SHA-256 摘要与封存 Manifest 一致。\"\n  ]\n}"
+}

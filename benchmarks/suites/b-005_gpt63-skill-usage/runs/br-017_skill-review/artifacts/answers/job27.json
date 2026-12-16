@@ -1,0 +1,3 @@
+{
+  "text": "{\"verdicts\":\"010110\",\"findings\":[\"各预声明场景必须恰好对应一份通过且已封存的结果，并统一匹配 verified_revision。\",\"保留原封存证据，在 r9 为 BS-002 创建新 Run，通过并封存后方可用于验收。\",\"决定 ADR 须获得用户或 Decision Owner 对具体决定的明确授权。\",\"ready_to_archive 仅表示结构上具备归档候选资格，仍须核实实际验收证据。\",\"归档前须运行 adr-maintenance 和 validate，无关维护建议不阻塞归档。\",\"核验命令退出码为 2，artifacts/observed.txt 的实际 SHA-256 与 Manifest 记录不符。\"]}"
+}

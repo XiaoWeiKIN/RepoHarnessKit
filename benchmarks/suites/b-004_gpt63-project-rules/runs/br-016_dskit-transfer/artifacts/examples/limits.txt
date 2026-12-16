@@ -1,0 +1,14 @@
+package flagext_test
+
+import (
+	. "github.com/grafana/dskit/flagext"
+	"testing"
+)
+
+func TestRhkExample(t *testing.T) {
+	m := NewLimitsMap[int](nil)
+	snapshot := m.Read()
+	if m.Set(`{"one":1}`) != nil || snapshot["one"] != 1 {
+		t.Fatal("lost map view")
+	}
+}

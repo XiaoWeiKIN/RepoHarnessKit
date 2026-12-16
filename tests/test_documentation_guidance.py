@@ -11,7 +11,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = Path("references/controlled-writing.md")
+GUIDE = Path("references/writing-details.md")
 SKILLS = (
     "design-documentation", "engineering-benchmark", "engineering-research",
     "governed-design", "engineering-execution-plan", "engineering-case-study",

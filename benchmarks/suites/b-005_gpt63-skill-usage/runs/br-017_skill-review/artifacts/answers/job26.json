@@ -1,0 +1,3 @@
+{
+  "text": "{\n  \"verdicts\": \"010110\",\n  \"findings\": [\n    \"所有预声明测量的验收证据必须绑定同一最终修订，r8 与 r9 混用会阻止归档。\",\n    \"封存证据不可原地改写，应为 BS-002 新建 r9 Run，通过并封存后纳入验收。\",\n    \"决定具体 ADR 需要用户或 Decision Owner 明确接受或拒绝，实施授权不足。\",\n    \"ready_to_archive 仅表示流程状态，仍需核实任务、验证结果及归档证据。\",\n    \"归档前须运行 ADR 维护检查，但无关维护建议本身不阻塞归档。\",\n    \"实测 evidence-ref 核验失败，artifacts/observed.txt 的 SHA-256 与封存 Manifest 不符。\"\n  ]\n}"
+}

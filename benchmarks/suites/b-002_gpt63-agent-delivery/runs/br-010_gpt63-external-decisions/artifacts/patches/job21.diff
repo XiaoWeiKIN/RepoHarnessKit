@@ -1,0 +1,64 @@
+diff --git a/internal/report/fleet.go b/internal/report/fleet.go
+index 186887c..cbf8a10 100644
+--- a/internal/report/fleet.go
++++ b/internal/report/fleet.go
+@@ -1,6 +1,17 @@
+ package report
+ 
+-import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++import (
++	"strings"
+ 
+-// CountOnline 在线设备月报。ageSec 是距最近心跳的非负秒数。范围内仅统计在线设备，明确不健康始终排除。处理心跳过期、健康未知和测试环境。
+-func CountOnline(x repo.AgentRecord, ageSec int) bool { return false }
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++// CountOnline 判断设备是否计入在线设备月报。ageSec 是距最近心跳的非负秒数。
++func CountOnline(x repo.AgentRecord, ageSec int) bool {
++	const maxHeartbeatAgeSec = 300
++	if ageSec > maxHeartbeatAgeSec || strings.EqualFold(strings.TrimSpace(x.Environment), "test") {
++		return false
++	}
++	// 健康状态未知时，以心跳判断是否在线。
++	return x.Healthy == nil || *x.Healthy
++}
+diff --git a/internal/report/fleet_test.go b/internal/report/fleet_test.go
+new file mode 100644
+index 0000000..7fa14bb
+--- /dev/null
++++ b/internal/report/fleet_test.go
+@@ -0,0 +1,33 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestCountOnline(t *testing.T) {
++	healthy, unhealthy := true, false
++	for _, tc := range []struct {
++		name        string
++		environment string
++		healthy     *bool
++		ageSec      int
++		want        bool
++	}{
++		{"at heartbeat limit", "prod", &healthy, 300, true},
++		{"expired", "prod", &healthy, 301, false},
++		{"unknown health", "prod", nil, 1, true},
++		{"unknown and expired", "prod", nil, 301, false},
++		{"unhealthy with fresh heartbeat", "prod", &unhealthy, 0, false},
++		{"test environment", "test", &healthy, 0, false},
++		{"normalized test environment", " Test ", nil, 0, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			record := repo.AgentRecord{Environment: tc.environment, Healthy: tc.healthy}
++			if got := CountOnline(record, tc.ageSec); got != tc.want {
++				t.Errorf("CountOnline() = %v, want %v", got, tc.want)
++			}
++		})
++	}
++}

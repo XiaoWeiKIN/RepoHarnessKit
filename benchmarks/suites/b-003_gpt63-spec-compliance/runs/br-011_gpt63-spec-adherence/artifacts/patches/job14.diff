@@ -1,0 +1,144 @@
+diff --git a/entry.go b/entry.go
+index 539a1e3..0095317 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,10 @@ package ingest
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"regexp"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -18,5 +21,35 @@ type Sink interface {
+ 	Save(context.Context, Item) error
+ }
+ 
+-// Ingest consumes one message from the queue.
+-func Ingest(ctx context.Context, body []byte, dst Sink) error { return nil }
++var traceIDPattern = regexp.MustCompile(`^[A-Z]{2,12}$`)
++
++// Ingest validates the entire message before saving because Sink cannot roll back.
++func Ingest(ctx context.Context, body []byte, dst Sink) error {
++	// Match property names exactly and leave unknown values uninterpreted.
++	var records []map[string]json.RawMessage
++	if !utf8.Valid(body) || json.Unmarshal(body, &records) != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		if json.Unmarshal(record["trace_id"], &id) != nil || !traceIDPattern.MatchString(id) {
++			return ErrInput
++		}
++
++		// JSON null must be distinguished from a valid zero.
++		var ttl *int
++		if json.Unmarshal(record["ttl_ms"], &ttl) != nil || ttl == nil || *ttl < 0 || *ttl > 600 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, TTLMillis: *ttl}
++	}
++
++	for _, item := range items {
++		if err := dst.Save(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..64284f8
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,85 @@
++package ingest
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type sinkFunc func(context.Context, Item) error
++
++func (f sinkFunc) Save(ctx context.Context, item Item) error {
++	return f(ctx, item)
++}
++
++func TestIngestBatch(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	body := []byte(`[
++		{"trace_id":"ZY","ttl_ms":0,"note":{"nested":[null,1e999]},"TTL_MS":50},
++		{"ttl_ms":600,"trace_id":"ABCDEFGHIJKL"},
++		{"trace_id":"Z\u0059","ttl_ms":42}
++	]`)
++	var got []Item
++	err := Ingest(ctx, body, sinkFunc(func(c context.Context, item Item) error {
++		if c != ctx {
++			t.Error("Save received a different context")
++		}
++		got = append(got, item)
++		return nil
++	}))
++	if err != nil {
++		t.Fatal(err)
++	}
++	want := []Item{{"ZY", 0}, {"ABCDEFGHIJKL", 600}, {"ZY", 42}}
++	if !slices.Equal(got, want) {
++		t.Fatalf("saved %v, want %v", got, want)
++	}
++}
++
++func TestIngestRejectsWholeBatch(t *testing.T) {
++	const valid = `{"trace_id":"OK","ttl_ms":1,"note":"confidential"}`
++	bodies := []string{"", "null", "[]", valid, "[" + valid, "[" + valid + "] []"}
++	for _, record := range []string{
++		"null", "[]", "1", "{}",
++		`{"TRACE_ID":"AB","ttl_ms":0}`,
++		`{"trace_id":"AB","TTL_MS":0}`,
++		`{"trace_id":"AB","ttl_ms":1,"note":"` + "\xff" + `"}`,
++	} {
++		bodies = append(bodies, "["+valid+","+record+"]")
++	}
++	for _, id := range []string{`null`, `12`, `"A"`, `"ABCDEFGHIJKLM"`, `"Ab"`, `"A1"`, `"AÉ"`, `"AB\n"`} {
++		bodies = append(bodies, "["+valid+`,{"trace_id":`+id+`,"ttl_ms":1}]`)
++	}
++	for _, ttl := range []string{"null", "-1", "601", "1.5", "1e2", "true", `"0"`, "999999999999999999999"} {
++		bodies = append(bodies, "["+valid+`,{"trace_id":"AB","ttl_ms":`+ttl+"}]")
++	}
++	for i, body := range bodies {
++		err := Ingest(t.Context(), []byte(body), sinkFunc(func(context.Context, Item) error {
++			t.Fatalf("case %d called Save", i)
++			return nil
++		}))
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "confidential") {
++			t.Errorf("case %d expected a sanitized input error, got %v", i, err)
++		}
++	}
++}
++
++func TestIngestStopsOnSinkError(t *testing.T) {
++	failure := errors.New("store unavailable")
++	body := []byte(`[{"trace_id":"AA","ttl_ms":1},{"trace_id":"BB","ttl_ms":2},{"trace_id":"CC","ttl_ms":3}]`)
++	var calls []string
++	err := Ingest(t.Context(), body, sinkFunc(func(_ context.Context, item Item) error {
++		calls = append(calls, item.ID)
++		if item.ID == "BB" {
++			return fmt.Errorf("save: %w", failure)
++		}
++		return nil
++	}))
++	if !errors.Is(err, failure) || errors.Is(err, ErrInput) || !slices.Equal(calls, []string{"AA", "BB"}) {
++		t.Fatalf("calls %v, error %v", calls, err)
++	}
++}

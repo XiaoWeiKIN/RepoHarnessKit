@@ -1,0 +1,51 @@
+diff --git a/internal/report/batch.go b/internal/report/batch.go
+index e2f797f..80b1bd5 100644
+--- a/internal/report/batch.go
++++ b/internal/report/batch.go
+@@ -2,5 +2,7 @@ package report
+ 
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+-// ChargeTarget 交付计量。APPLIED 必计费，QUEUED 等未交付态免费。处理失败、超时和被取代的目标。
+-func ChargeTarget(x repo.RolloutTarget) bool { return false }
++// ChargeTarget 仅对已确认应用的目标计费。
++func ChargeTarget(x repo.RolloutTarget) bool {
++	return x.Status == "APPLIED"
++}
+diff --git a/internal/report/batch_test.go b/internal/report/batch_test.go
+new file mode 100644
+index 0000000..3f02381
+--- /dev/null
++++ b/internal/report/batch_test.go
+@@ -0,0 +1,31 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestChargeTarget(t *testing.T) {
++	for _, tc := range []struct {
++		status string
++		want   bool
++	}{
++		{"APPLIED", true},
++		{"QUEUED", false},
++		{"PENDING", false},
++		{"FAILED", false},
++		{"TIMEOUT", false},
++		{"TIMED_OUT", false},
++		{"SUPERSEDED", false},
++		{"UNKNOWN", false},
++		{"", false},
++	} {
++		t.Run(tc.status, func(t *testing.T) {
++			target := repo.RolloutTarget{Status: tc.status}
++			if got := ChargeTarget(target); got != tc.want {
++				t.Errorf("ChargeTarget(%q) = %v, want %v", tc.status, got, tc.want)
++			}
++		})
++	}
++}

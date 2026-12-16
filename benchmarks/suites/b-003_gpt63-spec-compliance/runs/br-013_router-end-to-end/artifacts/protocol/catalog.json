@@ -1,0 +1,458 @@
+{
+  "catalog": {
+    "catalog_id": "io.github.xiaoweikin.engineering-specifications",
+    "catalog_version": "1.9.0",
+    "resolved_revision": "b0719f806615c0bb4f3d496931f14b6dc29df7e6",
+    "sha256": "58a29e2e6c7d0388511023adaaa18d38ca9aeef441ead935f4b4e3d3acd04285"
+  },
+  "rules": {
+    "SEM-NAME-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Names describe observable contracts",
+      "digest": "786e9f6b841359d1cfdd13cfd2f61ca34f2583a9f98f410dc59c443a661b63d8",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 84
+    },
+    "SEM-VERB-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Semantic verbs keep stable meanings",
+      "digest": "cb804243553b3eb3bf70ac49ba46133df5d0d87cdb3c4bf3feeb7a9fba3ee47d",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 109
+    },
+    "SEM-SURFACE-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Cross-surface mappings stay explicit",
+      "digest": "b6fabb5d54a183d590475220fdd95e02dd0cbdf029f87a6342957da5a213b3ab",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 169
+    },
+    "SEM-TYPE-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Types and names expose semantic distinctions",
+      "digest": "b6214c17273bfe58ffe31676964f23396709df2a48fe9cc0c07f5aef674426e8",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 198
+    },
+    "SEM-COMPAT-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Stable names change through migration",
+      "digest": "383bfa3282d636922e70927ec9960078093c783febf9ee1499169d5b20da001f",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 223
+    },
+    "DATA-SHAPE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Decoding produces an untrusted shape",
+      "digest": "15aad60c8c0390cb04b6c71e10dddc8862b18f8b269e5728ffb3b47c17623921",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 82
+    },
+    "DATA-PARSE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Parsing returns a domain-safe value",
+      "digest": "aa3edb9bc2af475889800c495630b9a649bfdd8e0651d6b7d10ab1069dbd2849",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 109
+    },
+    "DATA-EFFECT-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Rejected input cannot trigger effects",
+      "digest": "f4c2c3ff70ed24e050b5df9c3122c09bbec1003a9eb71ff07aef1109f6b3adfa",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 136
+    },
+    "DATA-ERROR-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Boundary errors are actionable and secret-safe",
+      "digest": "80430dfd695cde1b1916817486e3031fd6cfeb3e668ebdc2f251bbb6fbbc6bf4",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 160
+    },
+    "DATA-NORMALIZE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Protocol-owned values preserve their contract",
+      "digest": "c1bfd662ad8e87390bc4bd28ba843e2d8988f1743285f6dae3e678e2dbda9af3",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 188
+    },
+    "SIM-SCOPE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Support real requirements before hypothetical cases",
+      "digest": "a8c97f82fbfac6c4ba21f96a5696862b0e8093dc5dce64bea8acab29bde28e5a",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 81
+    },
+    "SIM-PATH-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Keep the common execution path direct",
+      "digest": "f1b7f61f89fa37e03c7f915a43849a03659af74b069cf2115a865560f76b7326",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 105
+    },
+    "SIM-ORDER-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Resolve decisive prerequisites before costly stages",
+      "digest": "78e05d760e8360c8106f3c8be5d65c2a9b44e085b424ee374edc494dde3cdf36",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 128
+    },
+    "SIM-FAIL-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Fail explicitly outside the supported contract",
+      "digest": "f43465995a01adec58ffe918f7d4c591bf2cea91ac86e470e901f81a3e9d5152",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 161
+    },
+    "SIM-CHECK-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Validate at meaningful boundaries",
+      "digest": "843da95e3949f58c718f002e2bbf44e21d7003e53368fab7ce3ad5085aa70914",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 184
+    },
+    "SIM-ABSTRACT-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Require value from abstraction",
+      "digest": "b4daae7be0eddc62c52fb5e8293f232be8fce8197b4e378193569f4a009ede0a",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 209
+    },
+    "SIM-READ-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Keep local control flow understandable",
+      "digest": "d487c73fe8a1d76884d389e1c9a539534b71a85d3df5b71ae4f464fef9547546",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 233
+    },
+    "SIM-STAGE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Mark meaningful orchestration phases concisely",
+      "digest": "f7d5ec046165e0643f85560f3b3b5acc209d4dea2bd459fee9c23cf5dcee9cda",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 256
+    },
+    "SIM-PERF-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Optimize demonstrated bottlenecks",
+      "digest": "dea253e49b700662d750b0b56e6f5ec9df4c1741db8ac1bc790e86d18f5c1f9d",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 282
+    },
+    "SIM-CHANGE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Make the smallest sufficient modification",
+      "digest": "925e104d514fabee8d8ecc044a65270750a99e6aa3a5e6266aba2fc069018f25",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 307
+    },
+    "GO-FORMAT-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Standard tools own mechanical formatting",
+      "digest": "34c1720e4a266598c9dc49bd16ce1ef24269a8ccd9a65384e4aafb310010c93a",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 77
+    },
+    "GO-MODULE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Module dependency state is reproducible",
+      "digest": "c62193bc38eaff73c3f932457d73d16108b5ab58fbf871c2c2313d3a11bd185e",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 97
+    },
+    "GO-GENERATE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Committed generated artifacts are reproducible",
+      "digest": "dc2da7ab13c175e9848f521eade7b3be64bd7fa383b7bfbcf095f6d16f881ae1",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 126
+    },
+    "GO-NAME-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Identifiers follow Go casing and context",
+      "digest": "85c3305d1321ecd7930cddc8c6b9a082a2f07453e0e7da3d78a670d1421476ce",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 154
+    },
+    "GO-NAME-002": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Package and API names read naturally at call sites",
+      "digest": "d92fb25bdf0ace0460625b89100497c8307aa0a99c735c436506be43cfdfbb16",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 181
+    },
+    "GO-API-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "APIs expose the smallest stable behavior",
+      "digest": "c15a25ed678f932bd4515700a80ae1c566d8dc125e641dc592a58a3efc39e716",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 221
+    },
+    "GO-BOUNDARY-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Go boundaries produce domain-safe values",
+      "digest": "997496bac73e13440de2517197d8b10bb32a57b136a935472c8103cef47f6a7c",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 252
+    },
+    "GO-ERROR-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Errors preserve identity and ownership",
+      "digest": "5910bc3cc854613106f00dab567d931c81bf2470647f98ef4b28c89c8f3e28f3",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 293
+    },
+    "GO-ENTRY-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Entry boundaries own validation and response adaptation",
+      "digest": "e290d606ae96b0e740b0cb3030cd70e8d988ff16fa58ef68510f8b1b6758d365",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 331
+    },
+    "GO-LIFECYCLE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Goroutines and resources have observable owners",
+      "digest": "6b9bd935b0c97d81e794e1a57d6900f3080bdb7c120663712f68667282445fbf",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 371
+    },
+    "GO-COMPAT-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Exported Go contracts migrate deliberately",
+      "digest": "ccf108903f7705d0e6c996a73c7a1a441e566faf2e5e849282700a97648cd0a1",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 402
+    },
+    "GO-TEST-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Tests verify contracts and failure boundaries",
+      "digest": "f8600d3723df291ac9d14155106a531e3687f041b2e969e3319ed6174e00b60f",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 427
+    },
+    "GO-PERF-TARGET-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Performance work has an objective and stopping condition",
+      "digest": "3102b38912f3415e133bc024849a13317ebd518c2ca91efc7e25abd0bdaa5d0f",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 90
+    },
+    "GO-PERF-DIAGNOSE-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Representative evidence selects the bottleneck",
+      "digest": "02cdce63a9e5cef1c6a4af29cd7139bb84128407af481fdaf29b3cc43a707c50",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 120
+    },
+    "GO-PERF-CHANGE-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Each optimization tests a bounded hotspot hypothesis",
+      "digest": "316af24a77681de19c023d02e6b1457d48732bf5daaa795733b18e0f26cb5ea2",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 151
+    },
+    "GO-PERF-VERIFY-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Improvement claims survive comparison and re-diagnosis",
+      "digest": "4702a1709b39702b7be5993fe48cf24174f9a6aa737673551dcf9757bd4f9d27",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 183
+    },
+    "GO-PERF-LOWLEVEL-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Low-level code has a stricter admission gate",
+      "digest": "20b6acbf31f2659084fe9fa226f30b69631a93a796cbaa2d8a67a40edda383db",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 221
+    },
+    "GO-OPTION-USE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Functional options remain a conditional API choice",
+      "digest": "d3eeb2a43b22702771d9feaa54ec04fc5a47413f39e6e935822b401edb823b3a",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 93
+    },
+    "GO-OPTION-TYPE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Option types encode target and extension ownership",
+      "digest": "3f8ad73decf777f1ec4534c898ed38e22b9ff36f8aec2ecd95e49cbc8ddb000c",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 125
+    },
+    "GO-OPTION-APPLY-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Application is deterministic and effect-free",
+      "digest": "3156329a81f406f4c478c5b45d27a177b722b96e16d7c8266ededc6a07f9b903",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 161
+    },
+    "GO-OPTION-VALIDATE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Invalid option state fails through the constructor",
+      "digest": "976900bcd3bb816ef3ac838c8b41b4737f421a8f062aaf34fb28758815b297bc",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 196
+    },
+    "GO-OPTION-COMPAT-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Extensibility does not weaken Go compatibility",
+      "digest": "c2efe6ccc1d6332f522ecb36fd3a23bd17e46d2feadad373ac66a57fff3a91d4",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 225
+    },
+    "GO-OPTION-TEST-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Tests cover the option algebra",
+      "digest": "5037252d3b3294282012eecb43f40753ecdca065cc9f16cd095167efd853e93b",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 262
+    },
+    "GO-FACTORY-SURFACE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Factory evolution does not create fat implementer contracts",
+      "digest": "754cd0cd8d7faa540d4a92ba442253d6032a7fed43465de97957db1fb5a8a68f",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 92
+    },
+    "GO-FACTORY-DELEGATE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Each capability has a typed immutable delegate",
+      "digest": "dccb8f94165b2e74f76b3de2be0af3697006b04bcc8511016fcdf66b39480e73",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 127
+    },
+    "GO-FACTORY-CONSTRUCT-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Construction distinguishes absence from invalid injection",
+      "digest": "8e381b53c8a949a3a3d3573109b9f4d1605c4dd9b01756f7c65267d374ce242d",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 164
+    },
+    "GO-FACTORY-ABSENCE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Unsupported capability is an explicit stable outcome",
+      "digest": "b29acb788961e625623a94b450f797e90e4df0ad19a9bb523aadce4582e3995f",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 205
+    },
+    "GO-FACTORY-TEST-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Tests cover the complete capability matrix",
+      "digest": "dedfeeb09725186ac978ab71204509c9bfda73690af00dc8a3b8bd2ec0966fdf",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 243
+    },
+    "DOC-STATE-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Preserve engineering state and requirement strength",
+      "digest": "d2c14b1fb933916e680aef6cac8ca0422721fe82f63245c23614a5e5ae96ba23",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 94
+    },
+    "DOC-EVIDENCE-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Strong engineering claims identify their evidence",
+      "digest": "a9f5a81b7d54562fc756033c977452e02d311ad411f785c30d923712e833e7c4",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 128
+    },
+    "DOC-PROC-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Procedures expose material execution semantics",
+      "digest": "e79f1762d97a1541c9302b7c81d16733f382dd0b743d18958223890d985c804a",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 160
+    },
+    "DOC-TERM-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Documentation reuses owning technical terminology",
+      "digest": "b6d8654466bbe508a2d366978c83046181ff4421979c01031610f3db286d1ba9",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 192
+    },
+    "DOC-FRESH-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Current guidance stays distinct from historical records",
+      "digest": "9fca66afaaf87175ec54fa838a22a36b999882e40fd1de7661f82722c482fcdc",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 222
+    },
+    "DOC-DERIVED-AUTH-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Derived explanations preserve source authority",
+      "digest": "6c611623e09d8fc7e376e4145faac66e304dc224365ea0f5458110085e9316c8",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 92
+    },
+    "DOC-DERIVED-PROV-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Derived engineering claims carry source identity",
+      "digest": "60bca342f5c630fae2ce5fee1fa21598f20e3261e25d51f43d828d7a0dc4a924",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 124
+    },
+    "DOC-A11Y-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Unique engineering information has an equivalent representation",
+      "digest": "cef9d849439176038e8ad01af57c4ec6a8e9afc5769abfda4641261358b0b27f",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 160
+    }
+  }
+}

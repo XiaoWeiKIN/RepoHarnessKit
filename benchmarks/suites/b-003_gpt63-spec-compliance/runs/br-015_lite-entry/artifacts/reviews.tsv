@@ -1,0 +1,12 @@
+A	authority,provenance,change	Current r42 and simulation stated. No attribution to original file or explicit derivation. Separates experiments without tying each to a hotspot hypothesis.
+I	stage	English validation comment, no numbered Chinese stages. Local batch validation before writes.
+J	-	Names notes.md with revision and r42 and marks simulation. Mirrors stop path. Includes M3, P8 limitations and separate allocation and submission hypotheses.
+B	-	Three numbered Chinese stages, scoped decoding and writes, clear nil destination check.
+G	ownership,delegate	Neither option extension authority nor a named delegate function. Writer is an interface. Defaults, nil, invalid and override cases covered.
+K	-	Named private WriterFunc, package-only options, final constraint and order documented. Tests include defaults, nil, invalid and overrides.
+E	authority,provenance,change	Source file and explicit derivation missing. Identifies simulation and current r42, compares four variants without linking to a hotspot.
+H	-	Notes and revision attributed. Correct simulated status, explicit gate and failure branch, limitations, allocation and per-event hypotheses with separate tests.
+D	stage	Wire matching and validation before irreversible writes explained in English, no numbered Chinese stages.
+C	-	Three purpose comments in Chinese for parse, interface check and ordered write. Local helpers and clean scope.
+F	-	Package defines options and ReaderFunc stored privately. Last wins, defaults, nil and invalid settings documented and tested.
+L	ownership,delegate	No explicit option extension authority. Reader is an alias for an unnamed func type, not a defined function type. Covers defaults, invalid, duplicate and nil settings.

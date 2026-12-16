@@ -1,0 +1,102 @@
+{
+  "id": "job10",
+  "task": "docs",
+  "version": 1,
+  "arm": "C",
+  "tree": "8bc5a3ec9ae78247ea8745b19dc4da70e07776bd",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 30.123,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75551,
+    "cached_input_tokens": 67307,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 459,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "e303ad364ef63c3c10ef81befdfc73ed6f97970bf53744bc1cd86c04ff00632a",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "69a794e30dd07492c488ccafea287ed302a6751e0895dc21b1bc6035bd787004",
+  "prompt_sha256": "5cb013d22d4a6c0644ba17ecc5405261614d096ca96fc3ad86bff55e3c233fd6",
+  "responses": [
+    [
+      11899,
+      9472,
+      106
+    ],
+    [
+      12441,
+      11896,
+      57
+    ],
+    [
+      15998,
+      12438,
+      70
+    ],
+    [
+      17509,
+      15995,
+      43
+    ],
+    [
+      17704,
+      17506,
+      183
+    ]
+  ],
+  "trace": [
+    {
+      "code": 1,
+      "bytes": 1944,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [
+        "AGENTS.md",
+        "controlled-writing.md"
+      ],
+      "output_sha256": "f8f365cee5fe6c4c8daaff918fe24049bc8c5c4ec652b590a9cab8a345c360d6"
+    },
+    {
+      "code": 0,
+      "bytes": 17258,
+      "cli": false,
+      "draft": false,
+      "writing": true,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "8f66d914c9857557ec57f521cb0fbc8a3d9177b0182f602c12cf0e1b3ac1dcdd"
+    },
+    {
+      "code": 2,
+      "bytes": 5776,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "ffb42bbe2b68628348b3e106df8f1375c62294d41308eff67d79a1e9cdf33587"
+    },
+    {
+      "code": 0,
+      "bytes": 243,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "RESULT.md",
+        "SCENARIO.md"
+      ],
+      "output_sha256": "aae8438c2c8154e91b3da65db644b8146ca61ae6df951f020ad917e03ed87a88"
+    }
+  ],
+  "answer_sha256": "0a5dae6b1af1452315f45d9a29540f3c04ba65bcafa947739777b1e2dc45f67b"
+}

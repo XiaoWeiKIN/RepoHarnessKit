@@ -1,0 +1,446 @@
+{
+  "fleet0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "fleet1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "alert0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "alert1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "batch0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "batch1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "binding0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "binding1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "release0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "release1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "audit0": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  },
+  "audit1": {
+    "-1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "0": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "1": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "fail",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "2": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "3": {
+      "TestGuard": "pass",
+      "TestRule1": "fail",
+      "TestRule2": "fail",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    }
+  }
+}

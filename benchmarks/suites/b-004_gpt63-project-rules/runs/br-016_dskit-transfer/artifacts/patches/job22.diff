@@ -1,0 +1,134 @@
+diff --git a/concurrency/runner.go b/concurrency/runner.go
+index 023be10..a64361f 100644
+--- a/concurrency/runner.go
++++ b/concurrency/runner.go
+@@ -83,12 +83,17 @@ func CreateJobsFromStrings(values []string) []interface{} {
+ }
+ 
+ // ForEachJob runs the provided jobFunc for each job index in [0, jobs) up to concurrency concurrent workers.
++// A nonpositive concurrency allows all jobs to run concurrently.
+ // The execution breaks on first error encountered.
+ func ForEachJob(ctx context.Context, jobs int, concurrency int, jobFunc func(ctx context.Context, idx int) error) error {
+ 	if jobs == 0 {
+ 		return nil
+ 	}
+ 
++	if concurrency <= 0 {
++		concurrency = jobs
++	}
++
+ 	// Initialise indexes with -1 so first Inc() returns index 0.
+ 	indexes := atomic.NewInt64(-1)
+ 
+@@ -113,3 +118,26 @@ func ForEachJob(ctx context.Context, jobs int, concurrency int, jobFunc func(ctx
+ 	// Wait until done (or context has canceled).
+ 	return g.Wait()
+ }
++
++// ForEachJobMergeResults runs jobFunc for each job using ForEachJob and concatenates
++// the results in input order. It returns a non-nil slice on success and nil on error.
++func ForEachJobMergeResults[J, R any](ctx context.Context, jobs []J, concurrency int, jobFunc func(context.Context, J) ([]R, error)) ([]R, error) {
++	results := make([][]R, len(jobs))
++	err := ForEachJob(ctx, len(jobs), concurrency, func(ctx context.Context, idx int) error {
++		var err error
++		results[idx], err = jobFunc(ctx, jobs[idx])
++		return err
++	})
++	if err != nil {
++		return nil, err
++	}
++	size := 0
++	for _, result := range results {
++		size += len(result)
++	}
++	merged := make([]R, 0, size)
++	for _, result := range results {
++		merged = append(merged, result...)
++	}
++	return merged, nil
++}
+diff --git a/concurrency/runner_merge_test.go b/concurrency/runner_merge_test.go
+new file mode 100644
+index 0000000..730212d
+--- /dev/null
++++ b/concurrency/runner_merge_test.go
+@@ -0,0 +1,79 @@
++package concurrency
++
++import (
++	"context"
++	"errors"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestForEachJobNonpositiveConcurrency(t *testing.T) {
++	for _, limit := range []int{0, -1} {
++		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++		var started atomic.Int32
++		ready := make(chan struct{})
++		err := ForEachJob(ctx, 3, limit, func(ctx context.Context, idx int) error {
++			if started.Add(1) == 3 {
++				close(ready)
++			}
++			select {
++			case <-ready:
++				return nil
++			case <-ctx.Done():
++				return ctx.Err()
++			}
++		})
++		cancel()
++		require.NoError(t, err)
++		require.EqualValues(t, 3, started.Load())
++	}
++}
++
++func TestForEachJobMergeResults(t *testing.T) {
++	for _, limit := range []int{-1, 0, 1, 2} {
++		got, err := ForEachJobMergeResults(context.Background(), []string{"ab", "", "c", "ab"}, limit, func(_ context.Context, job string) ([]byte, error) {
++			return []byte(job), nil
++		})
++		require.NoError(t, err)
++		require.Equal(t, []byte("abcab"), got)
++	}
++}
++
++func TestForEachJobMergeResultsEmpty(t *testing.T) {
++	for _, jobs := range [][]int{nil, {1, 2}} {
++		got, err := ForEachJobMergeResults(context.Background(), jobs, 0, func(context.Context, int) ([]int, error) {
++			return nil, nil
++		})
++		require.NoError(t, err)
++		require.Equal(t, []int{}, got)
++	}
++}
++
++func TestForEachJobMergeResultsFailure(t *testing.T) {
++	wantErr := errors.New("failed")
++	calls := 0
++	got, err := ForEachJobMergeResults(context.Background(), []int{1, 2, 3}, 1, func(_ context.Context, job int) ([]int, error) {
++		calls++
++		if job == 2 {
++			return []int{job}, wantErr
++		}
++		return []int{job}, nil
++	})
++	require.ErrorIs(t, err, wantErr)
++	require.Nil(t, got)
++	require.Equal(t, 2, calls)
++}
++
++func TestForEachJobMergeResultsCanceled(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	got, err := ForEachJobMergeResults(ctx, []int{1}, -1, func(context.Context, int) ([]int, error) {
++		t.Error("unexpected job after cancellation")
++		return nil, nil
++	})
++	require.ErrorIs(t, err, context.Canceled)
++	require.Nil(t, got)
++}

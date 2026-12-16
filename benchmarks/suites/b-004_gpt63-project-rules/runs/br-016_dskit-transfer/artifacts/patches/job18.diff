@@ -1,0 +1,59 @@
+diff --git a/multierror/multierror.go b/multierror/multierror.go
+index 68b73e2..532bfe1 100644
+--- a/multierror/multierror.go
++++ b/multierror/multierror.go
+@@ -5,7 +5,6 @@ package multierror
+ 
+ import (
+ 	"bytes"
+-	"errors"
+ 	"fmt"
+ )
+ 
+@@ -62,14 +61,7 @@ func (es nonNilMultiError) Error() string {
+ 	return buf.String()
+ }
+ 
+-// Is attempts to match the provided error against errors in the error list.
+-//
+-// This function allows errors.Is to traverse the values stored in the MultiError.
+-func (es nonNilMultiError) Is(target error) bool {
+-	for _, err := range es {
+-		if errors.Is(err, target) {
+-			return true
+-		}
+-	}
+-	return false
++// Unwrap exposes the errors in insertion order to errors.Is and errors.As.
++func (es nonNilMultiError) Unwrap() []error {
++	return es
+ }
+diff --git a/multierror/as_test.go b/multierror/as_test.go
+new file mode 100644
+index 0000000..546558f
+--- /dev/null
++++ b/multierror/as_test.go
+@@ -0,0 +1,23 @@
++package multierror
++
++import (
++	"errors"
++	"fmt"
++	"strconv"
++	"testing"
++)
++
++func TestMultiError_As(t *testing.T) {
++	first := &strconv.NumError{Func: "Atoi", Num: "a", Err: strconv.ErrSyntax}
++	second := &strconv.NumError{Func: "Atoi", Num: "b", Err: strconv.ErrSyntax}
++	err := New(errors.New("other"), fmt.Errorf("wrapped: %w", first), second).Err()
++
++	var got *strconv.NumError
++	if !errors.As(err, &got) || got != first {
++		t.Fatalf("errors.As returned %v, want first wrapped error %v", got, first)
++	}
++	want := fmt.Sprintf("3 errors: other; wrapped: %v; %v", first, second)
++	if err.Error() != want {
++		t.Fatalf("got %q, want %q", err, want)
++	}
++}

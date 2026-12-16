@@ -1,0 +1,119 @@
+{
+  "id": "job20",
+  "task": "reserve",
+  "version": 2,
+  "arm": "H",
+  "tree": "753299f1a3c22fab6372a47c74bf7c181892c62e",
+  "code": 0,
+  "setup_s": 0.0017300418112426996,
+  "elapsed": 67.9,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 79703,
+    "cached_input_tokens": 73779,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2312,
+    "reasoning_output_tokens": 85
+  },
+  "events_sha256": "57334b50ffc26daa80c58555a4ee343606b6200b2a7e4d87e9c7359b7204fe51",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "26bf135a49a7649a32b9825b178f6442282f76743db3cad3468e06a29a3c8252"
+  },
+  "patch_sha256": "061ee3ffa32051a309310e9a29b021c19954684dc222bc62beafb7508826aa66",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.348s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrderAndStoreFailure": "fail",
+        "TestReserveInvalidBatch": "pass",
+        "TestReserveDecodeCause": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:35: calls [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 44}], err <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrderAndStoreFailure": "pass",
+        "TestReserveInvalidBatch": "fail",
+        "TestReserveDecodeCause": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:56: body : calls [{ 0}], err invalid request: body must be a nonempty JSON array of objects"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

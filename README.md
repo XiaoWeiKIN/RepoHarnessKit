@@ -86,6 +86,11 @@ irreversible operations, reliability claims, releases, and durable decisions
 promote to Governed. Human authority, destructive/external actions, security,
 data integrity, and evidence integrity remain hard boundaries in every mode.
 
+In Adaptive Explore, Core 1.8.0 can show short reminders for the current task
+and a pointer to the full index. Build and Governed still require the exact
+activated text. Codex now batches candidate review and can request compact
+receipts without dropping the verified text. See [task reminders and limits](docs/releases/0.17.0.md).
+
 ## Evidence moves forward without losing authority
 
 ```mermaid
@@ -183,6 +188,32 @@ For an unfinished Explore/Build task, the explicit [Session Handoff / Resume CLI
 ### Check whether earlier test evidence still applies
 
 An explicitly executed command can now produce a [Revision-bound Verification Receipt](references/verification-receipt.md). Its `check` operation compares Git HEAD, staged index, visible worktree changes, selected input bytes and pinned Harness/Spec file bytes against the recorded revision. A changed input yields `stale`; a matching snapshot proves only the scope of the *recorded command*, not task completion or authorization. A Session Handoff can optionally read the same receipt during Resume. The CLI is opt-in and does not automatically execute CI or install Hooks.
+
+The eight Skill entrypoints keep the decisions and constraints needed at activation.
+The six writing workflows share a [short guide](references/controlled-writing.md).
+Open the relevant section of the [full reference](references/writing-details.md)
+for translation, disputed meaning, accessibility or detailed editorial checks.
+Both files ship inside each participating Skill for offline use.
+
+## Standalone Codex guidance
+
+Use this version of the `$repo-foundry-ai` Skill in Codex.
+
+> Draft a Lite AGENTS.md from this project's tests, callers and fixes. Include only easy-to-miss contracts, cite the evidence and show me the preview.
+
+The current agent reviews repository evidence once at setup. Routine tasks read only
+the resulting file. Run these commands from the kit to list leads or preview a minimal
+starter without calling a model.
+
+```bash
+python3 scripts/foundryctl.py --repo /path/to/project lite --discover
+python3 scripts/foundryctl.py --repo /path/to/project lite
+```
+
+The [Lite guide](references/lite.md) explains how to supply
+reviewed rules and create the file. A root `go.mod` or `go.work` adds a Go verification
+hint. Lite installs no hooks, Router or catalog and produces no enforcement receipts.
+Keep the [managed Harness](references/bootstrap.md) for audited work.
 
 ## Install once, enable each repository explicitly
 
@@ -290,10 +321,9 @@ and is a no-op when that release is already active. It resolves the release tag
 to an immutable commit, records the archive SHA-256, and validates the staged
 package before activation.
 
-The latest published distribution is **0.15.4**. Source `VERSION` **0.15.5**
-is an **unpublished candidate** for the new Core/Codex/Claude project Skill
-branding. Do not install or use `upgrade --to 0.15.5` with the published 0.15.4
-CLI; a future released installer must provide the matching target first.
+Source version **0.17.0** is an unpublished candidate with focused task reminders.
+The published 0.15.4 CLI can only install its bundled version. See the
+[candidate notes](docs/releases/0.17.0.md) for a local preview.
 
 Repository migration remains a separate, preview-first operation. After a
 distribution upgrade, run this in each existing project and replace `0.15.4`

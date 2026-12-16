@@ -1,0 +1,34 @@
+{
+  "cli": "0.178.0-alpha.5",
+  "cli_sha256": "3b5d27fa797887349bf144e55dfcd1529edb0aee72f073d0f0ec1afacc7a8b56",
+  "go": "go1.25.4 darwin/arm64",
+  "python": "3.10.4",
+  "macos": "15.7.3",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "limit_seconds": 480,
+  "parallel_sessions": 6,
+  "source": "github.com/VictoriaMetrics/metricsql",
+  "local_fork": "github.com/XiaoWeiKIN/metricsql",
+  "subjects": {
+    "fold": {
+      "parent": "79f48bd535ad8ea14d614ea12b99e77ea99f3431",
+      "fix": "59e551fe6d0d9f7762d5dea3e2b51e653ad35fc0",
+      "parent_sha256": "37b44bdc7d65678051db779d6510b1bd5b4caf5f0016f265721f69f8372af5ae",
+      "fix_sha256": "a894c4ad2608c7b1938af1370326058d27351d466b17be09ee669ae3371e1498"
+    },
+    "format": {
+      "parent": "b62ee31de93c89928acf775dff2447f4312af41c",
+      "fix": "e0dbf51c37191e80713e838fe79e742b75448887",
+      "parent_sha256": "252f9d1daf0bd2ba8ec7db2ae0c519d9528800da3daa007493d4d0d4f971f5b7",
+      "fix_sha256": "2c0a60508933c0863649a93a78a642cc0a3dbb379c79f68cf07c5dd95804c7f2"
+    },
+    "branches": {
+      "parent": "614988e9aa425875cf0b5d51ca575a700a038ce8",
+      "fix": "fcfb7e285e17b592ff0f952df01c31707f9288be",
+      "parent_sha256": "952eee02dbe0acc180a141aa9005aee0507035a3518f83ce7bf162efe65a72ea",
+      "fix_sha256": "d2d69e3a2e05f38d6faf06deca8167d7278685eb3e8f61a7fe669d0765fac531"
+    }
+  },
+  "index_binary_sha256": "a18c34faa9c3373569f520a6c35eb83f4760110ae5e8ea9c6a6eb0c3ab32fd02"
+}

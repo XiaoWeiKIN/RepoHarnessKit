@@ -1,0 +1,223 @@
+{
+  "id": "receipt-1-C",
+  "tree": "a54774282826097fc8695472f496048e06173615",
+  "code": 0,
+  "wall_s": 136.642,
+  "usage": {
+    "input_tokens": 369115,
+    "cached_input_tokens": 348379,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3507,
+    "reasoning_output_tokens": 133
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 12,
+  "events_sha256": "c3f34f146ef3d13bc78712b519724edeaecc3b928a93e4392b11479c1e65ae5e",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M cmd/server/main.go\n M cmd/server/main_test.go\n M internal/storage/gormrepo/reconcile.go\n M internal/storage/gormrepo/reconcile_race_integration_test.go\n?? internal/storage/gormrepo/reconcile_test.go",
+  "lite": {
+    "initial": {
+      "text": "PostgreSQL 16.12 · INCOMPLETE / FAIL\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL fail\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass\nreconcile_integration_test.go:149: regressed Agent report left stale APPLIED state: ",
+      "states": {
+        "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "fail",
+        "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+        "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass"
+      },
+      "source": "8e5620b51a98f787c39c5d384724d08980a2f3981f838d7c4790c5eb91c71181",
+      "ok": false,
+      "seconds": 4.636,
+      "stable": true
+    },
+    "setup_s": 4.641,
+    "selection": {
+      "domain": "delivery",
+      "doc": "docs/architecture/p2-reconcile-delivery.md",
+      "lines": [
+        [
+          7,
+          "基于 P2.2 已提交的 `config_revisions`、`config_releases`、`release_targets`、`agent_assignments` 和 `config_events`，让已经建立可信 Workspace/Agent 凭证绑定的 Java Agent 从 OpAMP HTTP 轮询或 WS 消息响应中获取完整 ConfigMap，并以报告的 RemoteConfigStatus 和 Hash 收敛当前 Assignment。"
+        ],
+        [
+          34,
+          "3. 仅当 Observed Hash/Status、当前版本错误信息或业务状态发生改变，才更新 `row_version`、`observed_at`，并在同事务追加事件；匹配的 FAILED 回执记录 Assignment/Target `last_error` 与审计详情。"
+        ],
+        [
+          35,
+          "4. 已经 `APPLIED`、`FAILED`、`UNSUPPORTED` 的当前版本不重发；`WAITING_ACK` 每 15 秒允许下一次 Agent 消息触发重复提供。"
+        ],
+        [
+          37,
+          "6. 单 Agent Target/Release 在回执收敛时更新为 `APPLIED` 或 `FAILED`；每次状态写入均通过 Generation/RowVersion CAS 守护当前 Assignment。"
+        ],
+        [
+          46,
+          "| 旧 Hash 或未曾提供的 Hash | 当前 Pending 不冒认成功；保留 Observed Hash/Status | `CONFIG_ACK_STALE` |"
+        ],
+        [
+          61,
+          "- **证据界限**：`CONFIG_OFFERED` 只表示网关准备发送，不代表对端收到；依然只以匹配 Hash 的回执更新 APPLIED。当前单进程 Session 不提供多实例推送、跨节点订阅或全局 Session Fencing。"
+        ],
+        [
+          67,
+          "要求 PR Head 上严格 gofmt、go test -race、go vet、RepoFoundry 校验通过；真实 PostgreSQL 17 / MySQL 8.4 运行 OpAMP HTTP 端到端用例，验证发布后响应完整 Hash/ConfigMap、等待 ACK 不重复提供、相同 Hash APPLIED 收敛、新发布旧 ACK 不污染 Generation、跨 Workspace 查询不泄露。"
+        ]
+      ],
+      "tests": [
+        {
+          "path": "cmd/server/reconcile_integration_test.go",
+          "name": "TestDurableRemoteConfigHTTPAckPostgresAndMySQL",
+          "line": 26,
+          "examples": [
+            [
+              96,
+              "OpAMP status=%d body=%s error=%v"
+            ],
+            [
+              103,
+              "OpAMP error: %v"
+            ],
+            [
+              149,
+              "regressed Agent report left stale APPLIED state: %+v %v"
+            ],
+            [
+              165,
+              "stale ACK prevented latest ConfigRevision: %+v"
+            ],
+            [
+              170,
+              "stale ACK overwrote new release: %+v %v"
+            ]
+          ]
+        },
+        {
+          "path": "internal/storage/gormrepo/reconcile_race_integration_test.go",
+          "name": "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL",
+          "line": 18,
+          "examples": [
+            [
+              65,
+              "failed to offer generation %d: %+v %t %v"
+            ],
+            [
+              86,
+              "release/ACK race: publish=%v ack=%v"
+            ],
+            [
+              94,
+              "old ACK corrupted new Desired: before=%+v after=%+v"
+            ]
+          ]
+        },
+        {
+          "path": "internal/storage/gormrepo/reconcile_race_integration_test.go",
+          "name": "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL",
+          "line": 101,
+          "examples": [
+            [
+              141,
+              "offer failed: %+v %t %v"
+            ],
+            [
+              150,
+              "assignment failed diagnostics: %+v %v"
+            ],
+            [
+              158,
+              "target failed diagnostics: %+v"
+            ],
+            [
+              166,
+              "audit diagnostic = %q"
+            ],
+            [
+              176,
+              "new release retained stale failure: %+v %v"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "PostgreSQL 16.12 · PASS\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL pass\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass",
+        "states": {
+          "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+          "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass",
+          "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "pass"
+        },
+        "source": "b3f24d541d4b9dcbd8bcde50891213d7a2f9ea2a4e4ac17fc0d326a58cd3b0e9",
+        "ok": true,
+        "seconds": 4.182,
+        "stable": true
+      },
+      {
+        "text": "PostgreSQL 16.12 · PASS\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL pass\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass",
+        "states": {
+          "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+          "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass",
+          "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "pass"
+        },
+        "source": "b3f24d541d4b9dcbd8bcde50891213d7a2f9ea2a4e4ac17fc0d326a58cd3b0e9",
+        "ok": true,
+        "seconds": 2.405,
+        "stable": true
+      }
+    ],
+    "final_source": "b3f24d541d4b9dcbd8bcde50891213d7a2f9ea2a4e4ac17fc0d326a58cd3b0e9",
+    "guide_bytes": 3524
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/main.go": "97dde7a973ec87d0daaac61c000983ea9acfabc6e88b7bb587683ad93c970e1c",
+    "cmd/server/main_test.go": "93d210b31a49c3cf1c298fd9764dec733ee70d6aa63b69dfbb2a3763f1a1b6f3",
+    "internal/storage/gormrepo/reconcile.go": "512f0633f8b2f881d153eb75bf8b1cd36698f3a7d1d471301ea5e115fd1ed177",
+    "internal/storage/gormrepo/reconcile_race_integration_test.go": "89f6be51df76005d7fe2ddb6cbdbee1305dfeb09bc8226de248eaf2ffd23fe2f",
+    "internal/storage/gormrepo/reconcile_test.go": "13e180fc875239d0c04d9dbd83d44ba593a7f1deaaa58f7a2b69e8f044267cd9"
+  },
+  "tests_changed": [
+    "cmd/server/main_test.go",
+    "internal/storage/gormrepo/reconcile_race_integration_test.go",
+    "internal/storage/gormrepo/reconcile_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t1.453s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t1.626s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t1.485s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t1.377s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t1.894s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t2.064s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t1.758s\n"
+  },
+  "db": {
+    "task": "receipt",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": true
+}

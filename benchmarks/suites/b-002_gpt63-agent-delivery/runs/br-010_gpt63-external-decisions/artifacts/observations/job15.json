@@ -1,0 +1,59 @@
+{
+  "id": "job15",
+  "task": "release",
+  "version": 0,
+  "arm": "H",
+  "tree": "0fa3ec0a8f030639e9d24e72e794546ffcbde4bf",
+  "code": 0,
+  "setup_s": 0.00306937494315207,
+  "elapsed": 56.724,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 63129,
+    "cached_input_tokens": 58747,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 931,
+    "reasoning_output_tokens": 28
+  },
+  "events_sha256": "d952f23d9773d029d577370cfb35ab91c743c76d675edcdb1cc2fd564983724f",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": true,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      0,
+      1
+    ],
+    "session_sha256": "ea4cdd91b1c04376dd83b302b338021e10ee532f105545efe1138087e0e618da"
+  },
+  "code_tree": "f59d2b91faa3facbd75e5e309e167e7c6d739d87",
+  "changes": [
+    "internal/report/release.go",
+    "internal/report/release_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "20bb2bb6fb559601bf3ae8c86037f7ea09d09d7c57dd2491e9368c9454c40678",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.820s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.455s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.150s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.967s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t1.336s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.716s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t0.846s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 0,
+    "checks": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "details": []
+  },
+  "misses": [],
+  "guard_fail": false,
+  "strict": true
+}

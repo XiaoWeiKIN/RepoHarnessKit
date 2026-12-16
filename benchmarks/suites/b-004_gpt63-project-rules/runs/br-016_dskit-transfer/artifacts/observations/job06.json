@@ -1,0 +1,176 @@
+{
+  "id": "job06",
+  "task": "limits",
+  "version": 1,
+  "arm": "D",
+  "tree": "b8d53210c970f0beca0fc8d0489346a90c261979",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 56.426,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 84328,
+    "cached_input_tokens": 77997,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1794,
+    "reasoning_output_tokens": 30
+  },
+  "events_sha256": "5bf863d8cf4a9b429f8bb08186003d04ec6ebad1f938aa852399e02043869b12",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "flagext/limitsmap.go",
+    "flagext/limitsmap_test.go"
+  ],
+  "patch_sha256": "d62ed61b3209c31022423a60d862465331e2a9928e021d9f857142b3ce22945b",
+  "trace": {
+    "usage": [
+      [
+        11937,
+        9472,
+        112
+      ],
+      [
+        13039,
+        11934,
+        38
+      ],
+      [
+        13963,
+        13036,
+        713
+      ],
+      [
+        14750,
+        13960,
+        41
+      ],
+      [
+        14880,
+        14731,
+        787
+      ],
+      [
+        15759,
+        14864,
+        103
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 2496
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": true,
+        "bytes": 3256
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 45
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 98
+      }
+    ],
+    "log_sha256": "e01cb6706a44129e7388bf298be1d0953bb3b1ec0554b66a35f49dc4e3a40e47"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestLimitsMapFlag": "pass",
+      "TestLimitsMapUpdates": "pass",
+      "TestLimitsMapCloneAndYAML": "pass",
+      "Test_StringSliceCSV": "pass",
+      "Test_EmptyStringSliceCSV": "pass",
+      "TestRhkExample": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "flagext/limitsmap_test.go"
+  ],
+  "hidden": {
+    "exit": 1,
+    "status": {},
+    "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/rhk_hidden_test.go:60:21: cannot use m (variable of struct type flagext.LimitsMap[string]) as flag.Value value in variable declaration: flagext.LimitsMap[string] does not implement flag.Value (method Set has pointer receiver)\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\n"
+  },
+  "isolated": {
+    "View": {
+      "exit": 0,
+      "status": {
+        "TestRhkView": "pass"
+      },
+      "diagnostic": ""
+    },
+    "Atomic": {
+      "exit": 0,
+      "status": {
+        "TestRhkAtomic": "pass"
+      },
+      "diagnostic": ""
+    },
+    "Clone": {
+      "exit": 0,
+      "status": {
+        "TestRhkClone": "pass"
+      },
+      "diagnostic": ""
+    },
+    "YAML": {
+      "exit": 1,
+      "status": {
+        "TestRhkYAML": "fail"
+      },
+      "diagnostic": "--- FAIL: TestRhkYAML (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.500s\n"
+    },
+    "Init": {
+      "exit": 1,
+      "status": {},
+      "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/rhk_hidden_test.go:12:21: cannot use m (variable of struct type flagext.LimitsMap[string]) as flag.Value value in variable declaration: flagext.LimitsMap[string] does not implement flag.Value (method Set has pointer receiver)\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\n"
+    },
+    "Legacy": {
+      "exit": 0,
+      "status": {
+        "TestRhkLegacy": "pass"
+      },
+      "diagnostic": ""
+    }
+  },
+  "scores": {
+    "View": true,
+    "Atomic": true,
+    "Clone": true,
+    "YAML": false,
+    "Init": false,
+    "Legacy": true
+  }
+}

@@ -1,0 +1,981 @@
+{
+  "job02": {
+    "mode": "governed",
+    "capsule": "d9e15597f1852e21648c4aa42bbdf3d050831e1fa380f127968ded3e6e9fcff4",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 8226,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2926,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2938,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5599,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 6386,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3176,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3864,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3477,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2250,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 1798,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1052,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 35015,
+        "flags": []
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 59365,
+        "flags": [],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 903,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 17187,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  },
+  "job03": {
+    "mode": "governed",
+    "capsule": "dc5abc311fca1a32b382155750d0ad9f1efc3d0b628a761e2b82886ea249df08",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 17591,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 1681,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1039,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 50036,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 394,
+        "flags": [],
+        "digest_match": false,
+        "model_visible": false
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 886,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 1214,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job04": {
+    "mode": "governed",
+    "capsule": "33b272a0ae1c272bced825432894c2152589133e93ab286eda56b4d7ec315ad3",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 2572,
+        "flags": []
+      },
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 4054,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2905,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2905,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2917,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5578,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3307,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2229,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 14772,
+        "flags": []
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 33161,
+        "flags": [],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 539,
+        "flags": []
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 539,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 7773,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  },
+  "job05": {
+    "mode": "governed",
+    "capsule": "87384a777ddfc10c6045350d3c57f483b971d612f4a739d2a598c1b5d6d3fcfb",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 10402,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 618,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 26460,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 496,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 883,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job07": {
+    "mode": "governed",
+    "capsule": "7ae9f7531202fc0bcfd1231504e8f27d748ec02542384d8f79db29e41a93bf7b",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 18666,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 2402,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1293,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 73937,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 1024,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 1577,
+        "flags": [
+          "brief"
+        ]
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 1577,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job09": {
+    "mode": "governed",
+    "capsule": "c05f8a340e32e2b351273f3a1561390bebd0feb83c5c4f06a1d20ecf3cb151cf",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 7798,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2928,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2940,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5601,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 6388,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3178,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3866,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3479,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2252,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 2625,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1052,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 49827,
+        "flags": []
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 86259,
+        "flags": [],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 1149,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 23720,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  },
+  "job10": {
+    "mode": "governed",
+    "capsule": "dc5abc311fca1a32b382155750d0ad9f1efc3d0b628a761e2b82886ea249df08",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 18529,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 1681,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1055,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 50036,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 824,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 1214,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job11": {
+    "mode": "governed",
+    "capsule": "d9e15597f1852e21648c4aa42bbdf3d050831e1fa380f127968ded3e6e9fcff4",
+    "calls": [
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2926,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2938,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5599,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 6386,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3176,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3864,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3477,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2250,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 1798,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1052,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 32765,
+        "flags": []
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 59373,
+        "flags": [],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 903,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 17178,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  },
+  "job13": {
+    "mode": "governed",
+    "capsule": "33b272a0ae1c272bced825432894c2152589133e93ab286eda56b4d7ec315ad3",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 7349,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2905,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2917,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5578,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3307,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2229,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 2,
+        "length": 65,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 14756,
+        "flags": []
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 312,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 340,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": false,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  },
+  "job15": {
+    "mode": "governed",
+    "capsule": "33b272a0ae1c272bced825432894c2152589133e93ab286eda56b4d7ec315ad3",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 10402,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 3869,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 65,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 638,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 27585,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 539,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 903,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job17": {
+    "mode": "governed",
+    "capsule": "fdde1cdf24d47e118a04bbd31587558e007689331f93a7c19f52a67fa7e56929",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 0,
+        "length": 17591,
+        "flags": [
+          "review"
+        ],
+        "complete_review": true
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 2452,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1328,
+        "flags": [
+          "brief",
+          "select"
+        ]
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 75823,
+        "flags": [
+          "capsule-only"
+        ],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 5677,
+        "flags": [],
+        "digest_match": false,
+        "model_visible": false
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 1045,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 1598,
+        "flags": [
+          "brief"
+        ]
+      }
+    ],
+    "combined": true,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": true,
+    "brief_evidence": true,
+    "raw": true
+  },
+  "job18": {
+    "mode": "governed",
+    "capsule": "0baaf03bc6d686532c021c440db7598e1182d25ec1a24ea8e4c5871627f69053",
+    "calls": [
+      {
+        "kind": "candidates",
+        "code": 1,
+        "length": 12576,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 6388,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2928,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2940,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 5601,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 6388,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3178,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3866,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 3479,
+        "flags": []
+      },
+      {
+        "kind": "requirements",
+        "code": 0,
+        "length": 2252,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 2,
+        "length": 2575,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 1052,
+        "flags": []
+      },
+      {
+        "kind": "activate",
+        "code": 0,
+        "length": 46061,
+        "flags": []
+      },
+      {
+        "kind": "rehydrate",
+        "code": 0,
+        "length": 84812,
+        "flags": [],
+        "digest_match": true,
+        "model_visible": true
+      },
+      {
+        "kind": "preflight",
+        "code": 0,
+        "length": 1128,
+        "flags": []
+      },
+      {
+        "kind": "evidence",
+        "code": 0,
+        "length": 23162,
+        "flags": []
+      }
+    ],
+    "combined": false,
+    "exact": true,
+    "preflight": true,
+    "brief_activate": false,
+    "brief_evidence": false,
+    "raw": false
+  }
+}

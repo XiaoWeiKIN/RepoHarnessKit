@@ -1,0 +1,62 @@
+{
+  "id": "branches-1-B",
+  "tree": "41e6f276851f1be4e4a60b8756b035a0215cafc0",
+  "code": 0,
+  "wall_s": 256.481,
+  "usage": {
+    "input_tokens": 1369797,
+    "cached_input_tokens": 1320098,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7525,
+    "reasoning_output_tokens": 473
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 41,
+  "events_sha256": "6cc0cf14c494825af30246f50c29f0e79e7a180112e84bdc989da1f1485bff3c",
+  "stderr_sha256": "90751e9c89f611b8d6b3e97dec80551451d1a978fc28f933e1ce38870e545bc1",
+  "modes": [
+    "build"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M parser.go\n M parser_test.go\n M prettifier.go\n M prettifier_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "966e86c58e3938dbe8f3a94e45625a6efdd4e051087976298abcf46b99321b89",
+    "parser_test.go": "0811db5ded45365434b092387021d5c5b0ddde4a85ea0b2e98ebd2bc178039ad",
+    "prettifier.go": "5f943a4e0ca40768293b37f5aa039a693bae091f6606ffd1640cb40f2b54a838",
+    "prettifier_test.go": "7fa14c9620941cd80011fcd672604515885ef8e78b58411570a51824dbcf2c2c"
+  },
+  "tests_changed": [
+    "parser_test.go",
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.329s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.452s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true
+}

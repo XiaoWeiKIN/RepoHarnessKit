@@ -1,0 +1,5 @@
+{
+  "service": "修复 SERVICE selector 在同名服务跨环境时误匹配的问题。指定环境必须精确匹配，未指定环境仍可匹配任意环境，不能改变其他 scope 或 canonical JSON 和 hash。补回归测试。",
+  "utf8": "Go 的 JSON 编码会把非法 UTF-8 替换成 U+FFFD，导致不同 selector 得到同一身份。修复 Selector.Canonical，让所有 scope 的非法 UTF-8 都返回 ErrInvalid 和空结果，合法输入（包括真正的 U+FFFD）保持原始 JSON 和摘要。补回归测试。",
+  "sampling": "只补 JavaSamplingBody 的合同测试，锁住 0、负零、0.1、1 的 canonical JSON 精确字节和 SHA-256，覆盖 NaN、正负无穷、刚好越过上下界时的 ErrInvalid 以及空结果。不要修改生产代码。"
+}

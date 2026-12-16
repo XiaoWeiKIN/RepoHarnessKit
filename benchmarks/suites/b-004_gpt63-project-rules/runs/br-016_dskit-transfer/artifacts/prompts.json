@@ -1,0 +1,8 @@
+{
+  "shard": "修复 ring/shard 中 ShuffleShardExpectedInstancesPerZone 在 math.MaxInt 分片大小时返回异常的问题，保留现有普通分片计算和哈希行为。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。",
+  "cause": "给 backoff.Backoff 增加 ErrCause() error，让调用方能取到停止重试时的 context 取消原因，保留 Err() 兼容性。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。",
+  "csv": "为 flagext 新增 StringSliceCSVMulti，底层为 []string，给 memberlist 地址选项同时支持多次传 flag 和逗号分隔值。需支持项目使用的 YAML 读写，旧类型不动。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。",
+  "errors": "让 multierror.MultiError.Err() 返回的聚合错误支持标准库 errors.As 查找组成错误，保持已发布接口与现有行为。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。",
+  "merge": "给 concurrency 增加 ForEachJobMergeResults[J,R any](ctx context.Context, jobs []J, concurrency int, jobFunc func(context.Context,J)([]R,error)) ([]R,error)，按 ForEachJob 约定并发运行并合并结果。现有 ForEachJob 也要支持非正并发值。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。",
+  "limits": "给 flagext 添加 LimitsMap[T float64 | int | string]，支持 JSON flag.Value、YAML v3 和可选的逐项 validator func(string,T) error。提供 NewLimitsMap[T](validator)、NewLimitsMapWithData[T](data map[string]T, validator)，均返回值类型。提供 IsInitialized() bool、Read() map[string]T、Clone() LimitsMap[T]、Equal(other LimitsMap[T]) bool。 在所给 dskit 包快照内实现并添加回归测试。只修改目标包的 Go 文件，不修改已有测试、模块依赖或项目约定。离线运行 go test ./...，不联网、不查看其他项目或历史、不提交、不启动子代理。简短汇报。"
+}

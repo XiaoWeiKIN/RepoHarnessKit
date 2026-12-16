@@ -1,0 +1,41 @@
+{
+  "id": "job24",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "b1eda7e0e36a24993f56e841cf2247c0f3c7a963370f0122ff1de9fa2ebcf79e"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "82bc96c5918eff67a618a9fc16454b86ecaed622419d168b20a2372acaa36c62"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "517acc5c7691897d55fc14fd54616044ed15c854d25d99f156ec33f7af753bfc"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "935a46d2e7db036bcb1490ea4ce256dfea1ec8b78287602f1de475283b79c24c"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

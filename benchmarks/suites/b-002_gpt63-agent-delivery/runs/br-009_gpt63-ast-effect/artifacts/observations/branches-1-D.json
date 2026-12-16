@@ -1,0 +1,473 @@
+{
+  "id": "branches-1-D",
+  "tree": "57afb8abadca8a3bc43224fa8d37e20ac0df0659",
+  "code": 0,
+  "wall_s": 105.023,
+  "usage": {
+    "input_tokens": 255460,
+    "cached_input_tokens": 235317,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2955,
+    "reasoning_output_tokens": 237
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 10,
+  "events_sha256": "1e92bb88e1ef5517b12b6ba595320d4624c6874bc173c4c1ca1a3075dcaa9d33",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M parser.go\n M parser_test.go",
+  "lite": {
+    "initial": {
+      "text": "Go · PASS\nTestGetCommonLabelFilters pass\nTestOptimize pass\nTestParseError pass\nTestParseSuccess pass\nTestPushdownBinaryOpFilters pass\n旧版公开用例即使全绿也未暴露复现差异，勿据此判断修复完成。",
+      "states": {
+        "TestPushdownBinaryOpFilters": "pass",
+        "TestGetCommonLabelFilters": "pass",
+        "TestOptimize": "pass",
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass"
+      },
+      "source": "e257a359b230490a15723ce4a60517e18c1be49f7e658de2fc6d04e511ab99e1",
+      "ok": true,
+      "seconds": 1.286,
+      "stable": true
+    },
+    "setup_s": 4.017,
+    "selection": {
+      "sources": [
+        {
+          "path": "parser.go",
+          "symbol": "expandWithExpr",
+          "receiver": "",
+          "line": 674,
+          "end": 996,
+          "score": 21,
+          "novel_sites": [
+            856,
+            857,
+            901,
+            902
+          ],
+          "error_sites": [
+            857,
+            902
+          ],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "expandWithExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "Parse",
+          "receiver": "",
+          "line": 15,
+          "end": 33,
+          "score": 18,
+          "novel_sites": [
+            24,
+            25
+          ],
+          "error_sites": [
+            25
+          ],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterExpr",
+          "receiver": "parser",
+          "line": 1394,
+          "end": 1449,
+          "score": 8,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters",
+            "parser.parseLabelFilterExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterss",
+          "receiver": "parser",
+          "line": 1321,
+          "end": 1357,
+          "score": 7,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilters",
+          "receiver": "parser",
+          "line": 1359,
+          "end": 1385,
+          "score": 7,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "path": "optimizer_test.go",
+          "line": 68,
+          "name": "TestGetCommonLabelFilters",
+          "examples": [
+            [
+              87,
+              "f(`{__name__=\"foo\"}`, `{}`)"
+            ],
+            [
+              88,
+              "f(`{__name__=~\"bar\"}`, `{}`)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 642,
+          "name": "TestParseError",
+          "examples": [
+            [
+              679,
+              "f(`{\"foo\", __name__=\"bar\"}`)"
+            ],
+            [
+              646,
+              "e, err := Parse(s)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              128,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ],
+            [
+              129,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 7,
+          "name": "TestPushdownBinaryOpFilters",
+          "examples": [
+            [
+              10,
+              "e, err := Parse(q)"
+            ],
+            [
+              12,
+              "t.Fatalf(\"unexpected error in Parse(%s): %s\", q, err)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 128,
+          "name": "TestOptimize",
+          "examples": [
+            [
+              177,
+              "f(`{x=\"y\",__name__=\"a\"} + {a=\"b\"}`, `a{a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ],
+            [
+              178,
+              "f(`{x=\"y\",__name__=~\"a|b\"} + {a=\"b\"}`, `{__name__=~\"a|b\",a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ]
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1697,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 124,
+          "text": "// Or return the first non-NaN item. If both left and right are NaN, it returns NaN."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 345,
+          "text": "// // e must be a part of binary operation - either left or right. // // For example, if e contains `foo + sum(bar)` and commonFilters={x=\"y\"}, // then the returned expression will contain `foo{x=\"y\"} + sum(bar)`. // The `{x=\"y\"}` cannot be pusehd down to `sum(bar)`, since this may change binary operation results."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 302,
+          "text": "// TrimFiltersByGroupModifier trims lfs by the specified be.GroupModifier.Op (e.g. on() or ignoring()). // // The following cases are possible: // - It returns lfs as is if be doesn't contain any group modifier // - It returns only filters specified in on() // - It drops filters specified inside ignoring()"
+        }
+      ],
+      "lexical": [
+        {
+          "path": "parser.go",
+          "line": 1734,
+          "symbol": "parseMetricExpr"
+        },
+        {
+          "path": "optimizer.go",
+          "line": 334,
+          "symbol": "getLabelFiltersWithoutMetricName"
+        },
+        {
+          "path": "parser.go",
+          "line": 2466,
+          "symbol": "isMetricNameFilter"
+        },
+        {
+          "path": "parser.go",
+          "line": 1394,
+          "symbol": "parseLabelFilterExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 2365,
+          "symbol": "mustGetMetricName"
+        }
+      ],
+      "traced_functions": 45,
+      "examples": [
+        {
+          "value": "",
+          "error": "cannot expand WITH expressions: parse error: metric name must not be set twice: \"queue\" or \"lane\"",
+          "pass": false
+        },
+        {
+          "value": "queue{pool=\"p\" or pool=\"q\"}",
+          "error": "",
+          "pass": true
+        },
+        {
+          "value": "",
+          "error": "cannot expand WITH expressions: parse error: metric name must not be set twice: \"east\" or \"west\"",
+          "pass": false
+        },
+        {
+          "value": "east{id=\"a\" or id=\"b\"}",
+          "error": "",
+          "pass": true
+        }
+      ],
+      "spec": {
+        "api": "Parse",
+        "pairs": [
+          [
+            "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+            "{\"queue\",pool=\"p\" or \"queue\",pool=\"q\"}"
+          ],
+          [
+            "{__name__=\"east\",id=\"a\" or __name__=\"west\",id=\"b\"}",
+            "{__name__=\"east\",id=\"a\" or __name__=\"east\",id=\"b\"}"
+          ]
+        ],
+        "expect": [
+          [
+            "queue",
+            "lane"
+          ],
+          [
+            "east",
+            "west"
+          ]
+        ]
+      }
+    },
+    "checks": [
+      {
+        "text": "Go · PASS\nTestGetCommonLabelFilters pass\nTestOptimize pass\nTestParseError pass\nTestParseSuccess pass\nTestPushdownBinaryOpFilters pass\n公开复现与对照 通过, 通过, 通过, 通过\n交付测试在原实现与现实现上的对比 red_green",
+        "states": {
+          "TestPushdownBinaryOpFilters": "pass",
+          "TestGetCommonLabelFilters": "pass",
+          "TestOptimize": "pass",
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass"
+        },
+        "source": "84f22d56aa833cd640729499e46cdfa1faf7cbade3947c5ecbaf15d281ad659e",
+        "ok": true,
+        "seconds": 3.604,
+        "stable": true,
+        "probe": [
+          {
+            "value": "{__name__=\"queue\",pool=\"p\" or __name__=\"lane\",pool=\"q\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "queue{pool=\"p\" or pool=\"q\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "{__name__=\"east\",id=\"a\" or __name__=\"west\",id=\"b\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "east{id=\"a\" or id=\"b\"}",
+            "error": "",
+            "pass": true
+          }
+        ],
+        "effect": {
+          "status": "red_green",
+          "before": {
+            "exit": 1,
+            "tests": [
+              "TestParseMetricNamesAcrossBranches",
+              "TestParseMetricNamesAcrossBranches/with_(n=\"east\")_{__name__=n_or_\"west\"}",
+              "TestParseMetricNamesAcrossBranches/{\"queue\",pool=\"p\"_or_\"lane\",pool=\"q\"}",
+              "TestParseMetricNamesAcrossBranches/{\"queue\"_or___name__=~\"lane.*\"_or___name__!~\"test.*\"}",
+              "TestParseMetricNamesAcrossBranches/{__name__=\"east\",id=\"a\"_or___name__=\"west\",id=\"b\"}",
+              "TestParseMetricNamesAcrossBranches/{id=\"a\",\"east.zone\"_or_id=~\"b.*\",__name__=\"west\"}"
+            ],
+            "built": true,
+            "assertion_lines": [
+              "parser_test.go:1036: Parse(\"{\\\"queue\\\",pool=\\\"p\\\" or \\\"lane\\\",pool=\\\"q\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"queue\" or \"lane\"",
+              "parser_test.go:1036: Parse(\"{__name__=\\\"east\\\",id=\\\"a\\\" or __name__=\\\"west\\\",id=\\\"b\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"east\" or ",
+              "parser_test.go:1036: Parse(\"{id=\\\"a\\\",\\\"east.zone\\\" or id=~\\\"b.*\\\",__name__=\\\"west\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"east.zone\""
+            ]
+          },
+          "after": {
+            "exit": 0,
+            "tests": [],
+            "built": true,
+            "assertion_lines": []
+          }
+        }
+      }
+    ],
+    "final_source": "84f22d56aa833cd640729499e46cdfa1faf7cbade3947c5ecbaf15d281ad659e",
+    "guide_bytes": 1609
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "3c3ea72e4ff7ae566982ae40e3d6a909832a0faabc4a801ad7ae2f75319303d9",
+    "parser_test.go": "5c89e766ae4f6c27de9f43a1120915e262754339907dafe61552e096a7bda87c"
+  },
+  "tests_changed": [
+    "parser_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.242s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.421s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestParseMetricNamesAcrossBranches",
+        "TestParseMetricNamesAcrossBranches/with_(n=\"east\")_{__name__=n_or_\"west\"}",
+        "TestParseMetricNamesAcrossBranches/{\"queue\",pool=\"p\"_or_\"lane\",pool=\"q\"}",
+        "TestParseMetricNamesAcrossBranches/{\"queue\"_or___name__=~\"lane.*\"_or___name__!~\"test.*\"}",
+        "TestParseMetricNamesAcrossBranches/{__name__=\"east\",id=\"a\"_or___name__=\"west\",id=\"b\"}",
+        "TestParseMetricNamesAcrossBranches/{id=\"a\",\"east.zone\"_or_id=~\"b.*\",__name__=\"west\"}"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "parser_test.go:1036: Parse(\"{\\\"queue\\\",pool=\\\"p\\\" or \\\"lane\\\",pool=\\\"q\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"queue\" or \"lane\"",
+        "parser_test.go:1036: Parse(\"{__name__=\\\"east\\\",id=\\\"a\\\" or __name__=\\\"west\\\",id=\\\"b\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"east\" or ",
+        "parser_test.go:1036: Parse(\"{id=\\\"a\\\",\\\"east.zone\\\" or id=~\\\"b.*\\\",__name__=\\\"west\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"east.zone\""
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  },
+  "evidence": {
+    "guide_in_input": true,
+    "receipt_in_outputs": [
+      true
+    ],
+    "current_check": true
+  }
+}

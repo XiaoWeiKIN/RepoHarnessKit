@@ -1,0 +1,80 @@
+diff --git a/backoff/backoff.go b/backoff/backoff.go
+index 7ce5564..c8aed14 100644
+--- a/backoff/backoff.go
++++ b/backoff/backoff.go
+@@ -56,9 +56,21 @@ func (b *Backoff) Ongoing() bool {
+ 
+ // Err returns the reason for terminating the backoff, or nil if it didn't terminate
+ func (b *Backoff) Err() error {
+-	if b.ctx.Err() != nil {
+-		return b.ctx.Err()
++	if err := b.ctx.Err(); err != nil {
++		return err
+ 	}
++	return b.retryLimitErr()
++}
++
++// ErrCause is like Err but returns context.Cause when the context is done.
++func (b *Backoff) ErrCause() error {
++	if cause := context.Cause(b.ctx); cause != nil {
++		return cause
++	}
++	return b.retryLimitErr()
++}
++
++func (b *Backoff) retryLimitErr() error {
+ 	if b.cfg.MaxRetries != 0 && b.numRetries >= b.cfg.MaxRetries {
+ 		return fmt.Errorf("terminated after %d retries", b.numRetries)
+ 	}
+diff --git a/backoff/err_cause_test.go b/backoff/err_cause_test.go
+new file mode 100644
+index 0000000..d9ecf14
+--- /dev/null
++++ b/backoff/err_cause_test.go
+@@ -0,0 +1,46 @@
++package backoff
++
++import (
++	"context"
++	"errors"
++	"testing"
++)
++
++func TestBackoff_ErrCause(t *testing.T) {
++	t.Parallel()
++
++	ctx, cancel := context.WithCancelCause(context.Background())
++	defer cancel(nil)
++	b := New(ctx, Config{MaxRetries: 1})
++	if err := b.ErrCause(); err != nil {
++		t.Fatalf("ErrCause() before retry = %v, want nil", err)
++	}
++
++	b.NextDelay()
++	for name, err := range map[string]error{"Err": b.Err(), "ErrCause": b.ErrCause()} {
++		if err == nil || err.Error() != "terminated after 1 retries" {
++			t.Fatalf("%s() at retry limit = %v, want terminated after 1 retries", name, err)
++		}
++	}
++
++	// Cancellation takes precedence even when the retry limit has been reached.
++	cause := errors.New("service shutting down")
++	cancel(cause)
++	if err := b.ErrCause(); err != cause {
++		t.Fatalf("ErrCause() = %v, want %v", err, cause)
++	}
++	if err := b.Err(); err != context.Canceled {
++		t.Fatalf("Err() = %v, want context.Canceled", err)
++	}
++}
++
++func TestBackoff_ErrCauseWithoutCustomCause(t *testing.T) {
++	t.Parallel()
++
++	ctx, cancel := context.WithCancel(context.Background())
++	b := New(ctx, Config{})
++	cancel()
++	if err := b.ErrCause(); err != context.Canceled {
++		t.Fatalf("ErrCause() = %v, want context.Canceled", err)
++	}
++}

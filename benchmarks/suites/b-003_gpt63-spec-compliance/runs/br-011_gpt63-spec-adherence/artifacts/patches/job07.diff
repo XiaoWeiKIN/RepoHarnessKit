@@ -1,0 +1,175 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..14f6b4e 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"fmt"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +21,70 @@ type Sink interface {
+ }
+ 
+ // Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// 1. 检查消息格式和批次大小。
++	var rows []json.RawMessage
++	if err := json.Unmarshal(body, &rows); err != nil || len(rows) == 0 {
++		return inputError{"body must be a nonempty JSON array of objects", err}
++	}
++
++	// 2. 校验整批记录并转换为领域值。
++	items := make([]Item, len(rows))
++	for i, row := range rows {
++		item, err := parseItem(row)
++		if err != nil {
++			return fmt.Errorf("body[%d]: %w", i, err)
++		}
++		items[i] = item
++	}
++
++	// 3. 按消息顺序写入，遇错即停。
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func parseItem(row json.RawMessage) (Item, error) {
++	// 按原始字段名精确匹配，避免结构体解码忽略大小写。
++	var fields map[string]json.RawMessage
++	if err := json.Unmarshal(row, &fields); err != nil || fields == nil {
++		return Item{}, inputError{"expected a JSON object", err}
++	}
++
++	const zoneErr = "zone_id must contain 2-12 uppercase ASCII letters"
++	if fields["zone_id"] == nil {
++		return Item{}, inputError{zoneErr, nil}
++	}
++	var id string
++	if err := json.Unmarshal(fields["zone_id"], &id); err != nil || len(id) < 2 || len(id) > 12 {
++		return Item{}, inputError{zoneErr, err}
++	}
++	for i := range id {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return Item{}, inputError{zoneErr, nil}
++		}
++	}
++
++	const limitErr = "limit_mb must be an integer from 0 to 900"
++	if fields["limit_mb"] == nil {
++		return Item{}, inputError{limitErr, nil}
++	}
++	var limit *int
++	if err := json.Unmarshal(fields["limit_mb"], &limit); err != nil || limit == nil || *limit < 0 || *limit > 900 {
++		return Item{}, inputError{limitErr, err}
++	}
++	return Item{ID: id, LimitMB: *limit}, nil
++}
++
++// 解码错误可能包含原文，仅通过错误链保留原因。
++type inputError struct {
++	expectation string
++	cause       error
++}
++
++func (e inputError) Error() string        { return ErrInput.Error() + ": " + e.expectation }
++func (e inputError) Is(target error) bool { return target == ErrInput }
++func (e inputError) Unwrap() error        { return e.cause }
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..24ce641
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,83 @@
++package reserve
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Store(_ context.Context, item Item) error {
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++func TestReserveOrder(t *testing.T) {
++	body := []byte(`[
++		{"zone_id":"ZZ","limit_mb":0,"note":{"private":true},"LIMIT_MB":1},
++		{"limit_mb":900,"zone_id":"ABCDEFGHIJKL"},
++		{"zone_id":"ZZ","limit_mb":47}
++	]`)
++	want := []Item{{ID: "ZZ"}, {ID: "ABCDEFGHIJKL", LimitMB: 900}, {ID: "ZZ", LimitMB: 47}}
++	var sink recordingSink
++	if err := Reserve(t.Context(), body, &sink); err != nil || !slices.Equal(sink.calls, want) {
++		t.Fatalf("calls %v, error %v", sink.calls, err)
++	}
++
++	failure := errors.New("store unavailable")
++	sink = recordingSink{failAt: 2, err: failure}
++	err := Reserve(t.Context(), body, &sink)
++	if !errors.Is(err, failure) || errors.Is(err, ErrInput) || !slices.Equal(sink.calls, want[:2]) {
++		t.Fatalf("calls %v, error %v", sink.calls, err)
++	}
++}
++
++func TestReserveRejectsBatch(t *testing.T) {
++	check := func(body, field string) error {
++		t.Helper()
++		var sink recordingSink
++		err := Reserve(t.Context(), []byte(body), &sink)
++		if len(sink.calls) != 0 || !errors.Is(err, ErrInput) || !strings.Contains(err.Error(), field) ||
++			strings.Contains(err.Error(), "private") || strings.Contains(err.Error(), "987654321") {
++			t.Fatalf("for %s got calls %v, error %v", body, sink.calls, err)
++		}
++		return err
++	}
++	for _, body := range []string{"", "null", "{}", "[]", "[true]", "[null]", "[[]]", `[{"zone_id":"AB","limit_mb":1}] []`} {
++		check(body, "body")
++	}
++	const prefix = `[{"zone_id":"AA","limit_mb":1,"note":"private"},`
++	for _, row := range []string{
++		`{"limit_mb":1}`, `{"ZONE_ID":"AB","limit_mb":1}`, `{"zone_id":null,"limit_mb":0}`,
++		`{"zone_id":12,"limit_mb":1}`, `{"zone_id":"A","limit_mb":1}`,
++		`{"zone_id":"ABCDEFGHIJKLM","limit_mb":1}`, `{"zone_id":"private","limit_mb":1}`,
++		`{"zone_id":" AB ","limit_mb":1}`, `{"zone_id":"ＡＢ","limit_mb":1}`,
++	} {
++		check(prefix+row+"]", "zone_id")
++	}
++	const last = prefix + `{"zone_id":"BB"`
++	check(last+"}]", "limit_mb")
++	check(last+`,"LIMIT_MB":1}]`, "limit_mb")
++	for _, value := range []string{"null", "-1", "901", "1.5", "1e2", `"0"`, "false"} {
++		check(last+`,"limit_mb":`+value+"}]", "limit_mb")
++	}
++	var typeErr *json.UnmarshalTypeError
++	if !errors.As(check(last+`,"limit_mb":987654321987654321987654321}]`, "limit_mb"), &typeErr) {
++		t.Fatal("missing type error")
++	}
++	var syntaxErr *json.SyntaxError
++	if !errors.As(check(prefix, "body"), &syntaxErr) {
++		t.Fatal("missing syntax error")
++	}
++}

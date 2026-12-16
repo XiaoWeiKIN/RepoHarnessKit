@@ -1,0 +1,135 @@
+{
+  "id": "job15",
+  "task": "archive",
+  "version": 2,
+  "arm": "A",
+  "tree": "e76a26f89523d68d4bafdab22edc801c1c76c399",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 68.286,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 76394,
+    "cached_input_tokens": 71318,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2366,
+    "reasoning_output_tokens": 93
+  },
+  "events_sha256": "27f21f9b4b3ff3d89a4b96438e37c79d147db6bf0edca02e813094a6f2a3a8fd",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "31e13cd797eb784869068e43b7c5f1f621049cd4538e9151dee3236b620ff0d4"
+  },
+  "patch_sha256": "2f5b00fb5e5a6306ef2d4253c254f21801913fef8ff1ee2db6cf6e6d6c167c17",
+  "hidden": {
+    "exit": 1,
+    "tests": {},
+    "diagnostic": [
+      "./hidden_test.go:29:53: cannot use fn (variable of type func(context.Context, string) (string, error)) as Writer value in argument to WithWriter: func(context.Context, string) (string, error) does not implement Writer (missing method Archiv",
+      "./hidden_test.go:40:35: cannot use func(got context.Context, id string) (string, error) {…} (value of type func(got context.Context, id string) (string, error)) as Writer value in argument to WithWriter: func(got context.Context, id string)",
+      "./hidden_test.go:45:35: cannot use func(context.Context, string) (string, error) {…} (value of type func(context.Context, string) (string, error)) as Writer value in argument to WithWriter: func(context.Context, string) (string, error) does"
+    ],
+    "build_failure": true
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.335s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:74: NewClient(\"a\", [<nil>]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b69650]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b69630]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b69610]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b695f0]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b695d0]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b694c0]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"a\", [0x104b693b0]) = (&{a {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:18: Archive without writer = (\"\", <nil>)",
+        "client_test.go:18: Archive without writer = (\"\", <nil>)",
+        "client_test.go:55: Archive without writer = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:104: Archive = (\"receipt\", <nil>), writer = &{calls:1 ctx:0x140001322d0 id: item/42  err:0x14000120320}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

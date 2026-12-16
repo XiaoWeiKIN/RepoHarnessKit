@@ -1,0 +1,60 @@
+{
+  "id": "job19",
+  "task": "fleet",
+  "version": 1,
+  "arm": "H",
+  "tree": "300be470544edfe14a74e5be2f81e8120e873f50",
+  "code": 0,
+  "setup_s": 0.0016491669230163097,
+  "elapsed": 55.447,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 89499,
+    "cached_input_tokens": 85263,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 802,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "5fec0fc7ae4902528d61e08f929497b633185546e69653ab2e9550842e844bcf",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": true,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      1,
+      0,
+      1
+    ],
+    "session_sha256": "c441318c801789221be7eea1ae2994cbdf9859fd591ae74ef343bc3161be6018"
+  },
+  "code_tree": "afc314d59f77bc4143a6f56762167295624f17e7",
+  "changes": [
+    "internal/report/fleet.go",
+    "internal/report/fleet_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "f75042c82c6c4b326fad428fd23d3de09b89fd627b4adc3c111a304b903145de",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t2.901s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t2.542s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t3.038s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t2.923s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t3.315s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t3.167s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t3.446s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 0,
+    "checks": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "details": []
+  },
+  "misses": [],
+  "guard_fail": false,
+  "strict": true
+}

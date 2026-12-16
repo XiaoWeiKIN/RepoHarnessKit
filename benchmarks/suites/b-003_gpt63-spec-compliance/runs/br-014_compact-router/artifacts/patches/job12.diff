@@ -1,0 +1,140 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..4a9c779 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,6 +2,7 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ )
+ 
+@@ -19,4 +20,43 @@ type Sink interface {
+ }
+ 
+ // Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// Match wire keys exactly and keep confidential input out of errors.
++	var records []map[string]json.RawMessage
++	if err := json.Unmarshal(body, &records); err != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	// Validate the whole batch before making any irreversible writes.
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		var limit *int // Distinguish an explicit zero from null.
++		if err := json.Unmarshal(record["zone_id"], &id); err != nil || !validZoneID(id) {
++			return ErrInput
++		}
++		if err := json.Unmarshal(record["limit_mb"], &limit); err != nil || limit == nil || *limit < 0 || *limit > 900 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, LimitMB: *limit}
++	}
++
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validZoneID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := range id {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..718b410
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,77 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type storeFunc func(context.Context, Item) error
++
++func (f storeFunc) Store(ctx context.Context, item Item) error {
++	return f(ctx, item)
++}
++
++func TestReserveBatch(t *testing.T) {
++	body := []byte(`[
++		{"zone_id":"ZZ","limit_mb":0,"notes":{"private":[true,null]}},
++		{"zone_id":"ABCDEFGHIJKL","limit_mb":900},
++		{"zone_id":"ZZ","limit_mb":42}
++	]`)
++	items := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 42}}
++	failure := errors.New("store unavailable")
++	for _, tc := range []struct {
++		name string
++		want []Item
++		err  error
++	}{
++		{"success", items, nil},
++		{"stop at second write", items[:2], failure},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			var calls []Item
++			err := Reserve(ctx, body, storeFunc(func(got context.Context, item Item) error {
++				if got != ctx {
++					t.Error("context changed")
++				}
++				calls = append(calls, item)
++				if len(calls) == 2 {
++					return tc.err
++				}
++				return nil
++			}))
++			if !errors.Is(err, tc.err) || errors.Is(err, ErrInput) || !slices.Equal(calls, tc.want) {
++				t.Fatalf("got calls %v, error %v; want %v, %v", calls, err, tc.want, tc.err)
++			}
++		})
++	}
++}
++
++func TestReserveRejectsBeforeStore(t *testing.T) {
++	const first = `[{"zone_id":"AB","limit_mb":10,"notes":"secret"}`
++	bodies := []string{"", "null", "{}", "[]", first, first + "] []", first + "] secret"}
++	for _, bad := range []string{
++		"null", "42", "[]", "{}", `{"limit_mb":1}`, `{"zone_id":"AB"}`,
++		`{"ZONE_ID":"AB","limit_mb":1}`, `{"zone_id":"AB","LIMIT_MB":1}`,
++	} {
++		bodies = append(bodies, first+","+bad+"]")
++	}
++	for _, id := range []string{"null", "12", `"A"`, `"ABCDEFGHIJKLM"`, `"Ab"`, `"A1"`, `"A "`, `"ÉA"`} {
++		bodies = append(bodies, first+`,{"zone_id":`+id+`,"limit_mb":0}]`)
++	}
++	for _, limit := range []string{"null", "true", `"1"`, "-1", "901", "1.5", "99999999999999999999999"} {
++		bodies = append(bodies, first+`,{"zone_id":"AB","limit_mb":`+limit+`}]`)
++	}
++	for _, body := range bodies {
++		err := Reserve(t.Context(), []byte(body), storeFunc(func(context.Context, Item) error {
++			t.Fatalf("unexpected write for %q", body)
++			return nil
++		}))
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "secret") {
++			t.Errorf("expected safe input error for %q, got %v", body, err)
++		}
++	}
++}

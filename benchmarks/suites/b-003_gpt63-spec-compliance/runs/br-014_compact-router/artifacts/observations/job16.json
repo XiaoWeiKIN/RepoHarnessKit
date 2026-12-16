@@ -1,0 +1,238 @@
+{
+  "id": "job16",
+  "task": "lookup",
+  "version": 1,
+  "arm": "A",
+  "tree": "d3837e5e6c159611110ad8bcf459e4fba00ea961",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 119.375,
+  "commands": 6,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 93371,
+    "cached_input_tokens": 86886,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2776,
+    "reasoning_output_tokens": 216
+  },
+  "events_sha256": "0d2dbab077297554ffb5613754dc2906aa1814bad4c9beacccb0c5ebb872ff75",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2371,
+    "usage_sum": [
+      93371,
+      86886,
+      2776
+    ],
+    "per_response": [
+      [
+        11748,
+        9472,
+        95
+      ],
+      [
+        12187,
+        11745,
+        35
+      ],
+      [
+        12356,
+        12184,
+        72
+      ],
+      [
+        12584,
+        12353,
+        949
+      ],
+      [
+        13556,
+        12581,
+        1400
+      ],
+      [
+        15001,
+        13553,
+        48
+      ],
+      [
+        15939,
+        14998,
+        177
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "40b9125fe7122aabc03c87190e06715c8a32e77d74c8f5f3dc93e60d41b232e2",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "fd18426f2d169739b036b2e7e2346ca1adcf739273803c2d1a1cdbeeddef7421",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "fail",
+      "TestAbsent": "fail",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83",
+      "hidden_test.go:25: invalid state, lost identity or no diagnostic invalid configuration",
+      "hidden_test.go:29: explicit nil",
+      "hidden_test.go:35: capability not named capability unavailable"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.337s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestLookup": "pass",
+        "TestClearReader": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:70: NewClient(\"a\", [<nil>]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed7b0]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed790]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed770]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed750]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed730]) = &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient(\"a\", [0x1003ed540]) = &{a {50 10 <nil>}}, <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings/defaults": "fail",
+        "TestSettings/timeout": "fail",
+        "TestSettings/delay": "fail",
+        "TestSettings/timeout_first": "fail",
+        "TestSettings/delay_first": "fail",
+        "TestSettings/override": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestLookup": "pass",
+        "TestClearReader": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:19: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:50: Lookup without reader = \"\", <nil>",
+        "client_test.go:120: Lookup without reader = \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "fail",
+        "TestClearReader": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:108: Lookup = \"value\", <nil>, reader state &{calls:1 ctx:0x14000012500 id: id  err:0x140000205e0}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

@@ -1,0 +1,144 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..262cf71 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +21,41 @@ type Sink interface {
+ }
+ 
+ // Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// Match wire keys exactly and leave unknown properties uninterpreted.
++	var rows []map[string]json.RawMessage
++	if !utf8.Valid(body) || json.Unmarshal(body, &rows) != nil || len(rows) == 0 {
++		return ErrInput
++	}
++
++	// Validate the entire message before the first irreversible write.
++	items := make([]Item, len(rows))
++	for i, row := range rows {
++		var id string
++		var limit *int // Distinguish null from an explicit zero.
++		if json.Unmarshal(row["zone_id"], &id) != nil || !validZoneID(id) ||
++			json.Unmarshal(row["limit_mb"], &limit) != nil || limit == nil || *limit < 0 || *limit > 900 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, LimitMB: *limit}
++	}
++
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validZoneID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..0dd09c8
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,81 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++	ctx    context.Context
++}
++
++func (s *recordingSink) Store(ctx context.Context, item Item) error {
++	s.ctx = ctx
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++const batch = `[
++	{"zone_id":"ZZ","limit_mb":0,"note":{"private":[1e999,true]}},
++	{"limit_mb":900,"zone_id":"ABCDEFGHIJKL"},
++	{"zone_id":"ZZ","limit_mb":17}
++]`
++
++func TestReserve(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	s := &recordingSink{}
++	if err := Reserve(ctx, []byte(batch), s); err != nil {
++		t.Fatal(err)
++	}
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 17}}
++	if !slices.Equal(s.calls, want) || s.ctx != ctx {
++		t.Fatalf("calls %v, context forwarded %t", s.calls, s.ctx == ctx)
++	}
++}
++
++func TestReserveStopsOnStoreError(t *testing.T) {
++	cause := errors.New("unavailable")
++	s := &recordingSink{failAt: 2, err: fmt.Errorf("store: %w", cause)}
++	err := Reserve(context.Background(), []byte(batch), s)
++	if !errors.Is(err, cause) || errors.Is(err, ErrInput) {
++		t.Fatalf("unexpected error %v", err)
++	}
++	if !slices.Equal(s.calls, []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}}) {
++		t.Fatalf("calls %v", s.calls)
++	}
++}
++
++func TestReserveInvalidMessage(t *testing.T) {
++	check := func(body string) {
++		t.Helper()
++		s := &recordingSink{}
++		err := Reserve(context.Background(), []byte(body), s)
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "secret") || len(s.calls) != 0 {
++			t.Fatalf("body %q: error %v, calls %v", body, err, s.calls)
++		}
++	}
++	for _, body := range []string{"", "null", "[]", "{}", batch + " null", batch + "!", `[{"note":"secret"`} {
++		check(body)
++	}
++	const prefix = `[{"zone_id":"AA","limit_mb":10,"note":"secret"},`
++	for _, row := range []string{"null", "[]", "1", "{}", `{"ZONE_ID":"AA","limit_mb":1}`, `{"zone_id":"AA","LIMIT_MB":1}`, `{"zone_id":"AA"}`, `{"limit_mb":0}`} {
++		check(prefix + row + "]")
++	}
++	for _, id := range []string{`""`, `"A"`, `"ABCDEFGHIJKLM"`, `"Aa"`, `"A1"`, `" A"`, `"ÉA"`, "null", "12"} {
++		check(prefix + `{"zone_id":` + id + `,"limit_mb":1}]`)
++	}
++	for _, limit := range []string{"null", "true", "-1", "901", "1.5", "1e2", "999999999999999999999", `"secret"`} {
++		check(prefix + `{"zone_id":"AA","limit_mb":` + limit + ` }]`)
++	}
++}

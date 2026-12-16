@@ -1,0 +1,600 @@
+{
+  "id": "job17",
+  "task": "lookup",
+  "version": 1,
+  "arm": "H",
+  "tree": "d1249cfa938b888eff8f4089cdd4f8d5a3c4c9a8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 177.367,
+  "commands": 24,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 734659,
+    "cached_input_tokens": 699693,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4956,
+    "reasoning_output_tokens": 104
+  },
+  "events_sha256": "f5c5ef2b94273fbefe7976b473d5ef009890460c2f2e48c6127c79c25c03d178",
+  "stderr_sha256": "6ffb45c2b5db30bbc5c83d7761da20df6535799c2298ce3bf37efc78e5d1d3c2",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2469,
+    "visible": true,
+    "expected_hint_ids": [
+      "GO-OPTION-TYPE-001",
+      "GO-OPTION-VALIDATE-001",
+      "GO-FACTORY-DELEGATE-001",
+      "GO-FACTORY-CONSTRUCT-001",
+      "GO-FACTORY-ABSENCE-001",
+      "GO-TEST-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 76960,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "SIM-SCOPE-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001",
+      "GO-OPTION-USE-001",
+      "GO-OPTION-TYPE-001",
+      "GO-OPTION-APPLY-001",
+      "GO-OPTION-VALIDATE-001",
+      "GO-OPTION-COMPAT-001",
+      "GO-OPTION-TEST-001",
+      "GO-FACTORY-SURFACE-001",
+      "GO-FACTORY-DELEGATE-001",
+      "GO-FACTORY-CONSTRUCT-001",
+      "GO-FACTORY-ABSENCE-001",
+      "GO-FACTORY-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "SIM-SCOPE-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001",
+      "GO-OPTION-USE-001",
+      "GO-OPTION-TYPE-001",
+      "GO-LIFECYCLE-001",
+      "GO-OPTION-APPLY-001",
+      "GO-OPTION-VALIDATE-001",
+      "GO-OPTION-COMPAT-001",
+      "GO-OPTION-TEST-001",
+      "GO-FACTORY-SURFACE-001",
+      "GO-FACTORY-DELEGATE-001",
+      "GO-FACTORY-CONSTRUCT-001",
+      "GO-FACTORY-ABSENCE-001",
+      "GO-FACTORY-TEST-001"
+    ],
+    "epoch": 1,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 1,
+    "blocks": 5,
+    "first_tokens": 4138,
+    "usage_sum": [
+      734659,
+      699693,
+      4956
+    ],
+    "per_response": [
+      [
+        13374,
+        9472,
+        236
+      ],
+      [
+        14564,
+        12716,
+        93
+      ],
+      [
+        17005,
+        14561,
+        85
+      ],
+      [
+        17395,
+        17002,
+        108
+      ],
+      [
+        17808,
+        17392,
+        89
+      ],
+      [
+        18164,
+        17805,
+        71
+      ],
+      [
+        18471,
+        18161,
+        95
+      ],
+      [
+        18978,
+        18468,
+        58
+      ],
+      [
+        20071,
+        18975,
+        53
+      ],
+      [
+        20624,
+        20068,
+        386
+      ],
+      [
+        21201,
+        20621,
+        31
+      ],
+      [
+        21496,
+        21198,
+        57
+      ],
+      [
+        21633,
+        21493,
+        123
+      ],
+      [
+        37627,
+        21630,
+        79
+      ],
+      [
+        38034,
+        37624,
+        99
+      ],
+      [
+        39307,
+        38031,
+        37
+      ],
+      [
+        39709,
+        39304,
+        77
+      ],
+      [
+        39968,
+        39706,
+        837
+      ],
+      [
+        40972,
+        39965,
+        1233
+      ],
+      [
+        42305,
+        40969,
+        91
+      ],
+      [
+        42685,
+        42286,
+        171
+      ],
+      [
+        42974,
+        42669,
+        45
+      ],
+      [
+        43163,
+        42971,
+        152
+      ],
+      [
+        43449,
+        43160,
+        165
+      ],
+      [
+        43682,
+        43446,
+        485
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "d71a197930f829dda864bbe9579cbeb285a25107de1209ec1ee931bfa2e10a87",
+    "router_commands": [
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      },
+      {
+        "command": "audit",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "ad7077fec6e620a043b83900e230e352cdff10d942fe2cd9e86c6398d49cada3",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.338s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/default": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/final_validation": "pass",
+        "TestSettings/reverse": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty": "pass",
+        "TestInvalid/option": "fail",
+        "TestInvalid/nil_reader": "fail",
+        "TestInvalid/typed_nil": "fail",
+        "TestInvalid/zero": "fail",
+        "TestInvalid/negative": "fail",
+        "TestInvalid/equal": "fail",
+        "TestInvalid/greater": "fail",
+        "TestInvalid/bad_timeout": "fail",
+        "TestInvalid": "fail",
+        "TestLookupAbsent": "pass",
+        "TestLookup": "pass",
+        "TestConcurrentLookup/a": "pass",
+        "TestConcurrentLookup/b": "pass",
+        "TestConcurrentLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>",
+        "client_test.go:76: got &{t {50 10 <nil>}}, <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/default": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/final_validation": "pass",
+        "TestSettings/reverse": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty": "pass",
+        "TestInvalid/option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/typed_nil": "pass",
+        "TestInvalid/zero": "pass",
+        "TestInvalid/negative": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/greater": "pass",
+        "TestInvalid/bad_timeout": "pass",
+        "TestInvalid": "pass",
+        "TestLookupAbsent": "fail",
+        "TestLookup": "pass",
+        "TestConcurrentLookup/a": "pass",
+        "TestConcurrentLookup/b": "pass",
+        "TestConcurrentLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:90: got \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/default": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/final_validation": "pass",
+        "TestSettings/reverse": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty": "pass",
+        "TestInvalid/option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/typed_nil": "pass",
+        "TestInvalid/zero": "pass",
+        "TestInvalid/negative": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/greater": "pass",
+        "TestInvalid/bad_timeout": "pass",
+        "TestInvalid": "pass",
+        "TestLookupAbsent": "pass",
+        "TestLookup": "fail",
+        "TestConcurrentLookup/a": "pass",
+        "TestConcurrentLookup/b": "pass",
+        "TestConcurrentLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:113: got \"value\", <nil>, calls 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

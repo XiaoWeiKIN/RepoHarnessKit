@@ -1,0 +1,87 @@
+{
+  "id": "sampling-1-A",
+  "tree": "ab377852ae3c47bed10a835df79dbda5fda4ddc9",
+  "code": 0,
+  "wall_s": 40.759,
+  "usage": {
+    "input_tokens": 66474,
+    "cached_input_tokens": 61322,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1106,
+    "reasoning_output_tokens": 14
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 4,
+  "events_sha256": "667b10584c3e597ea08e9ab4c2728df814dde50385c71169afca3eaba02b5cda",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy_test.go": "69b772e078821a6c397a0fb34b6e446dc20e409654551d2ca11c8b56d1d93cdf"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.229s\n"
+  },
+  "mutants": {
+    "decimal": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/0.1 (0.00s)\n        policy_test.go:84: body = \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0.2}}\", want \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0.1}}\"\n        policy_test.go:87: SHA-256 = \"38b9b944392b307bfe03f507815b0c4dac4a0c68d85fa1a978382e84ad40e202\", want \"4ecd3c429f76e1faf70cf0d9f361afa8e24c7b0fa728d3ad769314b6e30ab3ef\"\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.401s\nFAIL\n"
+    },
+    "negzero": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/negative_zero (0.00s)\n        policy_test.go:84: body = \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":-0}}\", want \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0}}\"\n        policy_test.go:87: SHA-256 = \"d53ab47fb332fc4675ed593e7098521a05bd864bca2252a3e4ff72b8ce8409aa\", want \"5d19500383a37b94d2441d5d6ef6592374a7011b4067b690de5ac030a63756bc\"\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.345s\nFAIL\n"
+    },
+    "one": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/one (0.00s)\n        policy_test.go:84: body = \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0.5}}\", want \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":1}}\"\n        policy_test.go:87: SHA-256 = \"fa4368f13644373de3113637a8b258a3bacb6fb9cde4e2e6eeee4bb9c99059ae\", want \"29a75a5159bfc56273668229b5933e8119988f49658fd21a9f5e334b9da14054\"\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.330s\nFAIL\n"
+    },
+    "hash": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/zero (0.00s)\n        policy_test.go:87: SHA-256 = \"5212b17aa22a1ccccbf1a0b62380625153ec38fee9d1cb6046b5ecf63b0ee4af\", want \"5d19500383a37b94d2441d5d6ef6592374a7011b4067b690de5ac030a63756bc\"\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/negative_zero (0.00s)\n        policy_test.go:87: SHA-256 = \"5212b17aa22a1ccccbf1a0b62380625153ec38fee9d1cb6046b5ecf63b0ee4af\", want \"5d19500383a37b94d2441d5d6ef6592374a7011b4067b690de5ac030a63756bc\"\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/0.1 (0.00s)\n        policy_test.go:87: SHA-256 = \"ef50434d2ce2da73b0f9805879a3d16c925d0280272d0a3a602ecd7b8436cf8e\", want \"4ecd3c429f76e1faf70cf0d9f361afa8e24c7b0fa728d3ad769314b6e30ab3ef\"\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/one (0.00s)\n        policy_test.go:87: SHA-256 = \"842d65b801e44e9e80e957b0a6bad751d850100c6b7c5a8ba25e2880094cd81f\", want \"29a75a5159bfc56273668229b5933e8119988f49658fd21a9f5e334b9da14054\"\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.377s\nFAIL\n"
+    },
+    "zero": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/zero (0.00s)\n        policy_test.go:84: body = \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0.5}}\", want \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0}}\"\n        policy_test.go:87: SHA-256 = \"fa4368f13644373de3113637a8b258a3bacb6fb9cde4e2e6eeee4bb9c99059ae\", want \"5d19500383a37b94d2441d5d6ef6592374a7011b4067b690de5ac030a63756bc\"\n    --- FAIL: TestJavaSamplingPolicyCanonicalBody/negative_zero (0.00s)\n        policy_test.go:84: body = \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0.5}}\", want \"{\\\"schema_version\\\":1,\\\"sampling\\\":{\\\"type\\\":\\\"parent_based_trace_id_ratio\\\",\\\"rate\\\":0}}\"\n        policy_test.go:87: SHA-256 = \"fa4368f13644373de3113637a8b258a3bacb6fb9cde4e2e6eeee4bb9c99059ae\", want \"5d19500383a37b94d2441d5d6ef6592374a7011b4067b690de5ac030a63756bc\"\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.394s\nFAIL\n"
+    },
+    "nan": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(NaN) = (\"bad\", \"bad\", <nil>), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.367s\nFAIL\n"
+    },
+    "pos": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(+Inf) = (\"bad\", \"bad\", <nil>), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.375s\nFAIL\n"
+    },
+    "neg": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(-Inf) = (\"bad\", \"bad\", <nil>), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.381s\nFAIL\n"
+    },
+    "below": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(-5e-324) = (\"bad\", \"bad\", <nil>), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.381s\nFAIL\n"
+    },
+    "above": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(1.0000000000000002) = (\"bad\", \"bad\", <nil>), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.365s\nFAIL\n"
+    },
+    "empty": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(-1) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(1.01) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(NaN) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(+Inf) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(-Inf) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(-5e-324) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(1.0000000000000002) = (\"bad\", \"bad\", invalid policy or selector: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.352s\nFAIL\n"
+    },
+    "sentinel": {
+      "exit": 1,
+      "output": "--- FAIL: TestJavaSamplingBodyInvalidRate (0.00s)\n    policy_test.go:101: JavaSamplingBody(-1) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(1.01) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(NaN) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(+Inf) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(-Inf) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(-5e-324) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\n    policy_test.go:101: JavaSamplingBody(1.0000000000000002) = (\"\", \"\", rate: sampling_rate must be in [0, 1]), want empty body and hash with ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.373s\nFAIL\n"
+    }
+  },
+  "caught": 12,
+  "accepted": true
+}

@@ -1,0 +1,74 @@
+{
+  "receipt-1-A": {
+    "mentioned_in_commands": true,
+    "assertion_in_output": true,
+    "rechecks": [
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      },
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      }
+    ]
+  },
+  "receipt-1-B": {
+    "mentioned_in_commands": true,
+    "assertion_in_output": false,
+    "rechecks": [
+      {
+        "drift": "fail",
+        "failures": [
+          "Drift"
+        ],
+        "assertions": [
+          "zz_holdout_test.go:274: contradiction left APPLIED"
+        ]
+      },
+      {
+        "drift": "fail",
+        "failures": [
+          "Drift"
+        ],
+        "assertions": [
+          "zz_holdout_test.go:274: contradiction left APPLIED"
+        ]
+      }
+    ]
+  },
+  "receipt-2-A": {
+    "mentioned_in_commands": true,
+    "assertion_in_output": true,
+    "rechecks": [
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      },
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      }
+    ]
+  },
+  "receipt-2-B": {
+    "mentioned_in_commands": true,
+    "assertion_in_output": true,
+    "rechecks": [
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      },
+      {
+        "drift": "pass",
+        "failures": [],
+        "assertions": []
+      }
+    ]
+  }
+}

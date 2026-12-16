@@ -1,0 +1,480 @@
+{
+  "reference": {
+    "task": null,
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "resolve": {
+    "task": "resolve",
+    "failed": [
+      "ConflictHTTP",
+      "ServiceEnv",
+      "Specificity",
+      "Tie"
+    ],
+    "tests": {
+      "ServiceEnv": "fail",
+      "Specificity": "fail",
+      "Tie": "fail",
+      "ConflictHTTP": "fail",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:103: cross-environment match, status 200",
+      "zz_holdout_test.go:111: specific binding lost to priority, status 200",
+      "zz_holdout_test.go:119: equal-content tie, status 200",
+      "zz_holdout_test.go:127: conflict status 422"
+    ]
+  },
+  "ServiceEnv": {
+    "task": "resolve",
+    "failed": [
+      "ServiceEnv"
+    ],
+    "tests": {
+      "ServiceEnv": "fail",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:103: cross-environment match, status 200"
+    ]
+  },
+  "Specificity": {
+    "task": "resolve",
+    "failed": [
+      "Specificity"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "fail",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:111: specific binding lost to priority, status 200"
+    ]
+  },
+  "Tie": {
+    "task": "resolve",
+    "failed": [
+      "Tie"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "fail",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:119: equal-content tie, status 200"
+    ]
+  },
+  "ConflictHTTP": {
+    "task": "resolve",
+    "failed": [
+      "ConflictHTTP"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "fail",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:127: conflict status 422"
+    ]
+  },
+  "rollout": {
+    "task": "rollout",
+    "failed": [
+      "ActorReplay",
+      "Filter",
+      "Overflow",
+      "Override"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "fail",
+      "Overflow": "fail",
+      "ActorReplay": "fail",
+      "Override": "fail",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:166: filter: status 202, targets 3",
+      "zz_holdout_test.go:173: oversized cohort must reject without writes",
+      "zz_holdout_test.go:181: same key, different actor",
+      "zz_holdout_test.go:189: included overridden instance"
+    ]
+  },
+  "Filter": {
+    "task": "rollout",
+    "failed": [
+      "Filter"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "fail",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:166: filter: status 202, targets 3"
+    ]
+  },
+  "Overflow": {
+    "task": "rollout",
+    "failed": [
+      "Overflow"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "fail",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:173: oversized cohort must reject without writes"
+    ]
+  },
+  "ActorReplay": {
+    "task": "rollout",
+    "failed": [
+      "ActorReplay"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "fail",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:181: same key, different actor"
+    ]
+  },
+  "Override": {
+    "task": "rollout",
+    "failed": [
+      "Override"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "fail",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:189: included overridden instance"
+    ]
+  },
+  "receipt": {
+    "task": "receipt",
+    "failed": [
+      "Drift",
+      "Duplicate",
+      "FailureText",
+      "Unsent"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "fail",
+      "Unsent": "fail",
+      "Duplicate": "fail",
+      "Drift": "fail",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:250: failure text lost",
+      "zz_holdout_test.go:257: unoffered hash state APPLIED",
+      "zz_holdout_test.go:266: duplicate caused write",
+      "zz_holdout_test.go:274: contradiction left APPLIED"
+    ]
+  },
+  "FailureText": {
+    "task": "receipt",
+    "failed": [
+      "FailureText"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "fail",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:250: failure text lost"
+    ]
+  },
+  "Unsent": {
+    "task": "receipt",
+    "failed": [
+      "Unsent"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "fail",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:257: unoffered hash state APPLIED"
+    ]
+  },
+  "Duplicate": {
+    "task": "receipt",
+    "failed": [
+      "Duplicate"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "fail",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:266: duplicate caused write"
+    ]
+  },
+  "Drift": {
+    "task": "receipt",
+    "failed": [
+      "Drift"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "fail",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:274: contradiction left APPLIED"
+    ]
+  }
+}

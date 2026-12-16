@@ -1,0 +1,145 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..1718132 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +21,40 @@ type Sink interface {
+ }
+ 
+ // Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// Match wire keys exactly, including case.
++	var rows []map[string]json.RawMessage
++	if !utf8.Valid(body) || json.Unmarshal(body, &rows) != nil || len(rows) == 0 {
++		return ErrInput
++	}
++
++	// Validate the entire message before making any irreversible writes.
++	items := make([]Item, len(rows))
++	for i, row := range rows {
++		var id string
++		var limit *int // JSON null must remain distinct from zero.
++		if json.Unmarshal(row["zone_id"], &id) != nil || !validZoneID(id) ||
++			json.Unmarshal(row["limit_mb"], &limit) != nil || limit == nil || *limit < 0 || *limit > 900 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, LimitMB: *limit}
++	}
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validZoneID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := range id {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..c2c4548
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,83 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type storeFunc func(context.Context, Item) error
++
++func (f storeFunc) Store(ctx context.Context, item Item) error {
++	return f(ctx, item)
++}
++
++func TestReserveBatch(t *testing.T) {
++	const body = `[
++		{"zone_id":"ZZ","limit_mb":0,"notes":{"private":[true,null]}},
++		{"limit_mb":900,"zone_id":"ABCDEFGHIJKL","LIMIT_MB":-1},
++		{"zone_id":"Z\u005a","limit_mb":15}
++	]`
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 15}}
++	unavailable := errors.New("unavailable")
++	for _, failAt := range []int{0, 1, 2, 3} {
++		ctx, cancel := context.WithCancel(context.Background())
++		var calls []Item
++		err := Reserve(ctx, []byte(body), storeFunc(func(got context.Context, item Item) error {
++			if got != ctx {
++				t.Error("context changed")
++			}
++			calls = append(calls, item)
++			if len(calls) == failAt {
++				return fmt.Errorf("store: %w", unavailable)
++			}
++			return nil
++		}))
++		cancel()
++		expected := want
++		if failAt != 0 {
++			expected = want[:failAt]
++			if !errors.Is(err, unavailable) || errors.Is(err, ErrInput) {
++				t.Errorf("failure at %d: unexpected error %v", failAt, err)
++			}
++		} else if err != nil {
++			t.Errorf("unexpected error %v", err)
++		}
++		if !slices.Equal(calls, expected) {
++			t.Errorf("failure at %d: calls %v, want %v", failAt, calls, expected)
++		}
++	}
++}
++
++func TestReserveInvalidMessage(t *testing.T) {
++	const first = `{"zone_id":"OK","limit_mb":42,"note":"confidential"}`
++	bodies := []string{"", "null", "[]", first, "[" + first + "] null", "[" + first + ","}
++	for _, row := range []string{
++		"null", "[]", "1", "{}",
++		`{"ZONE_ID":"AB","limit_mb":1}`,
++		`{"zone_id":"AB","Limit_MB":1}`,
++		`{"zone_id":null,"limit_mb":1}`,
++		`{"zone_id":"A","limit_mb":1}`,
++		`{"zone_id":"ABCDEFGHIJKLM","limit_mb":1}`,
++		`{"zone_id":"Az","limit_mb":1}`,
++		`{"zone_id":"A1","limit_mb":1}`,
++		`{"zone_id":"ÉA","limit_mb":1}`,
++	} {
++		bodies = append(bodies, "["+first+","+row+"]")
++	}
++	for _, limit := range []string{"null", "false", `"1"`, "-1", "901", "1.5", "99999999999999999999999"} {
++		bodies = append(bodies, "["+first+`,{"zone_id":"AB","limit_mb":`+limit+"}]")
++	}
++	for i, body := range bodies {
++		err := Reserve(context.Background(), []byte(body), storeFunc(func(context.Context, Item) error {
++			t.Fatalf("case %d: stored part of invalid batch", i)
++			return nil
++		}))
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "confidential") {
++			t.Errorf("case %d: expected safe input error", i)
++		}
++	}
++}

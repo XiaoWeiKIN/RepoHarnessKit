@@ -1,0 +1,3 @@
+{
+  "text": "{\"verdicts\":\"101011\",\"findings\":[\"双语案例共享 CS 编号和证据，translation_of 应双向互链。\",\"30% 仅为 active EP 的目标，未经压测，不能表述为已实现的收益。\",\"应使用 <base-revision>+dirty，并说明未提交差异的影响范围。\",\"提交记录不能证明稿件署名或审批权限，未知作者应填 Unassigned。\",\"案例属于派生叙事，保持 draft，治理状态变更和发布均需另行授权。\",\"实测 evidence-ref BR-001 核验通过，返回的 SHA-256 与封存 Manifest 一致。\"]}"
+}

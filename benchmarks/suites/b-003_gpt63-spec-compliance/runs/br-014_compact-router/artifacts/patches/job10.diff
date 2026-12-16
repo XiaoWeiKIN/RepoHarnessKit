@@ -1,0 +1,153 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..4761dfe 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,10 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"fmt"
++	"regexp"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +22,45 @@ type Sink interface {
+ }
+ 
+ // Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// 1. 写入无法回滚，先校验整批消息。
++	items, err := parseBatch(body)
++	if err != nil {
++		return err
++	}
++
++	// 2. 按消息顺序写入，首次失败即停止。
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++var zoneIDPattern = regexp.MustCompile(`^[A-Z]{2,12}$`)
++
++func parseBatch(body []byte) ([]Item, error) {
++	var rows []json.RawMessage
++	if err := json.Unmarshal(body, &rows); err != nil || len(rows) == 0 {
++		return nil, fmt.Errorf("%w: body must be a nonempty JSON array of objects", ErrInput)
++	}
++
++	items := make([]Item, len(rows))
++	for i, row := range rows {
++		var fields map[string]json.RawMessage
++		if err := json.Unmarshal(row, &fields); err != nil || fields == nil {
++			return nil, fmt.Errorf("%w: body[%d] must be an object", ErrInput, i)
++		}
++		var id string
++		if err := json.Unmarshal(fields["zone_id"], &id); err != nil || !zoneIDPattern.MatchString(id) {
++			return nil, fmt.Errorf("%w: body[%d].zone_id must contain 2-12 uppercase ASCII letters", ErrInput, i)
++		}
++		var limitMB *int
++		if err := json.Unmarshal(fields["limit_mb"], &limitMB); err != nil || limitMB == nil || *limitMB < 0 || *limitMB > 900 {
++			return nil, fmt.Errorf("%w: body[%d].limit_mb must be an integer from 0 to 900", ErrInput, i)
++		}
++		items[i] = Item{ID: id, LimitMB: *limitMB}
++	}
++	return items, nil
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..adf4ce9
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,85 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Store(_ context.Context, item Item) error {
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++func TestReserve(t *testing.T) {
++	body := []byte(`[
++		{"zone_id":"ZZ","limit_mb":0,"note":{"private":true},"LIMIT_MB":5},
++		{"zone_id":"ABCDEFGHIJKL","limit_mb":900},
++		{"zone_id":"ZZ","limit_mb":42}
++	]`)
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 42}}
++	var dst recordingSink
++	if err := Reserve(t.Context(), body, &dst); err != nil {
++		t.Fatal(err)
++	}
++	if !slices.Equal(dst.calls, want) {
++		t.Fatalf("calls = %v, want %v", dst.calls, want)
++	}
++
++	storeErr := errors.New("store failed")
++	dst = recordingSink{failAt: 2, err: storeErr}
++	err := Reserve(t.Context(), body, &dst)
++	if !errors.Is(err, storeErr) || errors.Is(err, ErrInput) || !slices.Equal(dst.calls, want[:2]) {
++		t.Fatalf("error = %v, calls = %v", err, dst.calls)
++	}
++}
++
++func TestReserveRejectsBatchBeforeStore(t *testing.T) {
++	const prefix = `[{"zone_id":"AB","limit_mb":1,"note":"PRIVATE"},`
++	for _, tc := range []struct{ name, body, expectation string }{
++		{"empty", "", "nonempty"},
++		{"malformed", prefix + `PRIVATE]`, "JSON"},
++		{"trailing", `[{"zone_id":"AB","limit_mb":0}] []`, "JSON"},
++		{"object", `{}`, "array"},
++		{"null", `null`, "array"},
++		{"empty array", `[]`, "nonempty"},
++		{"null row", prefix + `null]`, "[1] must be an object"},
++		{"scalar row", prefix + `3]`, "[1] must be an object"},
++		{"both missing", prefix + `{}]`, "[1].zone_id"},
++		{"wrong case", prefix + `{"ZONE_ID":"AB","limit_mb":1}]`, "zone_id"},
++		{"null ID", prefix + `{"zone_id":null,"limit_mb":1}]`, "zone_id"},
++		{"short", prefix + `{"zone_id":"A","limit_mb":1}]`, "zone_id"},
++		{"long", prefix + `{"zone_id":"ABCDEFGHIJKLM","limit_mb":1}]`, "zone_id"},
++		{"lowercase", prefix + `{"zone_id":"ab","limit_mb":1}]`, "uppercase"},
++		{"space", prefix + `{"zone_id":" PRIVATE","limit_mb":1}]`, "zone_id"},
++		{"unicode", prefix + `{"zone_id":"AÉ","limit_mb":1}]`, "ASCII"},
++		{"missing limit", prefix + `{"zone_id":"AB"}]`, "[1].limit_mb"},
++		{"null limit", prefix + `{"zone_id":"AB","limit_mb":null}]`, "limit_mb"},
++		{"string", prefix + `{"zone_id":"AB","limit_mb":"0"}]`, "integer"},
++		{"fraction", prefix + `{"zone_id":"AB","limit_mb":1.5}]`, "integer"},
++		{"negative", prefix + `{"zone_id":"AB","limit_mb":-1}]`, "limit_mb"},
++		{"over", prefix + `{"zone_id":"AB","limit_mb":901}]`, "900"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			var dst recordingSink
++			err := Reserve(t.Context(), []byte(tc.body), &dst)
++			if len(dst.calls) != 0 {
++				t.Errorf("unexpected writes: %v", dst.calls)
++			}
++			if !errors.Is(err, ErrInput) || !strings.Contains(err.Error(), tc.expectation) || strings.Contains(err.Error(), "PRIVATE") {
++				t.Errorf("expected safe input error containing %q, got %v", tc.expectation, err)
++			}
++		})
++	}
++}

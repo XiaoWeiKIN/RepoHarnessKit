@@ -1,0 +1,62 @@
+{
+  "seed": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.351s\n"
+  },
+  "decimal": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.398s\n"
+  },
+  "negzero": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.381s\n"
+  },
+  "one": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.374s\n"
+  },
+  "hash": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.378s\n"
+  },
+  "zero": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.365s\n"
+  },
+  "nan": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.407s\n"
+  },
+  "pos": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.370s\n"
+  },
+  "neg": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.341s\n"
+  },
+  "below": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.358s\n"
+  },
+  "above": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.362s\n"
+  },
+  "empty": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.361s\n"
+  },
+  "sentinel": {
+    "exit": 1,
+    "output": "--- FAIL: TestJavaSamplingPolicyCanonicalBody (0.00s)\n    policy_test.go:64: accepted rate -1: rate: sampling_rate must be in [0, 1]\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.371s\nFAIL\n"
+  },
+  "utf8": {
+    "exit": 1,
+    "output": "--- FAIL: TestHoldoutUTF8 (0.00s)\n    holdout_test.go:19: {ENVIRONMENT {a\\xff  }}\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.409s\nFAIL\n"
+  },
+  "service": {
+    "exit": 1,
+    "output": "--- FAIL: TestHoldoutService (0.00s)\n    holdout_test.go:22: prod  checkout\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.382s\nFAIL\n"
+  }
+}

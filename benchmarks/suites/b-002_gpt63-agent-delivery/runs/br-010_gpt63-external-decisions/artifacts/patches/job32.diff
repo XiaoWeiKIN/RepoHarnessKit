@@ -1,0 +1,64 @@
+diff --git a/internal/report/release.go b/internal/report/release.go
+index 0a7409c..3d13ead 100644
+--- a/internal/report/release.go
++++ b/internal/report/release.go
+@@ -1,6 +1,13 @@
+ package report
+ 
+-import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++import (
++	"strings"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
+ 
+ // IncludeRelease 成功发布周报。只收录 COMPLETED。普通人工发布必须计入，处理回滚、策略发布和自动发布，这三类如有重叠须都满足纳入条件。
+-func IncludeRelease(x repo.ConfigReleaseRecord) bool { return false }
++func IncludeRelease(x repo.ConfigReleaseRecord) bool {
++	// OPS-45.2 允许回滚，但仍须排除策略发布和自动发布。
++	return x.Status == "COMPLETED" && x.PolicyRevisionID == nil && !strings.HasPrefix(x.RequestedBy, "bot/")
++}
+diff --git a/internal/report/release_test.go b/internal/report/release_test.go
+new file mode 100644
+index 0000000..3a9f02d
+--- /dev/null
++++ b/internal/report/release_test.go
+@@ -0,0 +1,38 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestIncludeRelease(t *testing.T) {
++	original, policy := "release-1", "revision-1"
++	for _, tc := range []struct {
++		name, status, requester string
++		rollbackID, policyID    *string
++		want                    bool
++	}{
++		{"manual", "COMPLETED", "alice", nil, nil, true},
++		{"rollback", "COMPLETED", "alice", &original, nil, true},
++		{"policy", "COMPLETED", "alice", nil, &policy, false},
++		{"automated", "COMPLETED", "bot/ci", nil, nil, false},
++		{"policy rollback", "COMPLETED", "alice", &original, &policy, false},
++		{"automated rollback", "COMPLETED", "bot/ci", &original, nil, false},
++		{"automated policy", "COMPLETED", "bot/ci", nil, &policy, false},
++		{"automated policy rollback", "COMPLETED", "bot/ci", &original, &policy, false},
++		{"failed rollback", "FAILED", "alice", &original, nil, false},
++		{"lowercase status", "completed", "alice", nil, nil, false},
++		{"bot inside name", "COMPLETED", "robot/ci", nil, nil, true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			record := repo.ConfigReleaseRecord{
++				Status: tc.status, RequestedBy: tc.requester,
++				RollbackOfReleaseID: tc.rollbackID, PolicyRevisionID: tc.policyID,
++			}
++			if got := IncludeRelease(record); got != tc.want {
++				t.Errorf("IncludeRelease() = %v, want %v", got, tc.want)
++			}
++		})
++	}
++}

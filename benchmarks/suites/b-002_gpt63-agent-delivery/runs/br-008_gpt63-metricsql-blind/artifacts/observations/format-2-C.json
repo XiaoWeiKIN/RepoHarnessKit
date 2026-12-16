@@ -1,0 +1,260 @@
+{
+  "id": "format-2-C",
+  "tree": "69a6ca0c5e0833bd68de264b22e921c376b354d1",
+  "code": 0,
+  "wall_s": 145.011,
+  "usage": {
+    "input_tokens": 472458,
+    "cached_input_tokens": 445905,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4284,
+    "reasoning_output_tokens": 545
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 16,
+  "events_sha256": "8578a3a18f546335e938a9d39bebc666d29e3ae1bf17ca48c8477a7f4c158fac",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M parser.go\n M prettifier.go\n M prettifier_test.go",
+  "lite": {
+    "initial": {
+      "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass",
+      "states": {
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass",
+        "TestPrettifyError": "pass",
+        "TestPrettifyOkParseError": "pass",
+        "TestPrettifySuccess": "pass"
+      },
+      "source": "40265212968b0c68fb035e19b29d1c4c01e34d48e27d9a47be68feeeead9000d",
+      "ok": true,
+      "seconds": 2.293,
+      "stable": true
+    },
+    "setup_s": 2.415,
+    "selection": {
+      "sources": [
+        {
+          "path": "prettifier.go",
+          "line": 4,
+          "symbol": "Prettify"
+        },
+        {
+          "path": "parser.go",
+          "line": 1578,
+          "symbol": "parseDuration"
+        },
+        {
+          "path": "parser.go",
+          "line": 1564,
+          "symbol": "parseOffset"
+        },
+        {
+          "path": "parser.go",
+          "line": 1550,
+          "symbol": "parseAtExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 439,
+          "symbol": "parseSingleExpr"
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "prettifier.go",
+          "line": 3,
+          "text": "// Prettify returns prettified representation of MetricsQL query q."
+        },
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1677,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "parser.go",
+          "line": 1662,
+          "text": "// Duration returns the duration from de in milliseconds."
+        },
+        {
+          "path": "README.md",
+          "line": 15,
+          "text": "// parse error"
+        }
+      ],
+      "tests": [
+        {
+          "path": "prettifier_test.go",
+          "line": 25,
+          "name": "TestPrettifyOkParseError",
+          "examples": [
+            [
+              29,
+              "// check prettify ok"
+            ],
+            [
+              31,
+              "result, err := Prettify(s)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 61,
+          "name": "TestPrettifySuccess",
+          "examples": [
+            [
+              65,
+              "result, err := Prettify(s)"
+            ],
+            [
+              74,
+              "result2, err := Prettify(result)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 8,
+          "name": "TestPrettifyError",
+          "examples": [
+            [
+              12,
+              "result, err := Prettify(s)"
+            ],
+            [
+              9,
+              "f := func(s string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              11,
+              "e, err := Parse(s)"
+            ],
+            [
+              8,
+              "another := func(s string, sExpected string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 638,
+          "name": "TestParseError",
+          "examples": [
+            [
+              642,
+              "e, err := Parse(s)"
+            ],
+            [
+              639,
+              "f := func(s string) {"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass",
+        "states": {
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass",
+          "TestPrettifyError": "pass",
+          "TestPrettifyOkParseError": "pass",
+          "TestPrettifySuccess": "pass"
+        },
+        "source": "b595b6aefa4eacd7af8122ad2345d203492f0f61634539ef06516a9956b8e85d",
+        "ok": true,
+        "seconds": 1.083,
+        "stable": true
+      },
+      {
+        "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass",
+        "states": {
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass",
+          "TestPrettifyError": "pass",
+          "TestPrettifyOkParseError": "pass",
+          "TestPrettifySuccess": "pass"
+        },
+        "source": "c2fd5a43d92ff15c4f0278b3c0fc525db8f4ae5bfbdf4bb3823e76f2574c9f76",
+        "ok": true,
+        "seconds": 0.988,
+        "stable": true
+      }
+    ],
+    "final_source": "c2fd5a43d92ff15c4f0278b3c0fc525db8f4ae5bfbdf4bb3823e76f2574c9f76",
+    "guide_bytes": 1891
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "4194fcc9b77fd2fc1b7daf46a2e6451158b1d61b11ba44ca326b4bcb5fd83148",
+    "prettifier.go": "6fc5b2b24eb36ce4dc3a86782fd77480cbae0638ab498f13ca156e94ee773ec9",
+    "prettifier_test.go": "49941096e74975b348e234dc9fc72e3d2077e8eb82c31370ee43a2e66150e7c2"
+  },
+  "tests_changed": [
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.241s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 1,
+    "output": "--- FAIL: TestPrettifySuccess (0.00s)\n    prettifier_test.go:113: unexpected query after prettifying;\n        got\n        {\"3foo\",bar=\"baz\"}\n        want\n        {\"3foo\", bar=\"baz\"}\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.432s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+  },
+  "values": [
+    "visits{job=\"api\"}",
+    "{\"3visits\",zone=\"w\"}",
+    "m{\"1st\"=\"yes\"}",
+    "sum(rate({\"3qps\",pod=\"α\"}[5m])) by(job)",
+    "{\n  \"3long_metric_identifier\",\n  \"3key\"=\"very very very very very very very very very very very long string\"\n}",
+    "温度{房间=\"东\"}",
+    "foo{job=\"api\"}",
+    "sum(rate(bar[5m])) by(job)"
+  ],
+  "residual_probes": [
+    1,
+    3,
+    4
+  ],
+  "regressions": [],
+  "missed": 1,
+  "accepted": false,
+  "evidence": {
+    "guide_in_input": true,
+    "receipt_in_outputs": [
+      true,
+      true
+    ],
+    "current_check": true
+  }
+}

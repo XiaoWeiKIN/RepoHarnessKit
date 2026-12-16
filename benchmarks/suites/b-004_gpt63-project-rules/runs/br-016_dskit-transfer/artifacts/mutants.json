@@ -1,0 +1,8 @@
+{
+  "shard": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:11: unlimited size became bounded\n--- FAIL: TestRhkUnlimited (0.00s)\n    heldout_test.go:12: 2\nFAIL\nFAIL\tgithub.com/grafana/dskit/ring/shard\t0.367s\nFAIL\n",
+  "cause": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:17: lost cancellation at retry limit\n--- FAIL: TestRhkPriority (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/backoff\t0.791s\nFAIL\n",
+  "csv": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:11: blank CLI flag cleared earlier values\n--- FAIL: TestRhkBlank (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.361s\nFAIL\n",
+  "errors": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:15: ordered children unavailable\n--- FAIL: TestRhkChildren (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/multierror\t0.355s\nFAIL\n",
+  "merge": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:12: empty success must be a slice\n--- FAIL: TestRhkEmpty (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/concurrency\t0.364s\nFAIL\n",
+  "limits": "--- FAIL: TestRhkExample (0.00s)\n    contract_example_test.go:12: lost map view\n--- FAIL: TestRhkView (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.357s\nFAIL\n"
+}

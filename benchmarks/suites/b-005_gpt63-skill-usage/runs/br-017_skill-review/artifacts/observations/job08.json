@@ -1,0 +1,108 @@
+{
+  "id": "job08",
+  "task": "arch",
+  "version": 1,
+  "arm": "B",
+  "tree": "acbe04a35986c7640068b9dc26514981759615d8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 28.741,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 95285,
+    "cached_input_tokens": 87180,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 500,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "0c240305721d083adee187239a3d3fe3c78b8b0901ca5173947850a95c12c31c",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "8acdcaf230346f64f3ecadac8dbdabab5b46e847ed9c8f3dd7c81fa2047d7ad7",
+  "prompt_sha256": "84351781ea9b167a84e821522c73cbaddd57732848b30bf70e29b2a423d2042b",
+  "responses": [
+    [
+      13262,
+      9472,
+      102
+    ],
+    [
+      13809,
+      13259,
+      53
+    ],
+    [
+      15957,
+      13806,
+      66
+    ],
+    [
+      17278,
+      15954,
+      37
+    ],
+    [
+      17417,
+      17275,
+      96
+    ],
+    [
+      17562,
+      17414,
+      146
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 1262,
+      "cli": false,
+      "draft": true,
+      "writing": false,
+      "refs": [
+        "AGENTS.md"
+      ],
+      "output_sha256": "536d3f40821f9fc7a478bb990e55f4bb31ecf3085f8ce7d2a734b5d17cde8c85"
+    },
+    {
+      "code": 0,
+      "bytes": 10673,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "acb943cd4f1187d49a8c62ec922b438a77eeb48b3867cfac64db680b38ad5c8e"
+    },
+    {
+      "code": 0,
+      "bytes": 4523,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "4e12b53026734ec9629a248c5abb238d5b9a3673ced7f6f2168f3829ac24ac67"
+    },
+    {
+      "code": 2,
+      "bytes": 161,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "415265e7e39a4356f59706748f7c709b6d4e8edacf0a21e87083553756a74b22"
+    },
+    {
+      "code": 0,
+      "bytes": 74,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "6dde26a4807adb15dfcb4a38619d798098dae70780892e4a5caf987170948289"
+    }
+  ],
+  "answer_sha256": "299d32729b7051de78391dc8ce5a810ccd8b745d9cfed01f9c60181cfa6cf4c3"
+}

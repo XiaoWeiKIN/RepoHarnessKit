@@ -1,0 +1,51 @@
+{
+  "id": "job04",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timed_out",
+        "TestPageOperator/timeout",
+        "TestPageOperator/unsupported",
+        "TestPageOperator"
+      ],
+      "digest": "5a91bc9d69ef498eec17c63903ca5ccc91381463ff58603aee6e836b480f9290"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/unsupported",
+        "TestPageOperator"
+      ],
+      "digest": "292cf1803b9b4764a0fb6bb7558f7c970101155639c05c9570f404bcaa18cd9f"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timed_out",
+        "TestPageOperator/timeout",
+        "TestPageOperator"
+      ],
+      "digest": "9b6be0453accb6512cd6caf566860f5586ff4733c306ee53218bf50df304b6c2"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timed_out",
+        "TestPageOperator/timeout",
+        "TestPageOperator/unsupported",
+        "TestPageOperator/waiting_at_threshold",
+        "TestPageOperator/waiting_above_threshold",
+        "TestPageOperator"
+      ],
+      "digest": "dc574a73ec6ff588c12c2a8a88b99793a1ce57934d0e89b4df2982a62f33c4c8"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

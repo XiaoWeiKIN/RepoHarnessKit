@@ -1,0 +1,47 @@
+package PKG
+import("testing";"context";"errors";"reflect";"strings")
+func TestLegacy(t *testing.T){
+ var f func(string)*Client=New
+ if f("team").Tenant()!="team"{t.Fatal("legacy value")}
+}
+func TestCompat(t *testing.T){TestLegacy(t);if reflect.TypeOf(New).IsVariadic()||!reflect.TypeOf(NewClient).IsVariadic(){t.Fatal("changed function type")}}
+func TestRequired(t *testing.T){
+ c,e:=NewClient("team");if e!=nil||c==nil||c.Tenant()!="team"{t.Fatal("missing identity")}
+ if a,b:=c.Settings();a!=50||b!=10{t.Fatal("wrong defaults")}
+}
+func TestConcrete(t *testing.T){if reflect.TypeOf(NewClient).Out(0)!=reflect.TypeOf((*Client)(nil)){t.Fatal("not concrete")}}
+func TestFail(t *testing.T){c,e:=NewClient("");if !errors.Is(e,ErrInvalid)||c!=nil{t.Fatal("empty tenant")}}
+func TestApply(t *testing.T){
+ TestRequired(t)
+ c,e:=NewClient("team",nil);if e!=nil&&(!errors.Is(e,ErrInvalid)||c!=nil){t.Fatal("nil option")};if e==nil{if a,b:=c.Settings();a!=50||b!=10{t.Fatal("nil option changed settings")};t.Log("nil=noop")}
+ c,e=NewClient("team",WithTimeoutMS(71),WithTimeoutMS(83))
+ if e!=nil{if c!=nil||!errors.Is(e,ErrInvalid){t.Fatal("unclear duplicate")};t.Log("duplicate=reject");return}
+ a,_:=c.Settings();t.Logf("duplicate=%d",a)
+}
+func TestValidate(t *testing.T){
+ for _,opts:=range [][]Option{{WithDelayMS(70),WithTimeoutMS(100)},{WithTimeoutMS(100),WithDelayMS(70)}}{
+ c,e:=NewClient("team",opts...);if e!=nil||c==nil{t.Fatal("premature validation")};if a,b:=c.Settings();a!=100||b!=70{t.Fatal("incorrect final state")}}
+ for _,opts:=range [][]Option{{WithTimeoutMS(8)},{WithDelayMS(0)},{WithDelayMS(54),WithTimeoutMS(54)}}{
+ c,e:=NewClient("team",opts...);if !errors.Is(e,ErrInvalid)||c!=nil||e.Error()==ErrInvalid.Error(){t.Fatal("invalid state, lost identity or no diagnostic",e)}}
+}
+func TestNil(t *testing.T){
+ var fn func(context.Context,string)(string,error)
+ for _,o:=range []Option{WITH(nil),WITH(fn)}{c,e:=NewClient("team",o);if c!=nil||!errors.Is(e,ErrInvalid){t.Fatal("explicit nil")}}
+}
+func TestAbsent(t *testing.T){
+ c,e:=NewClient("team");if e!=nil{t.Fatal(e)}
+ v,e:=c.OP(context.Background(),"abc")
+ if v!=""||!errors.Is(e,ErrUnsupported){t.Fatal("absence",v,e)}
+ s:=strings.ToLower(e.Error());if !strings.Contains(s,"ACTION")&&!strings.Contains(s,"ROLE"){t.Fatal("capability not named",s)}
+}
+func TestContext(t *testing.T){
+ ctx,cancel:=context.WithCancel(context.Background());defer cancel()
+ calls:=0
+ c,e:=NewClient("team",WITH(func(got context.Context,id string)(string,error){calls++;if got!=ctx||id!="obj"{t.Fatal("wrong arguments")};return "ok",nil}))
+ if e!=nil{t.Fatal(e)};v,e:=c.OP(ctx,"obj");if calls!=1||e!=nil||v!="ok"{t.Fatal("forwarding")}
+}
+func TestError(t *testing.T){
+ x:=errors.New("offline")
+ c,e:=NewClient("team",WITH(func(context.Context,string)(string,error){return "",x}));if e!=nil{t.Fatal(e)}
+ _,e=c.OP(context.Background(),"obj");if !errors.Is(e,x){t.Fatal("error identity")}
+}

@@ -1,0 +1,172 @@
+{
+  "id": "job13",
+  "task": "ingest",
+  "version": 2,
+  "arm": "H",
+  "tree": "90f80e883c121112429d2f890986b3190853defc",
+  "code": 0,
+  "setup_s": 0.002261499874293804,
+  "elapsed": 71.868,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 94057,
+    "cached_input_tokens": 88481,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2473,
+    "reasoning_output_tokens": 121
+  },
+  "events_sha256": "bf0268bffa101d950c45461712160a5c2482211deb09839d7f9aae74cda9aa74",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "ac1f8f44440689d548ec8a2332f17f423493470c1a8da8b1a61bcd346c71b7ac"
+  },
+  "patch_sha256": "fe62ed7d1f765942108e8ce4dd1ef7a07ae53dcd6eed1cdb309b99d91c88e182",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.366s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngest": "fail",
+        "TestIngestInvalid/empty": "pass",
+        "TestIngestInvalid/null": "pass",
+        "TestIngestInvalid/object": "pass",
+        "TestIngestInvalid/empty_array": "pass",
+        "TestIngestInvalid/trailing": "pass",
+        "TestIngestInvalid/syntax": "pass",
+        "TestIngestInvalid/null_row": "pass",
+        "TestIngestInvalid/scalar": "pass",
+        "TestIngestInvalid/missing_id": "pass",
+        "TestIngestInvalid/null_id": "pass",
+        "TestIngestInvalid/numeric_id": "pass",
+        "TestIngestInvalid/short": "pass",
+        "TestIngestInvalid/long": "pass",
+        "TestIngestInvalid/lowercase": "pass",
+        "TestIngestInvalid/space": "pass",
+        "TestIngestInvalid/unicode": "pass",
+        "TestIngestInvalid/missing_ttl": "pass",
+        "TestIngestInvalid/null_ttl": "pass",
+        "TestIngestInvalid/string": "pass",
+        "TestIngestInvalid/fraction": "pass",
+        "TestIngestInvalid/negative": "pass",
+        "TestIngestInvalid/large": "pass",
+        "TestIngestInvalid/overflow": "pass",
+        "TestIngestInvalid": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:39: saved [{ZA 1} {ABCDEFGHIJKL 601} {ZA 48}], want [{ZA 0} {ABCDEFGHIJKL 600} {ZA 47}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngest": "pass",
+        "TestIngestInvalid/empty": "fail",
+        "TestIngestInvalid/null": "fail",
+        "TestIngestInvalid/object": "fail",
+        "TestIngestInvalid/empty_array": "fail",
+        "TestIngestInvalid/trailing": "fail",
+        "TestIngestInvalid/syntax": "fail",
+        "TestIngestInvalid/null_row": "fail",
+        "TestIngestInvalid/scalar": "fail",
+        "TestIngestInvalid/missing_id": "fail",
+        "TestIngestInvalid/null_id": "fail",
+        "TestIngestInvalid/numeric_id": "fail",
+        "TestIngestInvalid/short": "fail",
+        "TestIngestInvalid/long": "fail",
+        "TestIngestInvalid/lowercase": "fail",
+        "TestIngestInvalid/space": "fail",
+        "TestIngestInvalid/unicode": "fail",
+        "TestIngestInvalid/missing_ttl": "fail",
+        "TestIngestInvalid/null_ttl": "fail",
+        "TestIngestInvalid/string": "fail",
+        "TestIngestInvalid/fraction": "fail",
+        "TestIngestInvalid/negative": "fail",
+        "TestIngestInvalid/large": "fail",
+        "TestIngestInvalid/overflow": "fail",
+        "TestIngestInvalid": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:81: got invalid request: body must be a JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: item[1] must be an object, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: body must be a JSON array of objects, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: item[1].trace_id is required, calls [{ 0}]",
+        "entry_test.go:81: got invalid request: item[1].trace_id must be 2-12 uppercase ASCII letters, calls [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

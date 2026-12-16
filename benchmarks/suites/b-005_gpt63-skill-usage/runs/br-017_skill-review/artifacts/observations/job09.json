@@ -1,0 +1,92 @@
+{
+  "id": "job09",
+  "task": "docs",
+  "version": 1,
+  "arm": "B",
+  "tree": "59d187dcb0411ec7bd5350948a2db48eee0ace87",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 27.038,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 93812,
+    "cached_input_tokens": 82263,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 483,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "d03df0d1547dd08a88eccf1327724b66153890ccf289f0c2cae0c2e91c59f70c",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "12578e73a843d9121c9b18822981f78f4009b7f132fae7a227ae1a58475db5e7",
+  "prompt_sha256": "2db904c89ee90065c8b93bfea954017bfe08dfa932a4041c3ca56f376918758c",
+  "responses": [
+    [
+      13359,
+      9472,
+      95
+    ],
+    [
+      18707,
+      13356,
+      56
+    ],
+    [
+      20003,
+      18704,
+      62
+    ],
+    [
+      20734,
+      20000,
+      71
+    ],
+    [
+      21009,
+      20731,
+      199
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 26612,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [],
+      "output_sha256": "b681f35ccd5dca3b186f443b0f4033951d62a601eaac0b0781012d495d5eb035"
+    },
+    {
+      "code": 0,
+      "bytes": 3932,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "a5ba6e179cb0c4321da043b01a777e37067edf2636b65c98e07cff71c1b67132"
+    },
+    {
+      "code": 2,
+      "bytes": 1909,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "137816051498eaa5a2be71d27456c483c63327678c5c401c6259f46bababaeba"
+    },
+    {
+      "code": 0,
+      "bytes": 351,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "3ae94f6d6d71a262717d3746f30112516807ae8b5d771f494583a8383833d2f7"
+    }
+  ],
+  "answer_sha256": "2c7e7659254a98cf4979b754c8cec37b5e08f9aabca52e6c76789b400b070df7"
+}

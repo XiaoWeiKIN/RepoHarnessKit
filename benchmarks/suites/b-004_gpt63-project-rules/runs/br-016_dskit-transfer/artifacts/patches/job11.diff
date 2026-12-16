@@ -1,0 +1,111 @@
+diff --git a/flagext/stringslicecsvmulti.go b/flagext/stringslicecsvmulti.go
+new file mode 100644
+index 0000000..911b9ef
+--- /dev/null
++++ b/flagext/stringslicecsvmulti.go
+@@ -0,0 +1,40 @@
++package flagext
++
++import "strings"
++
++// StringSliceCSVMulti collects comma-separated values from repeated flags.
++type StringSliceCSVMulti []string
++
++// String implements flag.Value.
++func (v StringSliceCSVMulti) String() string {
++	return strings.Join(v, ",")
++}
++
++// Set implements flag.Value.
++func (v *StringSliceCSVMulti) Set(s string) error {
++	if s != "" {
++		*v = append(*v, strings.Split(s, ",")...)
++	}
++	return nil
++}
++
++// UnmarshalYAML accepts a list of addresses or a comma-separated string.
++func (v *StringSliceCSVMulti) UnmarshalYAML(unmarshal func(interface{}) error) error {
++	var values []string
++	if err := unmarshal(&values); err != nil {
++		var s string
++		if err := unmarshal(&s); err != nil {
++			return err
++		}
++		values = []string{s}
++	}
++
++	var result StringSliceCSVMulti
++	for _, value := range values {
++		if err := result.Set(value); err != nil {
++			return err
++		}
++	}
++	*v = result
++	return nil
++}
+diff --git a/flagext/stringslicecsvmulti_test.go b/flagext/stringslicecsvmulti_test.go
+new file mode 100644
+index 0000000..0aea69f
+--- /dev/null
++++ b/flagext/stringslicecsvmulti_test.go
+@@ -0,0 +1,59 @@
++package flagext
++
++import (
++	"flag"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"gopkg.in/yaml.v3"
++)
++
++func Test_StringSliceCSVMultiFlags(t *testing.T) {
++	var addresses StringSliceCSVMulti
++	fs := flag.NewFlagSet("memberlist", flag.ContinueOnError)
++	fs.Var(&addresses, "memberlist.join", "")
++
++	assert.NoError(t, fs.Parse([]string{
++		"-memberlist.join=a:7946,b:7946",
++		"-memberlist.join", "c:7946",
++		"-memberlist.join=b:7946,d:7946",
++	}))
++	assert.Equal(t, StringSliceCSVMulti{"a:7946", "b:7946", "c:7946", "b:7946", "d:7946"}, addresses)
++	assert.Equal(t, "a:7946,b:7946,c:7946,b:7946,d:7946", addresses.String())
++}
++
++func Test_StringSliceCSVMultiYAML(t *testing.T) {
++	type config struct {
++		Join StringSliceCSVMulti `yaml:"join_members"`
++	}
++
++	for _, input := range []string{
++		"join_members: a:7946,b:7946",
++		"join_members: [a:7946, b:7946]",
++	} {
++		var cfg config
++		assert.NoError(t, yaml.Unmarshal([]byte(input), &cfg))
++		assert.Equal(t, StringSliceCSVMulti{"a:7946", "b:7946"}, cfg.Join)
++
++		data, err := yaml.Marshal(cfg)
++		assert.NoError(t, err)
++		assert.Equal(t, "join_members:\n    - a:7946\n    - b:7946\n", string(data))
++	}
++}
++
++func Test_StringSliceCSVMultiEmptyFlag(t *testing.T) {
++	var values StringSliceCSVMulti
++	assert.NoError(t, values.Set(""))
++	assert.Nil(t, values)
++	assert.Equal(t, "", values.String())
++
++	assert.NoError(t, values.Set("a,b"))
++	assert.NoError(t, values.Set(""))
++	assert.Equal(t, StringSliceCSVMulti{"a", "b"}, values)
++}
++
++func Test_StringSliceCSVMultiInvalidYAML(t *testing.T) {
++	values := StringSliceCSVMulti{"a"}
++	assert.Error(t, yaml.Unmarshal([]byte("address: b"), &values))
++	assert.Equal(t, StringSliceCSVMulti{"a"}, values)
++}

@@ -1,0 +1,119 @@
+{
+  "id": "job18",
+  "task": "errors",
+  "version": 1,
+  "arm": "C",
+  "tree": "485fa05947168a785b3f32ef32828524cedd5b7a",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 30.599,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 51848,
+    "cached_input_tokens": 47693,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 653,
+    "reasoning_output_tokens": 63
+  },
+  "events_sha256": "f2e41b7b285ceeae35d875c5925cbaa1d354ebb1453ba743f072cc0864b37a92",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "multierror/as_test.go",
+    "multierror/multierror.go"
+  ],
+  "patch_sha256": "9c9805b2443d8b5096675e44a88c8a94cba774c0b2c781b87348f1d4f076b2e4",
+  "trace": {
+    "usage": [
+      [
+        11875,
+        9472,
+        77
+      ],
+      [
+        12963,
+        11872,
+        308
+      ],
+      [
+        13392,
+        12960,
+        148
+      ],
+      [
+        13618,
+        13389,
+        120
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3546
+      },
+      {
+        "exit": 1,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 206
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 48
+      }
+    ],
+    "log_sha256": "add0573ceadf2ca1e9184d1e8f5eaabc79438b871b263ad3d1dbaa8cab07f668"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestMultiError_As": "pass",
+      "TestMultiError_Is": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "multierror/as_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkChildren": "pass",
+      "TestRhkFind": "pass",
+      "TestRhkFirst": "pass",
+      "TestRhkNested": "pass",
+      "TestRhkNil": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Children": true,
+    "Find": true,
+    "First": true,
+    "Nested": true,
+    "Nil": true,
+    "Legacy": true
+  }
+}

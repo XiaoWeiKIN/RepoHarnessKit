@@ -21,6 +21,18 @@ READ_LINK = "[受控技术写作](references/controlled-writing.md)"
 
 
 class ControlledWritingTests(unittest.TestCase):
+    def test_entrypoints_remain_small_and_package_local(self) -> None:
+        for name in (".", "architecture-design", *GUIDES.SKILLS):
+            skill = ROOT / name
+            with self.subTest(skill=name):
+                entry = (skill / "SKILL.md").read_bytes()
+                # Offline byte regression guard, independent of a model tokenizer.
+                self.assertLessEqual(len(entry), 3072)
+                for target in re.findall(r"\]\(([^)#]+)", entry.decode()):
+                    path = (skill / target).resolve()
+                    self.assertTrue(path.is_relative_to(skill.resolve()), target)
+                    self.assertTrue(path.is_file(), target)
+
     def test_repository_copies_are_current(self) -> None:
         self.assertEqual(GUIDES.sync(ROOT), {"mode": "check", "changed": [], "ok": True})
 
@@ -40,7 +52,11 @@ class ControlledWritingTests(unittest.TestCase):
                 (isolated / "references").mkdir(parents=True)
                 shutil.copyfile(ROOT / skill / "SKILL.md", isolated / "SKILL.md")
                 shutil.copyfile(ROOT / skill / GUIDES.GUIDE, isolated / GUIDES.GUIDE)
+                shutil.copyfile(ROOT / skill / GUIDES.DETAILS, isolated / GUIDES.DETAILS)
                 self.assertEqual((isolated / GUIDES.GUIDE).read_bytes(), expected)
+                self.assertLess(len(expected), 1600)
+                self.assertIn(GUIDES.DETAILS.name, expected.decode())
+                self.assertEqual((isolated / GUIDES.DETAILS).read_bytes(), (ROOT / GUIDES.DETAILS).read_bytes())
                 # The guide must not depend on another installed Skill, root
                 # source-checkout file, or network-loaded Markdown reference.
                 text = (isolated / GUIDES.GUIDE).read_text(encoding="utf-8")
@@ -48,7 +64,8 @@ class ControlledWritingTests(unittest.TestCase):
 
     def fixture(self, root: Path) -> None:
         (root / GUIDES.GUIDE).parent.mkdir(parents=True)
-        shutil.copyfile(ROOT / GUIDES.GUIDE, root / GUIDES.GUIDE)
+        for guide in (GUIDES.GUIDE, GUIDES.DETAILS):
+            shutil.copyfile(ROOT / guide, root / guide)
         for skill in GUIDES.SKILLS:
             (root / skill / "references").mkdir(parents=True)
             (root / skill / "SKILL.md").write_text("# Fixture\n", encoding="utf-8")
@@ -62,7 +79,7 @@ class ControlledWritingTests(unittest.TestCase):
             sentinel.write_bytes(b"sealed history\n")
             preview = GUIDES.sync(root)
             self.assertFalse(preview["ok"])
-            self.assertEqual(len(preview["changed"]), 6)
+            self.assertEqual(len(preview["changed"]), 12)
             for skill in GUIDES.SKILLS:
                 self.assertFalse((root / skill / GUIDES.GUIDE).exists())
             self.assertTrue(GUIDES.sync(root, apply=True)["ok"])
@@ -79,6 +96,18 @@ class ControlledWritingTests(unittest.TestCase):
             target.write_bytes(b"modified guide\n")
             self.assertEqual(GUIDES.sync(root)["changed"], [target.relative_to(root).as_posix()])
             self.assertEqual(target.read_bytes(), b"modified guide\n")
+
+    def test_detail_drift_repairs_only_the_detail_copy(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root)
+            GUIDES.sync(root, apply=True)
+            target = root / GUIDES.SKILLS[0] / GUIDES.DETAILS
+            target.write_bytes(b"obsolete\n")
+            self.assertEqual(GUIDES.sync(root, apply=True)["changed"],
+                             [target.relative_to(root).as_posix()])
+            self.assertEqual(target.read_bytes(), (root / GUIDES.DETAILS).read_bytes())
+            self.assertTrue(GUIDES.sync(root)["ok"])
 
     def test_missing_skill_aborts_before_writes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,233 @@
+diff --git a/client.go b/client.go
+index 286395b..52521fa 100644
+--- a/client.go
++++ b/client.go
+@@ -1,12 +1,103 @@
+ package lookup
+ 
+-import "errors"
++import (
++	"context"
++	"errors"
++	"fmt"
++)
+ 
++// ErrInvalid 标识 NewClient 的配置错误，可用 errors.Is 判断。
+ var ErrInvalid = errors.New("invalid configuration")
++
++// ErrUnsupported 标识未配置的能力，可用 errors.Is 判断。
+ var ErrUnsupported = errors.New("capability unavailable")
+ 
+-type Client struct{ tenant string }
++// ReaderFunc 是 Lookup 使用的读取代理。
++type ReaderFunc func(context.Context, string) (string, error)
++
++// Client 保存租户及读取配置。
++type Client struct {
++	tenant   string
++	settings settings
++}
++
++type settings struct {
++	timeoutMS, delayMS int
++	reader             *ReaderFunc // 保持 Client 可比较。
++}
+ 
+-// New is published. Its callers include registries that store constructor values.
+-func New(tenant string) *Client  { return &Client{tenant: tenant} }
++// New 保留原有构造签名，原样接受 tenant（包括空串），使用默认设置且不配置读取代理。
++func New(tenant string) *Client {
++	return &Client{tenant: tenant, settings: settings{timeoutMS: 50, delayMS: 10}}
++}
++
++// Tenant 返回构造时传入的租户名。
+ func (c *Client) Tenant() string { return c.tenant }
++
++// Settings 依次返回超时和重试延迟，单位为毫秒。
++func (c *Client) Settings() (int, int) { return c.settings.timeoutMS, c.settings.delayMS }
++
++// Option 是 NewClient 的配置项。只有本包可定义选项，调用方通过 With 系列函数获取。
++type Option func(*settings) error
++
++// WithTimeoutMS 设置超时毫秒数，最终值必须大于重试延迟。
++func WithTimeoutMS(ms int) Option {
++	return func(t *settings) error {
++		t.timeoutMS = ms
++		return nil
++	}
++}
++
++// WithDelayMS 设置重试延迟毫秒数，最终值必须为正且小于超时。
++func WithDelayMS(ms int) Option {
++	return func(t *settings) error {
++		t.delayMS = ms
++		return nil
++	}
++}
++
++// WithReader 配置读取代理。无需读取时应省略此选项，显式传入 nil 会导致构造失败。
++func WithReader(reader ReaderFunc) Option {
++	return func(t *settings) error {
++		if reader == nil {
++			return fmt.Errorf("%w: reader must be non-nil", ErrInvalid)
++		}
++		t.reader = &reader
++		return nil
++	}
++}
++
++// NewClient 为非空租户创建客户端，默认超时 50 毫秒、重试延迟 10 毫秒。
++// 按传入顺序应用选项，同一设置以后者为准，最后要求 0 < delayMS < timeoutMS。
++// 构造不执行 I/O。空租户、nil 选项、nil 代理或无效设置返回 nil 和匹配 ErrInvalid 的错误。
++func NewClient(tenant string, opts ...Option) (*Client, error) {
++	// 1. 检查租户并加载默认值。
++	if tenant == "" {
++		return nil, fmt.Errorf("%w: tenant must be non-empty", ErrInvalid)
++	}
++	c := New(tenant)
++	// 2. 依次应用选项。
++	for i, opt := range opts {
++		if opt == nil {
++			return nil, fmt.Errorf("%w: option[%d] must be non-nil", ErrInvalid, i)
++		}
++		if err := opt(&c.settings); err != nil {
++			return nil, err
++		}
++	}
++	// 3. 校验最终设置。
++	timeout, delay := c.Settings()
++	if delay <= 0 || delay >= timeout {
++		return nil, fmt.Errorf("%w: require 0 < delayMS < timeoutMS", ErrInvalid)
++	}
++	return c, nil
++}
++
++// Lookup 原样转发 ctx 和 id，调用读取代理一次并原样返回结果和错误。
++// 它不添加超时或重试。未配置代理时返回空串和匹配 ErrUnsupported 的错误。
++func (c *Client) Lookup(ctx context.Context, id string) (string, error) {
++	if c.settings.reader == nil {
++		return "", fmt.Errorf("%w: Lookup requires a reader", ErrUnsupported)
++	}
++	return (*c.settings.reader)(ctx, id)
++}
+diff --git a/client_test.go b/client_test.go
+new file mode 100644
+index 0000000..276981d
+--- /dev/null
++++ b/client_test.go
+@@ -0,0 +1,115 @@
++package lookup_test
++
++import (
++	"context"
++	"errors"
++	"strings"
++	"testing"
++
++	"example.org/lookup"
++)
++
++func TestLegacy(t *testing.T) {
++	var newClient func(string) *lookup.Client = lookup.New
++	for _, tenant := range []string{"", " team "} {
++		c := newClient(tenant)
++		if c.Tenant() != tenant || *c != *newClient(tenant) {
++			t.Fatal("legacy tenant or equality changed")
++		}
++		if timeout, delay := c.Settings(); timeout != 50 || delay != 10 {
++			t.Fatal("unexpected legacy defaults")
++		}
++		checkUnsupported(t, c)
++	}
++}
++
++func checkUnsupported(t *testing.T, c *lookup.Client) {
++	t.Helper()
++	result, err := c.Lookup(context.Background(), "private-id")
++	if result != "" || !errors.Is(err, lookup.ErrUnsupported) || !strings.Contains(err.Error(), "Lookup") || strings.Contains(err.Error(), "private-id") {
++		t.Fatalf("unexpected unsupported result %q, %v", result, err)
++	}
++}
++
++func TestSettings(t *testing.T) {
++	short := lookup.WithTimeoutMS(5)
++	for _, tc := range []struct {
++		opts           []lookup.Option
++		timeout, delay int
++	}{
++		{nil, 50, 10},
++		{[]lookup.Option{lookup.WithTimeoutMS(51)}, 51, 10},
++		{[]lookup.Option{lookup.WithDelayMS(1)}, 50, 1},
++		{[]lookup.Option{short, lookup.WithDelayMS(4)}, 5, 4},
++		{[]lookup.Option{lookup.WithDelayMS(4), short}, 5, 4},
++		{[]lookup.Option{lookup.WithDelayMS(90), lookup.WithTimeoutMS(100)}, 100, 90},
++		{[]lookup.Option{lookup.WithTimeoutMS(0), short, lookup.WithDelayMS(-1), lookup.WithDelayMS(2)}, 5, 2},
++	} {
++		c, err := lookup.NewClient(" team ", tc.opts...)
++		if err != nil || c.Tenant() != " team " {
++			t.Fatalf("construction failed or changed tenant: %v", err)
++		}
++		if timeout, delay := c.Settings(); timeout != tc.timeout || delay != tc.delay {
++			t.Errorf("got (%d,%d), want (%d,%d)", timeout, delay, tc.timeout, tc.delay)
++		}
++		checkUnsupported(t, c)
++	}
++}
++
++func TestInvalidConstruction(t *testing.T) {
++	calls := 0
++	reader := lookup.WithReader(func(context.Context, string) (string, error) { calls++; return "", nil })
++	var nilReader lookup.ReaderFunc
++	var nilOption lookup.Option
++	for _, tc := range []struct {
++		tenant, field, expect string
++		opt                   lookup.Option
++	}{
++		{"", "tenant", "non-empty", reader},
++		{"secret", "option", "non-nil", nil},
++		{"secret", "option", "non-nil", nilOption},
++		{"secret", "reader", "non-nil", lookup.WithReader(nil)},
++		{"secret", "reader", "non-nil", lookup.WithReader(nilReader)},
++		{"secret", "delay", "<", lookup.WithDelayMS(0)},
++		{"secret", "delay", "<", lookup.WithDelayMS(-987)},
++		{"secret", "timeout", "<", lookup.WithTimeoutMS(0)},
++		{"secret", "timeout", "<", lookup.WithTimeoutMS(-987)},
++		{"secret", "delay", "timeout", lookup.WithDelayMS(50)},
++		{"secret", "timeout", "delay", lookup.WithTimeoutMS(9)},
++	} {
++		c, err := lookup.NewClient(tc.tenant, reader, tc.opt, reader)
++		if c != nil || !errors.Is(err, lookup.ErrInvalid) {
++			t.Fatalf("expected nil client and ErrInvalid for %s, got %v", tc.field, err)
++		}
++		msg := err.Error()
++		if !strings.Contains(msg, tc.field) || !strings.Contains(msg, tc.expect) || strings.Contains(msg, "secret") || strings.Contains(msg, "987") {
++			t.Errorf("unexpected diagnostic for %s: %v", tc.field, err)
++		}
++	}
++	if calls != 0 {
++		t.Fatalf("construction made %d reads", calls)
++	}
++}
++
++func TestLookup(t *testing.T) {
++	for _, wantErr := range []error{nil, errors.New("read failed")} {
++		ctx, cancel := context.WithCancel(context.Background())
++		cancel()
++		const id = " id "
++		calls := 0
++		c, err := lookup.NewClient("team", lookup.WithReader(func(got context.Context, key string) (string, error) {
++			calls++
++			if got != ctx || key != id {
++				t.Error("arguments changed")
++			}
++			return "value", wantErr
++		}))
++		if err != nil || calls != 0 {
++			t.Fatalf("construction: %v, reads %d", err, calls)
++		}
++		result, err := c.Lookup(ctx, id)
++		if result != "value" || err != wantErr || calls != 1 {
++			t.Fatalf("got %q, %v, reads %d", result, err, calls)
++		}
++	}
++}

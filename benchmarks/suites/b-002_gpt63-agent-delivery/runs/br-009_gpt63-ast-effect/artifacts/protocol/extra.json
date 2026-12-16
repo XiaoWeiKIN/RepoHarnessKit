@@ -1,0 +1,47 @@
+{
+  "timestamp": {
+    "q": "IsLikelyInvalid 对 timestamp 包裹的聚合表达式产生误报，请检查函数验证路径。",
+    "spec": {
+      "api": "Validate",
+      "pairs": [
+        [
+          "timestamp(max(qps))",
+          "timestamp(qps)"
+        ]
+      ],
+      "expect": [
+        "false"
+      ]
+    }
+  },
+  "ifnot": {
+    "q": "Optimize 对 ifnot 二元表达式的 label filters 下推结果不正确，检查左右操作数。",
+    "spec": {
+      "api": "Optimize",
+      "pairs": [
+        [
+          "x{a=\"a\"} ifnot x{b=\"b\"}",
+          "x{a=\"a\"} + x{b=\"b\"}"
+        ]
+      ],
+      "expect": [
+        "x{a=\"a\"} ifnot x{a=\"a\",b=\"b\"}"
+      ]
+    }
+  },
+  "interval": {
+    "q": "Parse 对 $__interval 和 $__rate_interval 在子查询中的时间窗口处理错误，请检查解析。",
+    "spec": {
+      "api": "Parse",
+      "pairs": [
+        [
+          "rate(x[$__interval:3m])",
+          "rate(x[2m:3m])"
+        ]
+      ],
+      "expect": [
+        "rate(x[:3m])"
+      ]
+    }
+  }
+}

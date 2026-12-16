@@ -1,0 +1,171 @@
+{
+  "id": "job21",
+  "task": "lookup",
+  "version": 2,
+  "arm": "H",
+  "tree": "e004ed5504b8a1775d1aabdcd34b196f025ec1cd",
+  "code": 0,
+  "setup_s": 0.00043445895425975323,
+  "elapsed": 75.969,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 81435,
+    "cached_input_tokens": 74936,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2790,
+    "reasoning_output_tokens": 173
+  },
+  "events_sha256": "5f8fb0e0b1baecdc37ff390a097f1d5f50beee00bdee5f5d98b8c907f2dc8416",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "05fc13120496906d98a345666bbaf067c9441ae9e0836fc4e10eee69b503e55d"
+  },
+  "patch_sha256": "ebf687c65482125ff6b457f041b726cd43570c8ecfb01a1a7cfb677d1bd3ac3d",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83",
+      "hidden_test.go:25: invalid state, lost identity or no diagnostic invalid configuration"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.322s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestDefaults": "pass",
+        "TestOptions": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "fail",
+        "TestInvalid/nil_reader": "fail",
+        "TestInvalid/zero_timeout": "fail",
+        "TestInvalid/zero_delay": "fail",
+        "TestInvalid/negative_delay": "fail",
+        "TestInvalid/equal": "fail",
+        "TestInvalid/conflict": "fail",
+        "TestInvalid": "fail",
+        "TestLookup": "pass",
+        "TestReuseReaderOption": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:78: NewClient = (&{t {50 10 <nil>}}, <nil>)",
+        "client_test.go:122: final nil reader returned (&{b {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestDefaults": "fail",
+        "TestOptions": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "pass",
+        "TestReuseReaderOption": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:36: unsupported Lookup = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestDefaults": "pass",
+        "TestOptions": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "fail",
+        "TestReuseReaderOption": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:107: Lookup = (\"partial\", <nil>), calls 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

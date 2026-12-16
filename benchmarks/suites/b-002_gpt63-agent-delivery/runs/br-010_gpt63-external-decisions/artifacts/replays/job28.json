@@ -1,0 +1,51 @@
+{
+  "id": "job28",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/project_at_threshold",
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview/unknown_above_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "f1e304f683089c7ac8bb1ef15700c997ed9895ef5fc68b65b52bcdc80a54007f"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/project_at_threshold",
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview/unknown_above_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "4d0f5971b841972fde5941870aff8318ba95ab78aaf45691127d51766a82a70a"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/project_at_threshold",
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview/unknown_above_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "139e39b04f85d8296a9c58c734e638a1c25ddf76ff0514abc3767c9837b4af8f"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/project_at_threshold",
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview/unknown_above_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "fa40968c2d34aede1d053e5837ba2c385abb8c46c432d3b4ff7855ac9718b51f"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

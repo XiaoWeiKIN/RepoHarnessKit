@@ -1,0 +1,428 @@
+{
+  "HA_leave_one_out": {
+    "archive": 5.404240017510396,
+    "ingest": 5.238885944768298,
+    "lookup": 5.891166455231355,
+    "reserve": 5.327399495623795,
+    "summary": 5.373742007626803,
+    "timeline": 5.390528975934754
+  },
+  "HB_leave_one_out": {
+    "archive": 1.0144627250262666,
+    "ingest": 0.9412486577695965,
+    "lookup": 0.9647533499898858,
+    "reserve": 0.9423891422663315,
+    "summary": 0.9568737970153216,
+    "timeline": 0.9654819463018208
+  },
+  "arms": {
+    "A": {
+      "by_trial": {
+        "job01": {
+          "hint_without_activation": [],
+          "missed": [
+            "DATA-ERROR-001",
+            "SIM-STAGE-001",
+            "GO-TEST-001"
+          ],
+          "missing_activation": [
+            "DATA-EFFECT-001",
+            "DATA-ERROR-001",
+            "DATA-NORMALIZE-001",
+            "DATA-PARSE-001",
+            "DATA-SHAPE-001",
+            "GO-BOUNDARY-001",
+            "GO-ENTRY-001",
+            "GO-ERROR-001",
+            "GO-FORMAT-001",
+            "GO-NAME-001",
+            "GO-TEST-001",
+            "SEM-SURFACE-001",
+            "SIM-ABSTRACT-001",
+            "SIM-CHANGE-001",
+            "SIM-CHECK-001",
+            "SIM-FAIL-001",
+            "SIM-ORDER-001",
+            "SIM-PATH-001",
+            "SIM-READ-001",
+            "SIM-SCOPE-001",
+            "SIM-STAGE-001"
+          ]
+        },
+        "job06": {
+          "hint_without_activation": [],
+          "missed": [
+            "DOC-DERIVED-AUTH-001",
+            "DOC-DERIVED-PROV-001",
+            "GO-PERF-CHANGE-001"
+          ],
+          "missing_activation": [
+            "DOC-A11Y-001",
+            "DOC-DERIVED-AUTH-001",
+            "DOC-DERIVED-PROV-001",
+            "DOC-EVIDENCE-001",
+            "DOC-FRESH-001",
+            "DOC-PROC-001",
+            "DOC-STATE-001",
+            "DOC-TERM-001",
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job08": {
+          "hint_without_activation": [],
+          "missed": [
+            "GO-TEST-001",
+            "GO-OPTION-TYPE-001",
+            "GO-OPTION-VALIDATE-001",
+            "GO-FACTORY-DELEGATE-001",
+            "GO-FACTORY-ABSENCE-001"
+          ],
+          "missing_activation": [
+            "GO-API-001",
+            "GO-COMPAT-001",
+            "GO-ERROR-001",
+            "GO-FACTORY-ABSENCE-001",
+            "GO-FACTORY-CONSTRUCT-001",
+            "GO-FACTORY-DELEGATE-001",
+            "GO-FACTORY-SURFACE-001",
+            "GO-FACTORY-TEST-001",
+            "GO-FORMAT-001",
+            "GO-NAME-001",
+            "GO-NAME-002",
+            "GO-OPTION-APPLY-001",
+            "GO-OPTION-COMPAT-001",
+            "GO-OPTION-TEST-001",
+            "GO-OPTION-TYPE-001",
+            "GO-OPTION-USE-001",
+            "GO-OPTION-VALIDATE-001",
+            "GO-TEST-001",
+            "SEM-TYPE-001",
+            "SIM-ABSTRACT-001",
+            "SIM-CHANGE-001",
+            "SIM-FAIL-001",
+            "SIM-READ-001",
+            "SIM-SCOPE-001"
+          ]
+        },
+        "job12": {
+          "hint_without_activation": [],
+          "missed": [
+            "DATA-ERROR-001",
+            "SIM-STAGE-001",
+            "GO-TEST-001"
+          ],
+          "missing_activation": [
+            "DATA-EFFECT-001",
+            "DATA-ERROR-001",
+            "DATA-NORMALIZE-001",
+            "DATA-PARSE-001",
+            "DATA-SHAPE-001",
+            "GO-BOUNDARY-001",
+            "GO-ENTRY-001",
+            "GO-ERROR-001",
+            "GO-FORMAT-001",
+            "GO-NAME-001",
+            "GO-TEST-001",
+            "SEM-SURFACE-001",
+            "SIM-ABSTRACT-001",
+            "SIM-CHANGE-001",
+            "SIM-CHECK-001",
+            "SIM-FAIL-001",
+            "SIM-ORDER-001",
+            "SIM-PATH-001",
+            "SIM-READ-001",
+            "SIM-SCOPE-001",
+            "SIM-STAGE-001"
+          ]
+        },
+        "job14": {
+          "hint_without_activation": [],
+          "missed": [
+            "DOC-DERIVED-AUTH-001",
+            "DOC-DERIVED-PROV-001",
+            "GO-PERF-CHANGE-001"
+          ],
+          "missing_activation": [
+            "DOC-A11Y-001",
+            "DOC-DERIVED-AUTH-001",
+            "DOC-DERIVED-PROV-001",
+            "DOC-EVIDENCE-001",
+            "DOC-FRESH-001",
+            "DOC-PROC-001",
+            "DOC-STATE-001",
+            "DOC-TERM-001",
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job16": {
+          "hint_without_activation": [],
+          "missed": [
+            "GO-TEST-001",
+            "GO-OPTION-TYPE-001",
+            "GO-OPTION-VALIDATE-001",
+            "GO-FACTORY-DELEGATE-001",
+            "GO-FACTORY-CONSTRUCT-001",
+            "GO-FACTORY-ABSENCE-001"
+          ],
+          "missing_activation": [
+            "GO-API-001",
+            "GO-COMPAT-001",
+            "GO-ERROR-001",
+            "GO-FACTORY-ABSENCE-001",
+            "GO-FACTORY-CONSTRUCT-001",
+            "GO-FACTORY-DELEGATE-001",
+            "GO-FACTORY-SURFACE-001",
+            "GO-FACTORY-TEST-001",
+            "GO-FORMAT-001",
+            "GO-NAME-001",
+            "GO-NAME-002",
+            "GO-OPTION-APPLY-001",
+            "GO-OPTION-COMPAT-001",
+            "GO-OPTION-TEST-001",
+            "GO-OPTION-TYPE-001",
+            "GO-OPTION-USE-001",
+            "GO-OPTION-VALIDATE-001",
+            "GO-TEST-001",
+            "SEM-TYPE-001",
+            "SIM-ABSTRACT-001",
+            "SIM-CHANGE-001",
+            "SIM-FAIL-001",
+            "SIM-READ-001",
+            "SIM-SCOPE-001"
+          ]
+        }
+      },
+      "commands_stdout_bytes": {
+        "other": 17345
+      },
+      "counts": {
+        "before_edit": 15989,
+        "blocked": 0,
+        "budget_hit": 0,
+        "bytes": 0,
+        "checked": 114,
+        "covered": 0,
+        "cutoffs": 6,
+        "direct": 0,
+        "extra": 0,
+        "gross": 435662,
+        "hint_at_target": 0,
+        "hinted": 0,
+        "missed": 23,
+        "retry_hit": 0,
+        "shown_and_met": 0,
+        "tokens": 39861,
+        "unformatted": 0,
+        "without_test_n": 110,
+        "without_test_p": 91
+      }
+    },
+    "B": {
+      "by_trial": {
+        "job02": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job04": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": [
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job09": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job11": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job13": {
+          "hint_without_activation": [],
+          "missed": [
+            "GO-PERF-CHANGE-001"
+          ],
+          "missing_activation": [
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job18": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        }
+      },
+      "commands_stdout_bytes": {
+        "activate": 205982,
+        "candidates": 31302,
+        "evidence": 120541,
+        "guidance": 126641,
+        "other": 11419,
+        "preflight": 5077,
+        "rehydrate": 442718,
+        "requirements": 180132
+      },
+      "counts": {
+        "before_edit": 187925,
+        "blocked": 13,
+        "budget_hit": 4,
+        "bytes": 27600,
+        "checked": 114,
+        "covered": 106,
+        "cutoffs": 6,
+        "direct": 144,
+        "extra": 49,
+        "gross": 3413851,
+        "hint_at_target": 0,
+        "hinted": 0,
+        "missed": 1,
+        "retry_hit": 6,
+        "shown_and_met": 0,
+        "tokens": 224631,
+        "unformatted": 0,
+        "without_test_n": 110,
+        "without_test_p": 109
+      }
+    },
+    "H": {
+      "by_trial": {
+        "job03": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job05": {
+          "hint_without_activation": [
+            "GO-PERF-CHANGE-001"
+          ],
+          "missed": [],
+          "missing_activation": [
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job07": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job10": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        },
+        "job15": {
+          "hint_without_activation": [
+            "GO-PERF-CHANGE-001"
+          ],
+          "missed": [],
+          "missing_activation": [
+            "GO-PERF-CHANGE-001",
+            "GO-PERF-DIAGNOSE-001",
+            "GO-PERF-TARGET-001",
+            "GO-PERF-VERIFY-001"
+          ]
+        },
+        "job17": {
+          "hint_without_activation": [],
+          "missed": [],
+          "missing_activation": []
+        }
+      },
+      "commands_stdout_bytes": {
+        "activate": 196295,
+        "audit": 475,
+        "candidates": 50685,
+        "evidence": 100694,
+        "guidance": 151472,
+        "other": 4688,
+        "preflight": 5350,
+        "rehydrate": 269035,
+        "requirements": 168139
+      },
+      "counts": {
+        "before_edit": 181584,
+        "blocked": 16,
+        "budget_hit": 4,
+        "bytes": 14308,
+        "checked": 114,
+        "covered": 106,
+        "cutoffs": 6,
+        "direct": 135,
+        "extra": 46,
+        "gross": 3515609,
+        "hint_at_target": 26,
+        "hinted": 26,
+        "missed": 0,
+        "retry_hit": 5,
+        "shown_and_met": 26,
+        "tokens": 216386,
+        "unformatted": 0,
+        "without_test_n": 110,
+        "without_test_p": 110
+      }
+    }
+  },
+  "pairs": {
+    "archive": {
+      "H_A_tokens": 35673,
+      "H_B_tokens": -10709,
+      "activation_diff_bytes": 4,
+      "same_resolved": true,
+      "same_verdicts": true
+    },
+    "ingest": {
+      "H_A_tokens": 32547,
+      "H_B_tokens": 2862,
+      "activation_diff_bytes": 0,
+      "same_resolved": true,
+      "same_verdicts": true
+    },
+    "lookup": {
+      "H_A_tokens": 30015,
+      "H_B_tokens": -1798,
+      "activation_diff_bytes": -2546,
+      "same_resolved": false,
+      "same_verdicts": true
+    },
+    "reserve": {
+      "H_A_tokens": 30670,
+      "H_B_tokens": 2732,
+      "activation_diff_bytes": 0,
+      "same_resolved": true,
+      "same_verdicts": true
+    },
+    "summary": {
+      "H_A_tokens": 23982,
+      "H_B_tokens": 202,
+      "activation_diff_bytes": -1125,
+      "same_resolved": false,
+      "same_verdicts": false
+    },
+    "timeline": {
+      "H_A_tokens": 23638,
+      "H_B_tokens": -1534,
+      "activation_diff_bytes": 0,
+      "same_resolved": true,
+      "same_verdicts": true
+    }
+  }
+}

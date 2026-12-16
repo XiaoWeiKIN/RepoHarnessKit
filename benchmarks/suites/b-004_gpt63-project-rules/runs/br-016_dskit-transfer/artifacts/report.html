@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 与项目约定 · dskit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#183344;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:36px 22px}header,small,footer{color:#537080;font-size:13px}header{letter-spacing:.08em}h1{margin:12px 0 6px;font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:19px;margin:0}section{background:white;border:1px solid #dee6e8;border-radius:14px;padding:22px;margin:20px 0}p{margin:9px 0 16px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:10px;border-bottom:1px solid #e6edef}th{font-weight:550;color:#517083;font-size:13px}td:first-child,th:first-child,#checks :nth-child(2){text-align:left}tr:last-child td{border-bottom:none}#tot tr:nth-child(4){background:#e6f5f1;color:#095a51;font-weight:600}.plots{display:grid;grid-template-columns: 1fr 1fr;gap:42px;margin:20px 0}.bar{display:grid;grid-template-columns:24px 1fr 70px;align-items:center;margin:12px 0}.bar strong{text-align:right}.bar div{background:#edf2f2;height:16px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#547c98}.bar:nth-child(4) i,.bar:nth-child(5) i{background:#118278}.bad{background:#fff1e6;color:#a4490f;font-weight:500}.good{color:#10675e}select,button{font:inherit;background:#fff;color:#244a62;border:1px solid #c8d7de;padding:6px 10px;border-radius:7px;cursor:pointer}button.on{background:#1e455b;color:white}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:13px 0}.note{color:#924714}#checks td{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;background:#f2f6f6;padding:15px;border-radius:7px}summary{cursor:pointer;color:#0b635d}details{margin:10px 0}#checks td:nth-child(2){white-space:normal;min-width:210px}#checks td:first-child{white-space:normal;min-width:74px}
+@media(max-width:700px){.plots{grid-template-columns:1fr;gap:14px}main{padding:22px 12px}section{padding:14px}td,th{padding:8px}body{font-size:14px}}
+</style><main>
+<header>REPOHARNESSKIT　 /　 BR-016　 /　 2026-12-16</header>
+<h1>GPT-6.3 还需要哪些项目约定？</h1>
+<p>在 Grafana dskit 的 6 个历史变更上，四组各运行 6 次。仅提供项目约定时，未通过的行为检查从 7 项降到 2 项，Token 总量下降 20.9%。再加一个可执行示例，分数持平。</p>
+<section><h2>四种做法的交付结果</h2>
+<div class="plots"><div id="pass"></div><div id="cost"></div></div><div class="scroll" id="tot"></div>
+<p class="note">没有一组达到 98% 的行为通过率。三个候选的 Token 总量都低于原生的 95%，也落在预设的双向区间之外。</p>
+<small>全程 Token = 未缓存输入 + 输出。入口按 o200k_base 估算，仅含 AGENTS.md 正文。D 组示例文件单列，读取成本计入全程。所有组均未调用 Router。</small></section>
+<section><h2>六个任务分别表现如何？</h2>
+<div class="row" id="switch"><button value="ok" class="on">通过项</button><button value="tokens">全程 Token</button><button value="seconds">耗时（秒）</button><button value="first">首个请求 Token</button></div>
+<div class="scroll" id="tasks"></div><small>每个单元格对应一次独立交付。相同任务的业务文件、提示和基础环境一致。未按复杂度加权。</small></section>
+<section><h2>哪些行为需要补充约束？</h2>
+<div class="row"><select id="scope"><option value="diff">各组结果不同</option><option value="fail">各组都未通过</option><option value="pass">各组都通过</option><option value="example">D 的示例目标</option><option value="all">全部行为</option></select><select id="task"><option value="">全部任务</option></select><small id="count"></small></div>
+<div class="scroll" id="checks"></div>
+<small>带 * 的检查和 D 组提供的示例针对同一规则，评分使用不同输入。其余 30 项的通过数依次为 26、27、28、28。</small></section>
+<section><h2>为什么自测全通过，仍有两个缺口？</h2>
+<p>四组都采用新版 YAML 库和指针接收者。历史调用方使用 gopkg.in/yaml.v3，并把 LimitsMap 值直接交给 flag.Value。前者未调用新库版本的解码方法，后者无法编译。下表只改变调用方式，使用同一批实现复核。</p>
+<div class="scroll" id="sensitive"></div><small>统一的 go.mod 把新版 YAML 列为直接依赖。这会影响实现选择。诊断结果不回写冻结分数。</small></section>
+<section><h2>这次实际提供了什么？</h2><div id="inputs"></div>
+<p>各组均新增测试，且 24 份交付都通过本地套件。仅 B 组 6 次全部显式运行了静态分析。回放每个任务的示例，原生有 3 份交付未通过，Lite 有 4 份，C 和 D 都通过。</p>
+<small>原始代码取自上游变更前的相关包。通用 Lite 提前固定，C、D 的项目约定根据上游行为整理。真实 Agent 工作在隔离副本中。每组每题仅一次，不能据此预测生产缺陷率、账单或稳定节省幅度。</small></section>
+<footer>gpt-6.3-astra · medium · Codex CLI 0.178.0-alpha.5 · Go 1.25.4 · Apple Silicon</footer>
+</main><script>
+const data=__PAYLOAD__,s=data.s,el=x=>document.getElementById(x),arms=Array.from('ABCD'),names=['原生','通用 Lite','项目约定','项目约定 + 示例'],cn={shard:'分片',limits:'限额更新',errors:'聚合错误',merge:'并发合并',cause:'退避取消',csv:'CSV 配置'},ts=Object.keys(s.rows),num=x=>x.toLocaleString('en-US'),pct=x=>(100*x).toFixed(1)+'%',v=a=>s.totals[a]
+function table(head,rows){return '<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+for(const [id,heading,key,max] of [['pass','项目行为通过率','ok',36],['cost','全程 Token 合计','tokens',v('A').tokens]]){
+ el(id).innerHTML='<b>'+heading+'</b>'+arms.map(a=>'<div class="bar"><span>'+a+'</span><div><i style="width:'+pct(v(a)[key]/max)+'"></i></div><strong>'+(key==='ok'?pct(v(a).ok/36):num(v(a).tokens))+'</strong></div>').join('')}
+el('tot').innerHTML=table(['分组','入口 Token','行为通过','全部通过的任务','相对原生用量变化','用时中位数（秒）'],arms.map((a,i)=>[a+'　'+names[i],v(a).size,v(a).ok+'/36',v(a).perfect+'/6',a==='A'?'基线':pct(v(a).ratio-1),v(a).duration_median.toFixed(1)]))
+function taskView(k){el('tasks').innerHTML=table(['任务',...arms],ts.map(t=>[cn[t]+' · '+t,...arms.map(a=>num(s.rows[t][a][k])+(k==='ok'?'/6':''))]));for(const b of document.querySelectorAll('button'))b.classList.toggle('on',b.value===k)}
+el('switch').onclick=e=>{if(e.target.tagName==='BUTTON')taskView(e.target.value)};taskView('ok')
+for(const t of ts)el('task').add(new Option(cn[t],t))
+function show(){let rows=[];for(const t of ts){if(el('task').value&&el('task').value!==t)continue
+Object.entries(s.rules[t]).forEach(([k,label],i)=>{let vals=arms.map(a=>s.rows[t][a].checks[k]),n=vals.filter(Boolean).length
+if(!({diff:n>0&&n<4,fail:n===0,pass:n===4,example:i===0,all:true})[el('scope').value])return
+rows.push([cn[t],label+(i?'':' *'),...vals.map(x=>x?'通过':'未过')])})}
+el('checks').innerHTML=table(['任务','行为',...arms],rows);for(const td of el('checks').querySelectorAll('td')){if(td.innerText==='未过')td.className='bad';if(td.innerText==='通过')td.className='good'}el('count').innerText=rows.length+' / 36 项'}
+el('task').onchange=el('scope').onchange=show;show()
+el('sensitive').innerHTML=table(['实现','历史 YAML','新版 YAML','值传参','指针传参'],['reference',...arms.map(a=>s.rows.limits[a].job)].map((j,i)=>[i?arms[i-1]:'上游变更',...Object.values(data.sens[j]).map(x=>x==='pass'?'通过':x==='fail'?'未通过':'编译失败')]))
+for(const [label,text] of Object.entries(data.inputs)){const d=document.createElement('details'),q=document.createElement('summary'),p=document.createElement('pre');q.textContent=label;p.textContent=text;d.append(q,p);el('inputs').append(d)}
+</script></html>

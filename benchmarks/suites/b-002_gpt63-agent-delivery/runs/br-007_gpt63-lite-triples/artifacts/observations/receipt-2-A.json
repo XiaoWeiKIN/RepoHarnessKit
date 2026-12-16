@@ -1,0 +1,71 @@
+{
+  "id": "receipt-2-A",
+  "tree": "926f1cc0e7af2c8b8dc56a2434fe12dfea508a94",
+  "code": 0,
+  "wall_s": 146.692,
+  "usage": {
+    "input_tokens": 383109,
+    "cached_input_tokens": 359096,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4099,
+    "reasoning_output_tokens": 88
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 15,
+  "events_sha256": "78ccb611daeb7adf6f32411095be42236c2f28a9ae58c29d7ab0f5831501f173",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M cmd/server/main.go\n M cmd/server/main_test.go\n M internal/storage/gormrepo/reconcile.go\n M internal/storage/gormrepo/reconcile_race_integration_test.go\n?? internal/storage/gormrepo/reconcile_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/main.go": "97dde7a973ec87d0daaac61c000983ea9acfabc6e88b7bb587683ad93c970e1c",
+    "cmd/server/main_test.go": "f420b963755e4db08173474d95a6439fb6aaee6de85022864495319a870a4de3",
+    "internal/storage/gormrepo/reconcile.go": "959cc9cbd6d6ee1f10e1a8738b74441676339ff1c8ce892d767322d4cdcd9958",
+    "internal/storage/gormrepo/reconcile_race_integration_test.go": "95402c96bddcd9e46d9cc62a9bbcbf752953950918a19095247747eb8b2992d8",
+    "internal/storage/gormrepo/reconcile_test.go": "1ad196116fa604b554ca676a05df6fc189ad603917d8b5b2fb4b11f1b6bd67f8"
+  },
+  "tests_changed": [
+    "cmd/server/main_test.go",
+    "internal/storage/gormrepo/reconcile_race_integration_test.go",
+    "internal/storage/gormrepo/reconcile_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.364s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.330s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.692s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.396s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.557s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.790s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t0.928s\n"
+  },
+  "db": {
+    "task": "receipt",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": true
+}

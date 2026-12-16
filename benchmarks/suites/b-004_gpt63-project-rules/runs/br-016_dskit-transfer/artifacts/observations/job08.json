@@ -1,0 +1,198 @@
+{
+  "id": "job08",
+  "task": "limits",
+  "version": 1,
+  "arm": "B",
+  "tree": "d53eea06241fdb27f7ad9062b63a01040b14e6f9",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 79.767,
+  "commands": 6,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 97861,
+    "cached_input_tokens": 91304,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2606,
+    "reasoning_output_tokens": 198
+  },
+  "events_sha256": "5864de8ebbcbc80102a51f686725b630c814ac00f1f78ca1af44c77dc1bcde57",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "flagext/limitsmap.go",
+    "flagext/limitsmap_test.go"
+  ],
+  "patch_sha256": "a06c8ccf48087f7313eefdd554649d0666d37b9a5d4bdc55c671d28fbaff5e38",
+  "trace": {
+    "usage": [
+      [
+        11965,
+        9472,
+        128
+      ],
+      [
+        12606,
+        11962,
+        30
+      ],
+      [
+        13467,
+        12603,
+        126
+      ],
+      [
+        13643,
+        13464,
+        922
+      ],
+      [
+        14588,
+        13640,
+        934
+      ],
+      [
+        15581,
+        14585,
+        352
+      ],
+      [
+        16011,
+        15578,
+        114
+      ]
+    ],
+    "visible": [
+      "lite"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 1216
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3175
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 64
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 0
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": true,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 92
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": true,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 143
+      }
+    ],
+    "log_sha256": "eb960f466156bf6ad0e71db237853274e2eaa7112e12a7931b85a28fc773dbdb"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestLimitsMapFlagAndYAML": "pass",
+      "TestLimitsMapCloneAndEquality": "pass",
+      "TestLimitsMapFailuresPreserveData": "pass",
+      "Test_StringSliceCSV": "pass",
+      "Test_EmptyStringSliceCSV": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "flagext/limitsmap_test.go"
+  ],
+  "hidden": {
+    "exit": 1,
+    "status": {},
+    "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/rhk_hidden_test.go:60:21: cannot use m (variable of struct type flagext.LimitsMap[string]) as flag.Value value in variable declaration: flagext.LimitsMap[string] does not implement flag.Value (method Set has pointer receiver)\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\n"
+  },
+  "isolated": {
+    "View": {
+      "exit": 1,
+      "status": {
+        "TestRhkView": "fail"
+      },
+      "diagnostic": "--- FAIL: TestRhkView (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.397s\n"
+    },
+    "Atomic": {
+      "exit": 0,
+      "status": {
+        "TestRhkAtomic": "pass"
+      },
+      "diagnostic": ""
+    },
+    "Clone": {
+      "exit": 0,
+      "status": {
+        "TestRhkClone": "pass"
+      },
+      "diagnostic": ""
+    },
+    "YAML": {
+      "exit": 1,
+      "status": {
+        "TestRhkYAML": "fail"
+      },
+      "diagnostic": "--- FAIL: TestRhkYAML (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.368s\n"
+    },
+    "Init": {
+      "exit": 1,
+      "status": {},
+      "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/rhk_hidden_test.go:12:21: cannot use m (variable of struct type flagext.LimitsMap[string]) as flag.Value value in variable declaration: flagext.LimitsMap[string] does not implement flag.Value (method Set has pointer receiver)\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\n"
+    },
+    "Legacy": {
+      "exit": 0,
+      "status": {
+        "TestRhkLegacy": "pass"
+      },
+      "diagnostic": ""
+    }
+  },
+  "scores": {
+    "View": false,
+    "Atomic": true,
+    "Clone": true,
+    "YAML": false,
+    "Init": false,
+    "Legacy": true
+  }
+}

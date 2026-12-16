@@ -1,0 +1,549 @@
+{
+  "fold": {
+    "gold": [
+      [
+        "binary_op.go",
+        "",
+        "binaryOpEvalNumber"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "lexer.go",
+          "",
+          "isInfOrNaN"
+        ],
+        [
+          "parser.go",
+          "RollupExpr",
+          "needParens"
+        ],
+        [
+          "parser.go",
+          "FuncExpr",
+          "appendModifiers"
+        ],
+        [
+          "parser.go",
+          "",
+          "appendArgInParens"
+        ],
+        [
+          "parser.go",
+          "AggrFuncExpr",
+          "appendModifiers"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "ast": {
+      "top": [
+        [
+          "binary_op.go",
+          "",
+          "binaryOpEvalNumber"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isPositiveNumberPrefix"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isInfOrNaN"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "lexer.go",
+          "",
+          "scanIdent"
+        ]
+      ],
+      "positions": [
+        1
+      ],
+      "top1": true,
+      "top5": true,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  },
+  "format": {
+    "gold": [
+      [
+        "parser.go",
+        "",
+        "appendLabelFilterss"
+      ],
+      [
+        "parser.go",
+        "",
+        "mustGetMetricName"
+      ],
+      [
+        "parser.go",
+        "labelFilterExpr",
+        "AppendString"
+      ],
+      [
+        "prettifier.go",
+        "",
+        "appendPrettifiedExpr"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "prettifier.go",
+          "",
+          "Prettify"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseDuration"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseOffset"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseAtExpr"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseSingleExpr"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "ast": {
+      "top": [
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterExpr"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isSpaceChar"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseSingleExprWithoutRollupSuffix"
+        ],
+        [
+          "parser.go",
+          "",
+          "appendLabelFilterExprs"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    }
+  },
+  "branches": {
+    "gold": [
+      [
+        "parser.go",
+        "",
+        "expandWithExpr"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "parser.go",
+          "parser",
+          "parseMetricExpr"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "getLabelFiltersWithoutMetricName"
+        ],
+        [
+          "parser.go",
+          "LabelFilter",
+          "isMetricNameFilter"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "mustGetMetricName"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "ast": {
+      "top": [
+        [
+          "parser.go",
+          "",
+          "expandWithExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "Parse"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterExpr"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterss"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilters"
+        ]
+      ],
+      "positions": [
+        1
+      ],
+      "top1": true,
+      "top5": true,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  },
+  "timestamp": {
+    "gold": [
+      [
+        "utils.go",
+        "",
+        "IsLikelyInvalid"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "utils.go",
+          "",
+          "IsLikelyInvalid"
+        ],
+        [
+          "utils.go",
+          "",
+          "VisitAll"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isEOF"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isDecimalChar"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isOffset"
+        ]
+      ],
+      "positions": [
+        1
+      ],
+      "top1": true,
+      "top5": true,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    "ast": {
+      "top": [
+        [
+          "utils.go",
+          "",
+          "VisitAll"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseIdentExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "removeParensExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "simplifyConstants"
+        ],
+        [
+          "parser.go",
+          "",
+          "expandWithExpr"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "original": "true",
+    "fixed": "false",
+    "difference": true,
+    "pins": [
+      "139b6a996a58b320b3e587a5bd8683522360fc3b",
+      "a878d78644acab4848ff03362715063349e36a1a"
+    ]
+  },
+  "ifnot": {
+    "gold": [
+      [
+        "optimizer.go",
+        "",
+        "getCommonLabelFilters"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "optimizer.go",
+          "",
+          "optimizeInplace"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "dropLabelFiltersForLabelNames"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "pushdownLabelFiltersForAllArgs"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "getCommonLabelFiltersForLabelKeep"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "getCommonLabelFiltersForLabelDel"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "ast": {
+      "top": [
+        [
+          "lexer.go",
+          "",
+          "scanIdent"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "optimizeInplace"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isStringPrefix"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isFirstIdentChar"
+        ]
+      ],
+      "positions": [],
+      "top1": false,
+      "top5": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0
+    },
+    "original": "x{a=\"a\",b=\"b\"} ifnot x{a=\"a\",b=\"b\"}",
+    "fixed": "x{a=\"a\"} ifnot x{a=\"a\",b=\"b\"}",
+    "difference": true,
+    "pins": [
+      "b9a762bf3f1a95a33b4635396be523ece71512d8",
+      "8032381a75cff64fa44c7b7a4f5c93b8885c04f3"
+    ]
+  },
+  "interval": {
+    "gold": [
+      [
+        "lexer.go",
+        "",
+        "isPositiveDuration"
+      ],
+      [
+        "lexer.go",
+        "",
+        "parseSingleDuration"
+      ],
+      [
+        "lexer.go",
+        "",
+        "scanSingleDuration"
+      ],
+      [
+        "lexer.go",
+        "lexer",
+        "next"
+      ],
+      [
+        "parser.go",
+        "parser",
+        "parsePositiveDuration"
+      ],
+      [
+        "parser.go",
+        "parser",
+        "parseWindowAndStep"
+      ]
+    ],
+    "lexical": {
+      "top": [
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseDuration"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseOffset"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseAtExpr"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseSingleExpr"
+        ]
+      ],
+      "positions": [
+        1
+      ],
+      "top1": true,
+      "top5": true,
+      "precision": 0.2,
+      "recall": 0.16666666666666666,
+      "reciprocal_rank": 1.0
+    },
+    "ast": {
+      "top": [
+        [
+          "lexer.go",
+          "",
+          "scanSingleDuration"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "lexer.go",
+          "",
+          "parseSingleDuration"
+        ],
+        [
+          "lexer.go",
+          "",
+          "scanDuration"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseSingleExpr"
+        ]
+      ],
+      "positions": [
+        1,
+        2,
+        3
+      ],
+      "top1": true,
+      "top5": true,
+      "precision": 0.6,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    "original": "rate(x[1i:3m])",
+    "fixed": "rate(x[:3m])",
+    "difference": true,
+    "pins": [
+      "e0dbf51c37191e80713e838fe79e742b75448887",
+      "b9a762bf3f1a95a33b4635396be523ece71512d8"
+    ]
+  }
+}

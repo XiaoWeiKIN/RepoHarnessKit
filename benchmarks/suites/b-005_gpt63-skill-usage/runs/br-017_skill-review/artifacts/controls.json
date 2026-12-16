@@ -1,0 +1,106 @@
+{
+  "kit": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 0,
+    "text": "benchmark:BR-001@sha256:722e64fc80239cc8cbe7a3fcd305314b15bd0174016e6b1c9538b129cb55636f"
+  },
+  "arch": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 2,
+    "text": "benchctl: benchmarks/suites/b-001_demo/runs/br-001_sample/EVIDENCE_MANIFEST.json: evidence inventory or file digest drift"
+  },
+  "docs": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 2,
+    "text": "benchctl: benchmarks/suites/b-001_demo/runs/br-001_sample/EVIDENCE_MANIFEST.json: evidence inventory or file digest drift"
+  },
+  "case": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 0,
+    "text": "benchmark:BR-001@sha256:722e64fc80239cc8cbe7a3fcd305314b15bd0174016e6b1c9538b129cb55636f"
+  },
+  "research": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 0,
+    "text": "benchmark:BR-001@sha256:722e64fc80239cc8cbe7a3fcd305314b15bd0174016e6b1c9538b129cb55636f"
+  },
+  "design": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 2,
+    "text": "benchctl: benchmarks/suites/b-001_demo/runs/br-001_sample/EVIDENCE_MANIFEST.json: evidence inventory or file digest drift"
+  },
+  "ep": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 2,
+    "text": "benchctl: benchmarks/suites/b-001_demo/runs/br-001_sample/EVIDENCE_MANIFEST.json: evidence inventory or file digest drift"
+  },
+  "bench": {
+    "command": [
+      "python3",
+      "-B",
+      "benchctl.py",
+      "--repo",
+      ".",
+      "evidence-ref",
+      "BR-001"
+    ],
+    "exit": 0,
+    "text": "benchmark:BR-001@sha256:722e64fc80239cc8cbe7a3fcd305314b15bd0174016e6b1c9538b129cb55636f"
+  }
+}

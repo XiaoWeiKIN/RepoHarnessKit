@@ -1,0 +1,59 @@
+{
+  "id": "branches-2-B",
+  "tree": "41e6f276851f1be4e4a60b8756b035a0215cafc0",
+  "code": 0,
+  "wall_s": 206.896,
+  "usage": {
+    "input_tokens": 992601,
+    "cached_input_tokens": 947451,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6327,
+    "reasoning_output_tokens": 379
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 39,
+  "events_sha256": "10692dce4b4310373be581e6dc41ceeaaaea310c43864e575b0db033cf1ad8e4",
+  "stderr_sha256": "67c48d151ee25e9afcaa74cb814b93fd39e7266320b7d1ab395533b40cfb6f0c",
+  "modes": [
+    "build"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M parser.go\n M parser_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "487c4a6da201e0964988d8670c2b7fcb16b4c350e9628338f530849468eced3c",
+    "parser_test.go": "6c6122e802a82df5bad89d8351fec67ef73cf233d1d0e1f77414cc9b45065b26"
+  },
+  "tests_changed": [
+    "parser_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.282s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.444s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true
+}

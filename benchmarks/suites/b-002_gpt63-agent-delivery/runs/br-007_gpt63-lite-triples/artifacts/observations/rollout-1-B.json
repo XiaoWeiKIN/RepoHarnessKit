@@ -1,0 +1,65 @@
+{
+  "id": "rollout-1-B",
+  "tree": "212cf37ed094fc78e1d97ad6e4dc9d1266020643",
+  "code": "timeout",
+  "wall_s": 480.024,
+  "usage": null,
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 27,
+  "events_sha256": "44f8f57305d2cb2e6aad39bfea4de17367e4209616e76b647108843c896d37f4",
+  "stderr_sha256": "0380d736ccc2b7a8513369b56d92dfdc94b84982a45e8c12f4aa977394694cde",
+  "modes": [
+    "governed"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M cmd/server/rollouts.go\n M internal/storage/gormrepo/p32_policy_rollouts_integration_test.go\n M internal/storage/gormrepo/policy_rollouts.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": false,
+  "changes": {
+    "cmd/server/rollouts.go": "d37537e116add64404f254aaf03db88f8b2b287759f0b573e096405f4b045081",
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go": "80c2f8e89cd74e58108cbfe8fcfa5be0d64e42157c68706db3c09bf5c25570a2",
+    "internal/storage/gormrepo/policy_rollouts.go": "66797113f60a9c01cb99728b1893ee49df3950980c82b0feabab3df570da3925"
+  },
+  "tests_changed": [
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t1.150s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t1.123s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t1.378s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.538s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t1.955s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t1.700s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "db": {
+    "task": "rollout",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": false
+}

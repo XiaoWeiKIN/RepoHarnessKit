@@ -1,0 +1,869 @@
+{
+  "stats": {
+    "lexical": {
+      "top1": 2,
+      "top5": 2,
+      "precision": 0.06666666666666667,
+      "macro_recall": 0.19444444444444445,
+      "mrr_at_5": 0.3333333333333333,
+      "hits": 2
+    },
+    "ast": {
+      "top1": 3,
+      "top5": 3,
+      "precision": 0.16666666666666666,
+      "macro_recall": 0.4166666666666667,
+      "mrr_at_5": 0.5,
+      "hits": 5
+    }
+  },
+  "details": {
+    "fold": {
+      "executed": 49,
+      "ranked": [
+        {
+          "path": "binary_op.go",
+          "symbol": "binaryOpEvalNumber",
+          "receiver": "",
+          "line": 146,
+          "end": 210,
+          "score": 14,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "and",
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "simplifyConstants",
+            "simplifyConstantsInBinaryExpr",
+            "binaryOpEvalNumber"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isPositiveNumberPrefix",
+          "receiver": "",
+          "line": 455,
+          "end": 468,
+          "score": 4,
+          "novel_sites": [
+            464
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "isPositiveNumberPrefix"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isInfOrNaN",
+          "receiver": "",
+          "line": 429,
+          "end": 435,
+          "score": 3,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "nan"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "isInfOrNaN"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "next",
+          "receiver": "lexer",
+          "line": 64,
+          "end": 130,
+          "score": 2,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "scanIdent",
+          "receiver": "",
+          "line": 339,
+          "end": 363,
+          "score": 2,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next",
+            "scanIdent"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        1
+      ],
+      "shown_symbols": 13,
+      "symbol_overlap": [
+        "binaryOpEvalNumber"
+      ],
+      "interleaved": [
+        [
+          "binary_op.go",
+          "",
+          "binaryOpEvalNumber"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isInfOrNaN"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isPositiveNumberPrefix"
+        ],
+        [
+          "parser.go",
+          "RollupExpr",
+          "needParens"
+        ],
+        [
+          "parser.go",
+          "FuncExpr",
+          "appendModifiers"
+        ]
+      ],
+      "interleaved_hit": true
+    },
+    "format": {
+      "executed": 51,
+      "ranked": [
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterExpr",
+          "receiver": "parser",
+          "line": 1392,
+          "end": 1447,
+          "score": 6,
+          "novel_sites": [
+            1394,
+            1419
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters",
+            "parser.parseLabelFilterExpr"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isSpaceChar",
+          "receiver": "",
+          "line": 722,
+          "end": 729,
+          "score": 4,
+          "novel_sites": [
+            724
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next",
+            "isSpaceChar"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "next",
+          "receiver": "lexer",
+          "line": 64,
+          "end": 142,
+          "score": 3,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseSingleExprWithoutRollupSuffix",
+          "receiver": "parser",
+          "line": 463,
+          "end": 507,
+          "score": 3,
+          "novel_sites": [
+            479
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "appendLabelFilterExprs",
+          "receiver": "",
+          "line": 2293,
+          "end": 2301,
+          "score": 3,
+          "novel_sites": [
+            2296
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "appendPrettifiedExpr",
+            "MetricExpr.AppendString",
+            "appendLabelFilterss",
+            "appendLabelFilterExprs"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        31,
+        9,
+        8,
+        23
+      ],
+      "shown_symbols": 16,
+      "symbol_overlap": [
+        "appendLabelFilterss",
+        "appendPrettifiedExpr"
+      ],
+      "interleaved": [
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterExpr"
+        ],
+        [
+          "prettifier.go",
+          "",
+          "Prettify"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isSpaceChar"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseDuration"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ]
+      ],
+      "interleaved_hit": false
+    },
+    "branches": {
+      "executed": 45,
+      "ranked": [
+        {
+          "path": "parser.go",
+          "symbol": "expandWithExpr",
+          "receiver": "",
+          "line": 674,
+          "end": 996,
+          "score": 21,
+          "novel_sites": [
+            856,
+            857,
+            901,
+            902
+          ],
+          "error_sites": [
+            857,
+            902
+          ],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "expandWithExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "Parse",
+          "receiver": "",
+          "line": 15,
+          "end": 33,
+          "score": 18,
+          "novel_sites": [
+            24,
+            25
+          ],
+          "error_sites": [
+            25
+          ],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterExpr",
+          "receiver": "parser",
+          "line": 1394,
+          "end": 1449,
+          "score": 8,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters",
+            "parser.parseLabelFilterExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterss",
+          "receiver": "parser",
+          "line": 1321,
+          "end": 1357,
+          "score": 7,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilters",
+          "receiver": "parser",
+          "line": 1359,
+          "end": 1385,
+          "score": 7,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [
+            "or"
+          ],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        1
+      ],
+      "shown_symbols": 9,
+      "symbol_overlap": [
+        "expandWithExpr"
+      ],
+      "interleaved": [
+        [
+          "parser.go",
+          "",
+          "expandWithExpr"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseMetricExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "Parse"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "getLabelFiltersWithoutMetricName"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseLabelFilterExpr"
+        ]
+      ],
+      "interleaved_hit": true
+    },
+    "timestamp": {
+      "executed": 58,
+      "ranked": [
+        {
+          "path": "utils.go",
+          "symbol": "VisitAll",
+          "receiver": "",
+          "line": 23,
+          "end": 55,
+          "score": 4,
+          "novel_sites": [
+            34
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "checkSupportedFunctions",
+            "VisitAll"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseIdentExpr",
+          "receiver": "parser",
+          "line": 1721,
+          "end": 1755,
+          "score": 4,
+          "novel_sites": [
+            1745
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseIdentExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "removeParensExpr",
+          "receiver": "",
+          "line": 117,
+          "end": 162,
+          "score": 3,
+          "novel_sites": [
+            129
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "removeParensExpr"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "simplifyConstants",
+          "receiver": "",
+          "line": 164,
+          "end": 187,
+          "score": 3,
+          "novel_sites": [
+            176
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "simplifyConstants"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "expandWithExpr",
+          "receiver": "",
+          "line": 674,
+          "end": 1005,
+          "score": 3,
+          "novel_sites": [
+            735
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "expandWithExpr"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        11
+      ],
+      "shown_symbols": 11,
+      "symbol_overlap": [],
+      "interleaved": [
+        [
+          "utils.go",
+          "",
+          "VisitAll"
+        ],
+        [
+          "utils.go",
+          "",
+          "IsLikelyInvalid"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseIdentExpr"
+        ],
+        [
+          "parser.go",
+          "",
+          "removeParensExpr"
+        ],
+        [
+          "lexer.go",
+          "",
+          "isEOF"
+        ]
+      ],
+      "interleaved_hit": true
+    },
+    "ifnot": {
+      "executed": 82,
+      "ranked": [
+        {
+          "path": "lexer.go",
+          "symbol": "scanIdent",
+          "receiver": "",
+          "line": 347,
+          "end": 371,
+          "score": 2,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next",
+            "scanIdent"
+          ]
+        },
+        {
+          "path": "optimizer.go",
+          "symbol": "optimizeInplace",
+          "receiver": "",
+          "line": 57,
+          "end": 72,
+          "score": 1,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Optimize",
+            "optimizeInplace"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "next",
+          "receiver": "lexer",
+          "line": 64,
+          "end": 138,
+          "score": 1,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isStringPrefix",
+          "receiver": "",
+          "line": 480,
+          "end": 491,
+          "score": 1,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "isStringPrefix"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isFirstIdentChar",
+          "receiver": "",
+          "line": 744,
+          "end": 749,
+          "score": 1,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next",
+            "isIdentPrefix",
+            "isFirstIdentChar"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        19
+      ],
+      "shown_symbols": 13,
+      "symbol_overlap": [],
+      "interleaved": [
+        [
+          "lexer.go",
+          "",
+          "scanIdent"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "optimizeInplace"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "dropLabelFiltersForLabelNames"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "optimizer.go",
+          "",
+          "pushdownLabelFiltersForAllArgs"
+        ]
+      ],
+      "interleaved_hit": false
+    },
+    "interval": {
+      "executed": 66,
+      "ranked": [
+        {
+          "path": "lexer.go",
+          "symbol": "scanSingleDuration",
+          "receiver": "",
+          "line": 663,
+          "end": 712,
+          "score": 5,
+          "novel_sites": [
+            707
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "isPositiveDuration",
+            "scanDuration",
+            "scanSingleDuration"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "next",
+          "receiver": "lexer",
+          "line": 64,
+          "end": 142,
+          "score": 4,
+          "novel_sites": [
+            125
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "parseSingleDuration",
+          "receiver": "",
+          "line": 608,
+          "end": 639,
+          "score": 4,
+          "novel_sites": [
+            633
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseIdentExpr",
+            "parser.parseFuncExpr",
+            "parser.parseArgListExpr",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseRollupExpr",
+            "parser.parseWindowAndStep",
+            "parser.parsePositiveDuration",
+            "DurationValue",
+            "parseSingleDuration"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "scanDuration",
+          "receiver": "",
+          "line": 644,
+          "end": 661,
+          "score": 2,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "isPositiveDuration",
+            "scanDuration"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseSingleExpr",
+          "receiver": "parser",
+          "line": 439,
+          "end": 457,
+          "score": 1,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Parse",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr"
+          ]
+        }
+      ],
+      "all_actual_ranks": [
+        40,
+        3,
+        1,
+        2,
+        62,
+        61
+      ],
+      "shown_symbols": 15,
+      "symbol_overlap": [
+        "isPositiveDuration",
+        "lexer.next",
+        "parseSingleDuration",
+        "parser.parsePositiveDuration",
+        "parser.parseWindowAndStep",
+        "scanSingleDuration"
+      ],
+      "interleaved": [
+        [
+          "lexer.go",
+          "",
+          "scanSingleDuration"
+        ],
+        [
+          "lexer.go",
+          "lexer",
+          "next"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseDuration"
+        ],
+        [
+          "lexer.go",
+          "",
+          "parseSingleDuration"
+        ],
+        [
+          "parser.go",
+          "parser",
+          "parseOffset"
+        ]
+      ],
+      "interleaved_hit": true
+    }
+  }
+}

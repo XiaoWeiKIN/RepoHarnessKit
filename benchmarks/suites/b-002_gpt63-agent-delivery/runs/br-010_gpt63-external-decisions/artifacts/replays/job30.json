@@ -1,0 +1,41 @@
+{
+  "id": "job30",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "a069b9a817f9e13f9037976a3e1dae1f4dd47e4ddeafff04cca698d7b712d546"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview"
+      ],
+      "digest": "82496079c4940ad285f09c98f7f3ad7c16f62df7f63fcd62a9f50a68a2e36090"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview"
+      ],
+      "digest": "4bc38c2258902a8e72a63801839d9c13a91d264c8e999f55da122c943380ba11"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview"
+      ],
+      "digest": "61f7bd728d842d1d101d1542c08c672ec7c0284344c6b613a4f933cbcf032a36"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

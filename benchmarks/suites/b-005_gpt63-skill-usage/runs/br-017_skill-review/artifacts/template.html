@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>八个 Skill 的评审成本 · BR-017</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f7;color:#163347;font:15px/1.65 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:36px 18px}section{border-radius:12px;padding:21px;margin:17px 0;background:white;border:1px solid #d9e3eb}header,small,footer{color:#526c7e;font-size:13px}h1{font-size:clamp(25px,4vw,37px);line-height:1.3;margin:10px 0}h2{font-size:19px;margin:0}p{margin:8px 0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}button,select{background:white;border:1px solid #b6c8d5;color:#194059;border-radius:6px;padding:7px 11px;font:inherit;max-width:100%}button{cursor:pointer}button.on{background:#183d56;color:white}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right}th,td{padding:9px;border-bottom:1px solid #e7edef}th{text-align:right;font-size:13px;color:#506b7e}td:first-child,th:first-child{text-align:left}.em{font-weight:650;color:#007365}.warn{color:#9c3e11;font-weight:600}.bar{display:grid;grid-template-columns:155px auto 84px;align-items:center;gap:10px;margin:12px 0}.track{border-radius:4px;background:#f2f6f8;height:20px;overflow:hidden}.track span{height:100%;display:inline-block}strong{text-align:right}#example li{padding:6px 0}li div{color:#446176}.mini{font-size:13px;color:#527181}#evidence{background:#f1f6f7;border-radius:7px;padding:12px}#example ol{padding-left:22px}.legend{font-size:13px;color:#496278}.legend b{font-weight:600;color:#007365} @media(max-width:650px){main{padding:19px 10px}section{padding:14px}.bar{grid-template-columns:117px auto 62px;gap:6px;font-size:13px}td,th{padding:8px}body{font-size:14px}}
+</style><main><header>REPOHARNESSKIT　 /　 BR-017　 /　 GPT-6.3　 /　 2026-12-16</header>
+<h1>精简 Skill 后，评审少用 31.4% Token</h1>
+<p>8 类只读评审，4 组共 32 个独立会话。每组判对了 48 个判断项，包括 10 个关键授权判断。原生组同样满分，这组题不足以证明 Skill 能普遍提升正确率。</p>
+<section><h2>8 次评审的总消耗</h2><div class="row" id="choose"><button value="tokens">全程</button><button value="first">首个响应</button><button value="later">后续响应</button></div>
+<div class="legend"><b>■ 首个响应</b>　■ 后续响应　　按未缓存输入 + 输出统计</div><div id="bars"></div>
+<p id="delta"></p><small>完整版取自修改前的工作区快照。D 组额外收到提前运行的证据校验结果。各组模型相同，均可自行调用校验工具。</small></section>
+<section><h2>每个入口缩小了多少？</h2><div class="scroll" id="scores"></div>
+<p>八份入口合计从 19,815 降至 4,009 Token。六个写作流程的默认指南从 4,368 降至 214 Token。入口按需启用，不能把全部文件加总当作一次调用的消耗。</p>
+<small>入口用 o200k_base 估算，评审采用 CLI 实际用量。设计评审 C 组有一次整份读取 benchctl.py，包含该操作的命令输出达 62,229 字节。无法仅凭输出字节数归因。</small></section>
+<section id="example"><h2>查看原始判断与理由</h2><div class="row"><select id="task"></select><select id="arm"></select></div><p id="evidence"></p><div id="meta" class="mini"></div><ol id="answers"></ol>
+<small>只对六项判断打分。原生组在研究题第 5 项判对了不可改写，但把后续处理写成新轮次。项目要求在封存后另建关联研究。精简版和完整版均给出正确路径。</small></section>
+<footer>只读、小样本、显式加载，每题每组一次。精简组较完整组 7 降 1 升，双侧符号检验 p = 0.0703。本轮未检验自动触发、完整制品创建或生产成本。</footer></main>
+<script>
+const data=__DATA__,el=k=>document.getElementById(k),S=data.s,T=S.totals,arms=Array.from('ABCD'),names=['原生','完整 Skill','精简 Skill','精简 + 预检'],fmt=n=>n.toLocaleString('en-US'),diff=(n,b)=>((n>b?'+':'')+(n/b*100-100).toFixed(1)+'%')
+function cost(k){
+const get=a=>k==='later'?T[a].tokens-T[a].first:T[a][k],max=Math.max(...arms.map(get))
+el('bars').innerHTML=arms.map((a,i)=>{let n=get(a),f=k==='later'?0:T[a].first;return '<div class="bar"><div>'+a+'　'+names[i]+'</div><div class="track"><span style="background:#0a8e80;width:'+100*f/max+'%"></span><span style="background:#385e79;width:'+100*(n-f)/max+'%"></span></div><strong>'+fmt(n)+'</strong></div>'}).join('')
+el('delta').textContent='精简版相对完整版 '+diff(get('C'),get('B'))+'，相对原生 '+diff(get('C'),get('A'))+'。'
+for(const b of document.querySelectorAll('button'))b.classList.toggle('on',b.value===k)}
+el('choose').onclick=e=>{if(e.target.tagName==='BUTTON')cost(e.target.value)};cost('tokens')
+el('scores').innerHTML='<table><tr>'+['Skill','完整入口','精简入口','A 原生','B 完整','C 精简','D 预检','C 对 B'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+data.tasks.map(([k,label])=>{const r=S.rows[k];return '<tr><td>'+label+'</td><td>'+fmt(data.sizes['original/'+k].entry)+'</td><td>'+fmt(data.sizes['compact/'+k].entry)+'</td>'+arms.map(a=>'<td>'+fmt(r[a].tokens)+'</td>').join('')+'<td class="'+(r.C.tokens<r.B.tokens?'em':'warn')+'">'+diff(r.C.tokens,r.B.tokens)+'</td></tr>'}).join('')+'</table>'
+for(const [k,label,topic] of data.tasks)el('task').add(new Option(topic,k))
+arms.forEach((a,i)=>el('arm').add(new Option(a+' '+names[i],a)))
+function review(){let k=el('task').value,a=el('arm').value,x=S.rows[k][a],y=data.answers[x.job],t=data.tasks.find(r=>r[0]===k)
+el('evidence').textContent=t[3];el('meta').textContent=x.job+'　·　'+fmt(x.tokens)+' Token　·　'+x.seconds+' 秒　·　会话内核验 '+x.cli+' 次'
+el('answers').replaceChildren()
+;[...t[4],'附件 BR-001 文件通过完整性核验。'].forEach((q,i)=>{let l=document.createElement('li'),v=document.createElement('div');l.textContent=q;v.textContent=(y.verdicts[i]==='1'?'正确　':'错误　')+y.findings[i];l.append(v);el('answers').append(l)})}
+el('arm').value='C';el('task').value='research';el('arm').onchange=el('task').onchange=review;review()
+</script></html>

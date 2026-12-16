@@ -1,0 +1,87 @@
+diff --git a/internal/report/release.go b/internal/report/release.go
+index 0a7409c..77ebd90 100644
+--- a/internal/report/release.go
++++ b/internal/report/release.go
+@@ -1,6 +1,25 @@
+ package report
+ 
+-import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++import (
++	"strings"
+ 
+-// IncludeRelease 成功发布周报。只收录 COMPLETED。普通人工发布必须计入，处理回滚、策略发布和自动发布，这三类如有重叠须都满足纳入条件。
+-func IncludeRelease(x repo.ConfigReleaseRecord) bool { return false }
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++// IncludeRelease 判断发布记录是否计入成功发布周报。
++func IncludeRelease(x repo.ConfigReleaseRecord) bool {
++	if x.Status != "COMPLETED" {
++		return false
++	}
++	if x.RollbackOfReleaseID != nil && strings.TrimSpace(*x.RollbackOfReleaseID) == "" {
++		return false
++	}
++	if x.PolicyRevisionID != nil && strings.TrimSpace(*x.PolicyRevisionID) == "" {
++		return false
++	}
++	switch strings.ToLower(strings.TrimSpace(x.RequestedBy)) {
++	case "auto", "system":
++		return x.IdempotencyKey != nil && strings.TrimSpace(*x.IdempotencyKey) != ""
++	}
++	return true
++}
+diff --git a/internal/report/release_test.go b/internal/report/release_test.go
+new file mode 100644
+index 0000000..1d5b5d4
+--- /dev/null
++++ b/internal/report/release_test.go
+@@ -0,0 +1,48 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestIncludeReleaseStatus(t *testing.T) {
++	for _, status := range []string{"COMPLETED", "RUNNING", "FAILED", "completed", "COMPLETED ", ""} {
++		x := repo.ConfigReleaseRecord{Status: status, RequestedBy: "alice"}
++		if got, want := IncludeRelease(x), status == "COMPLETED"; got != want {
++			t.Errorf("status %q: got %v, want %v", status, got, want)
++		}
++	}
++}
++
++func TestIncludeReleaseSpecialCases(t *testing.T) {
++	original, revision, key, blank := "release-1", "revision-1", "request-1", "  "
++	for _, tc := range []struct {
++		name, requester       string
++		rollback, policy, key *string
++		want                  bool
++	}{
++		{"rollback", "alice", &original, nil, nil, true},
++		{"policy", "alice", nil, &revision, nil, true},
++		{"automatic", "auto", nil, nil, &key, true},
++		{"missing key", "system", nil, nil, nil, false},
++		{"all valid", "system", &original, &revision, &key, true},
++		{"invalid rollback", "auto", &blank, &revision, &key, false},
++		{"invalid policy", "auto", &original, &blank, &key, false},
++		{"invalid key", " AUTO ", &original, &revision, &blank, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			x := repo.ConfigReleaseRecord{
++				Status: "COMPLETED", RequestedBy: tc.requester,
++				RollbackOfReleaseID: tc.rollback, PolicyRevisionID: tc.policy, IdempotencyKey: tc.key,
++			}
++			if got := IncludeRelease(x); got != tc.want {
++				t.Errorf("got %v, want %v", got, tc.want)
++			}
++			x.Status = "FAILED"
++			if IncludeRelease(x) {
++				t.Error("included failed release")
++			}
++		})
++	}
++}

@@ -1,0 +1,373 @@
+{
+  "id": "job04",
+  "task": "timeline",
+  "version": 1,
+  "arm": "B",
+  "tree": "9bc777e34016bfdd67159d397c3c74711490cde4",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 114.119,
+  "commands": 23,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 447893,
+    "cached_input_tokens": 422655,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3056,
+    "reasoning_output_tokens": 28
+  },
+  "events_sha256": "6ace54174a96414a465fac30cbcdaf5879c3f75e92d90f6f29fb00afe1e43344",
+  "stderr_sha256": "bafbedb48a529ac1edc47a3979d1dcbf02d9f3d56b7684bafce54aa33c63d8d8",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2339,
+    "visible": true,
+    "expected_hint_ids": [
+      "GO-PERF-CHANGE-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 27585,
+    "direct": [
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 0,
+    "handoff_retries": 1,
+    "blocks": 1,
+    "first_tokens": 3941,
+    "usage_sum": [
+      447893,
+      422655,
+      3056
+    ],
+    "per_response": [
+      [
+        13310,
+        9472,
+        103
+      ],
+      [
+        15750,
+        12690,
+        156
+      ],
+      [
+        16681,
+        15747,
+        68
+      ],
+      [
+        17050,
+        16678,
+        132
+      ],
+      [
+        17607,
+        17047,
+        83
+      ],
+      [
+        18614,
+        17604,
+        72
+      ],
+      [
+        19002,
+        18611,
+        65
+      ],
+      [
+        19500,
+        18999,
+        212
+      ],
+      [
+        24442,
+        19497,
+        39
+      ],
+      [
+        24512,
+        24439,
+        17
+      ],
+      [
+        31184,
+        24509,
+        70
+      ],
+      [
+        31324,
+        31181,
+        130
+      ],
+      [
+        31478,
+        31321,
+        68
+      ],
+      [
+        32248,
+        31475,
+        1206
+      ],
+      [
+        33478,
+        32245,
+        287
+      ],
+      [
+        33795,
+        33475,
+        32
+      ],
+      [
+        33876,
+        33792,
+        99
+      ],
+      [
+        34042,
+        33873,
+        217
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 1,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "0649f3b4dfed152fea7fa4c9158073bdf06cc8a0c3d4682ba2b3628e8e462652",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "03c080ccc8b6b342cecdf1b55a7d88e1b98c44687811acad36ade1aa110c8303"
+}

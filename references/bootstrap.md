@@ -1,5 +1,9 @@
 # Agent-neutral Repository Harness Bootstrap
 
+## Codex 单文件入口
+
+只需一个项目自管的 AGENTS.md 时，使用 [Lite](lite.md)。不需要初始化完整 Harness。
+
 ## 目标
 
 `repo-foundry-ai` Bootstrap 把项目共享的工程控制面与具体 Coding Agent 的接入方式
@@ -138,7 +142,7 @@ enforcement 为 CLI/advisory，不声称原生拦截写入。
 
 ## 受控技术写作入口
 
-当前源码的 Core `1.6.3` 与 Codex adapter `2.4.5` 保留显式写作路由；分发版本 `0.15.5` 是未发布的候选。
+当前源码的 Core `1.8.0` 与 Codex adapter `2.5.0` 保留显式写作路由；分发版本 `0.17.0` 是未发布的候选。
 新建 Codex `AGENTS.md` 和共享 project Skill 会要求：撰写、修订或评审工程正文前，
 先解析负责该工作的专业 Skill，再读取该 Skill 内的 `references/controlled-writing.md`。
 此路径相对于专业 Skill，不相对于目标仓库或共享 project Skill。
@@ -226,13 +230,13 @@ protocol 与 Engineering Specifications Catalog 分别版本化。改变 Codex H
 
 ## 版本与 Harness 升级
 
-从本源码候选发行包运行时，迁移目标为 `0.15.5`（尚未发布）：
+从本源码候选发行包运行时，迁移目标为 `0.17.0`（尚未发布）：
 
 ```bash
 python3 <repo-foundry-ai-dir>/scripts/foundryctl.py --repo . \
-  upgrade --to 0.15.5
+  upgrade --to 0.17.0
 python3 <repo-foundry-ai-dir>/scripts/foundryctl.py --repo . \
-  upgrade --to 0.15.5 --apply
+  upgrade --to 0.17.0 --apply
 ```
 
 0.8.0 引入、并由后续版本保持的 migration 会以 additive 方式创建
@@ -249,8 +253,8 @@ python3 <repo-foundry-ai-dir>/scripts/foundryctl.py --repo . \
 - 定制的 repository document：保留原字节并清除不可信模板 provenance；
 - schema 2 的 Codex profile 映射为 `codex@2.0.0` adapter；
 - 安装唯一的 Core activation engine，并在来源可证明时把旧 Router 改成薄 adapter；
-- schema 3 的旧 Core 与 adapter 版本保持可读；升级到候选 Core `1.6.3`、Codex
-  `2.4.5`、Claude `1.3.4`、Portable `1.3.4` 时按已记录 provenance 替换生成文件并记录
+- schema 3 的旧 Core 与 adapter 版本保持可读；升级到候选 Core `1.8.0`、Codex
+  `2.5.0`、Claude `1.3.4`、Portable `1.3.4` 时按已记录 provenance 替换生成文件并记录
   组件 migration；
 - Spec manifest、lock、managed Markdown 与 Catalog 版本不参与 Harness migration；
 - 写入后 validation 失败：恢复全部触碰文件并清理本次创建的空目录；

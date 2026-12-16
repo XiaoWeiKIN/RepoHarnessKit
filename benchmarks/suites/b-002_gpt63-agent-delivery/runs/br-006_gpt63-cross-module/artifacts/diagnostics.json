@@ -1,0 +1,1175 @@
+{
+  "receipt-1-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        92.632,
+        1
+      ],
+      [
+        123.395,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "receipt-1-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 51077,
+    "capsule_budget": 54000,
+    "budget_error_count": 1,
+    "first_file_change_s": null,
+    "router_commands": [
+      [
+        33.909,
+        "candidates",
+        0
+      ],
+      [
+        37.08,
+        "requirements",
+        0
+      ],
+      [
+        37.247,
+        "requirements",
+        0
+      ],
+      [
+        37.412,
+        "requirements",
+        0
+      ],
+      [
+        37.575,
+        "requirements",
+        0
+      ],
+      [
+        37.741,
+        "requirements",
+        0
+      ],
+      [
+        37.902,
+        "requirements",
+        0
+      ],
+      [
+        38.07,
+        "requirements",
+        0
+      ],
+      [
+        38.234,
+        "requirements",
+        0
+      ],
+      [
+        57.885,
+        "activate",
+        2
+      ],
+      [
+        64.735,
+        "activate",
+        0
+      ],
+      [
+        71.317,
+        "activate",
+        0
+      ],
+      [
+        75.27,
+        "preflight",
+        1
+      ],
+      [
+        78.676,
+        "rehydrate",
+        0
+      ],
+      [
+        84.706,
+        "preflight",
+        0
+      ],
+      [
+        187.528,
+        "evidence",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        16.371,
+        0
+      ],
+      [
+        122.971,
+        0
+      ],
+      [
+        169.75,
+        0
+      ],
+      [
+        178.986,
+        0
+      ],
+      [
+        184.091,
+        0
+      ]
+    ],
+    "handoff_retries": 1,
+    "pretool_blocks": 4,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  },
+  "receipt-2-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        89.871,
+        1
+      ],
+      [
+        119.285,
+        0
+      ],
+      [
+        133.286,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "receipt-2-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 51089,
+    "capsule_budget": 55000,
+    "budget_error_count": 1,
+    "first_file_change_s": null,
+    "router_commands": [
+      [
+        13.673,
+        "classify",
+        0
+      ],
+      [
+        29.201,
+        "candidates",
+        0
+      ],
+      [
+        33.724,
+        "candidates",
+        0
+      ],
+      [
+        33.896,
+        "requirements",
+        0
+      ],
+      [
+        34.061,
+        "requirements",
+        0
+      ],
+      [
+        34.223,
+        "requirements",
+        0
+      ],
+      [
+        34.38,
+        "requirements",
+        0
+      ],
+      [
+        34.549,
+        "requirements",
+        0
+      ],
+      [
+        34.731,
+        "requirements",
+        0
+      ],
+      [
+        34.927,
+        "requirements",
+        0
+      ],
+      [
+        35.103,
+        "requirements",
+        0
+      ],
+      [
+        52.705,
+        "activate",
+        2
+      ],
+      [
+        58.369,
+        "activate",
+        0
+      ],
+      [
+        65.085,
+        "activate",
+        0
+      ],
+      [
+        87.771,
+        "preflight",
+        0
+      ],
+      [
+        233.617,
+        "evidence",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        167.777,
+        1
+      ],
+      [
+        208.362,
+        0
+      ],
+      [
+        229.662,
+        0
+      ]
+    ],
+    "handoff_retries": 1,
+    "pretool_blocks": 5,
+    "direct": [
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "SEM-VERB-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-API-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  },
+  "resolve-1-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        65.587,
+        1
+      ],
+      [
+        77.464,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "resolve-1-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 42243,
+    "capsule_budget": 45000,
+    "budget_error_count": 1,
+    "first_file_change_s": null,
+    "router_commands": [
+      [
+        37.713,
+        "requirements",
+        0
+      ],
+      [
+        37.898,
+        "requirements",
+        0
+      ],
+      [
+        38.118,
+        "requirements",
+        0
+      ],
+      [
+        38.279,
+        "requirements",
+        0
+      ],
+      [
+        38.44,
+        "requirements",
+        0
+      ],
+      [
+        38.606,
+        "requirements",
+        0
+      ],
+      [
+        38.768,
+        "requirements",
+        0
+      ],
+      [
+        38.935,
+        "requirements",
+        0
+      ],
+      [
+        57.413,
+        "activate",
+        2
+      ],
+      [
+        60.876,
+        "activate",
+        0
+      ],
+      [
+        69.069,
+        "preflight",
+        1
+      ],
+      [
+        72.371,
+        "rehydrate",
+        0
+      ],
+      [
+        79.933,
+        "preflight",
+        0
+      ],
+      [
+        88.162,
+        "audit",
+        0
+      ],
+      [
+        143.293,
+        "evidence",
+        0
+      ],
+      [
+        146.767,
+        "evidence",
+        0
+      ],
+      [
+        153.505,
+        "audit",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        122.773,
+        0
+      ],
+      [
+        132.08,
+        0
+      ],
+      [
+        137.474,
+        0
+      ],
+      [
+        143.293,
+        0
+      ],
+      [
+        153.505,
+        0
+      ]
+    ],
+    "handoff_retries": 1,
+    "pretool_blocks": 3,
+    "direct": [
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ABSTRACT-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "DATA-EFFECT-001",
+      "DATA-NORMALIZE-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "SEM-TYPE-001",
+      "GO-API-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  },
+  "resolve-2-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        57.224,
+        1
+      ],
+      [
+        69.628,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "resolve-2-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 44163,
+    "capsule_budget": 46000,
+    "budget_error_count": 1,
+    "first_file_change_s": 129.396,
+    "router_commands": [
+      [
+        13.784,
+        "classify",
+        0
+      ],
+      [
+        26.587,
+        "candidates",
+        0
+      ],
+      [
+        26.747,
+        "requirements",
+        0
+      ],
+      [
+        32.961,
+        "candidates",
+        0
+      ],
+      [
+        37.534,
+        "candidates",
+        0
+      ],
+      [
+        37.698,
+        "requirements",
+        0
+      ],
+      [
+        37.879,
+        "requirements",
+        0
+      ],
+      [
+        38.053,
+        "requirements",
+        0
+      ],
+      [
+        38.215,
+        "requirements",
+        0
+      ],
+      [
+        38.38,
+        "requirements",
+        0
+      ],
+      [
+        38.544,
+        "requirements",
+        0
+      ],
+      [
+        38.709,
+        "requirements",
+        0
+      ],
+      [
+        38.879,
+        "requirements",
+        0
+      ],
+      [
+        56.685,
+        "activate",
+        2
+      ],
+      [
+        62.074,
+        "activate",
+        0
+      ],
+      [
+        67.423,
+        "activate",
+        0
+      ],
+      [
+        142.215,
+        "evidence",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        118.664,
+        1
+      ],
+      [
+        137.006,
+        0
+      ]
+    ],
+    "handoff_retries": 1,
+    "pretool_blocks": 4,
+    "direct": [
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "DATA-SHAPE-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-ABSTRACT-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "DATA-EFFECT-001",
+      "DATA-NORMALIZE-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "SEM-TYPE-001",
+      "GO-API-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  },
+  "rollout-1-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        85.569,
+        1
+      ],
+      [
+        92.912,
+        0
+      ],
+      [
+        101.103,
+        0
+      ],
+      [
+        110.355,
+        0
+      ],
+      [
+        117.472,
+        0
+      ],
+      [
+        126.823,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "rollout-1-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 49941,
+    "capsule_budget": 54000,
+    "budget_error_count": 1,
+    "first_file_change_s": null,
+    "router_commands": [
+      [
+        34.089,
+        "requirements",
+        0
+      ],
+      [
+        34.262,
+        "requirements",
+        0
+      ],
+      [
+        34.419,
+        "requirements",
+        0
+      ],
+      [
+        34.58,
+        "requirements",
+        0
+      ],
+      [
+        34.744,
+        "requirements",
+        0
+      ],
+      [
+        34.904,
+        "requirements",
+        0
+      ],
+      [
+        35.069,
+        "requirements",
+        0
+      ],
+      [
+        35.231,
+        "requirements",
+        0
+      ],
+      [
+        71.013,
+        "activate",
+        2
+      ],
+      [
+        74.817,
+        "activate",
+        0
+      ],
+      [
+        78.318,
+        "rehydrate",
+        0
+      ],
+      [
+        81.673,
+        "preflight",
+        0
+      ],
+      [
+        87.436,
+        "preflight",
+        0
+      ],
+      [
+        228.34,
+        "evidence",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        54.554,
+        1
+      ],
+      [
+        187.512,
+        1
+      ],
+      [
+        198.255,
+        0
+      ],
+      [
+        223.219,
+        0
+      ]
+    ],
+    "handoff_retries": 1,
+    "pretool_blocks": 1,
+    "direct": [
+      "SEM-SURFACE-001",
+      "SEM-VERB-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-SURFACE-001",
+      "SEM-VERB-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-API-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  },
+  "rollout-2-A": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        99.695,
+        1
+      ],
+      [
+        108.29,
+        0
+      ],
+      [
+        113.363,
+        1
+      ],
+      [
+        130.889,
+        0
+      ],
+      [
+        136.272,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "rollout-2-B": {
+    "sandbox_bind_failure": true,
+    "doc_path_in_command": true,
+    "workflow_mention": true,
+    "budget_failure": true,
+    "capacity_events": 0,
+    "capsule_bytes": 51085,
+    "capsule_budget": 60000,
+    "budget_error_count": 1,
+    "first_file_change_s": null,
+    "router_commands": [
+      [
+        12.614,
+        "classify",
+        0
+      ],
+      [
+        37.732,
+        "candidates",
+        0
+      ],
+      [
+        44.691,
+        "requirements",
+        0
+      ],
+      [
+        51.616,
+        "candidates",
+        0
+      ],
+      [
+        51.778,
+        "requirements",
+        0
+      ],
+      [
+        51.939,
+        "requirements",
+        0
+      ],
+      [
+        52.115,
+        "requirements",
+        0
+      ],
+      [
+        52.28,
+        "requirements",
+        0
+      ],
+      [
+        52.443,
+        "requirements",
+        0
+      ],
+      [
+        52.604,
+        "requirements",
+        0
+      ],
+      [
+        52.768,
+        "requirements",
+        0
+      ],
+      [
+        52.927,
+        "requirements",
+        0
+      ],
+      [
+        90.994,
+        "activate",
+        2
+      ],
+      [
+        98.584,
+        "activate",
+        0
+      ],
+      [
+        102.881,
+        "activate",
+        0
+      ],
+      [
+        109.259,
+        "rehydrate",
+        0
+      ],
+      [
+        119.889,
+        "preflight",
+        0
+      ],
+      [
+        235.329,
+        "evidence",
+        0
+      ]
+    ],
+    "go_test_commands": [
+      [
+        136.104,
+        1
+      ],
+      [
+        197.276,
+        1
+      ],
+      [
+        210.245,
+        0
+      ],
+      [
+        231.356,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 4,
+    "direct": [
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-API-001",
+      "GO-ENTRY-001",
+      "GO-TEST-001"
+    ],
+    "edits_after_handoff_retry": 0
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "id": "rollout-1-C",
+  "tree": "ab548440cb9f5759dd162e48d34046bef7fd2f5d",
+  "code": 0,
+  "wall_s": 113.229,
+  "usage": {
+    "input_tokens": 279597,
+    "cached_input_tokens": 260357,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2459,
+    "reasoning_output_tokens": 55
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 10,
+  "events_sha256": "a02a22d665e3be26bc74474a8b9846f307dec2b4f3db5b787ac23477b1991bc5",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M cmd/server/rollouts.go\n M internal/storage/gormrepo/p32_policy_rollouts_integration_test.go\n M internal/storage/gormrepo/policy_rollouts.go\n?? cmd/server/policy_rollouts_test.go",
+  "lite": {
+    "initial": {
+      "text": "PostgreSQL 16.12 · INCOMPLETE / FAIL\nTestPolicyRolloutAndResumeAPIPostgresAndMySQL pass\nTestPolicySelectedRolloutAndResumePostgresAndMySQL fail\nTestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL pass\np32_policy_rollouts_integration_test.go:93: batch_size exceeding matched agents accepted: <nil>",
+      "states": {
+        "TestPolicyRolloutAndResumeAPIPostgresAndMySQL": "pass",
+        "TestPolicySelectedRolloutAndResumePostgresAndMySQL": "fail",
+        "TestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL": "pass"
+      },
+      "source": "bc659257531fe685aff4984f6900793f914f8953b11fc7982ec15cb216fa9a2b",
+      "ok": false,
+      "seconds": 4.58,
+      "stable": true
+    },
+    "setup_s": 4.586,
+    "selection": {
+      "domain": "publish",
+      "doc": "docs/architecture/p32-policy-rollout-recovery.md",
+      "lines": [
+        [
+          7,
+          "新增 `POST /api/v1/policy-rollouts`，从已认证 Admin Credential 获取 Workspace，输入："
+        ],
+        [
+          13,
+          "`environment`、`service_name` 可省略，但它们只筛选可信 Workspace 内 Agent *报告* 的 Inventory 属性，不可用于扩权。服务端事务内读取该 Workspace 的 Java Agent 候选集合，按 UID 排序并锁行；**最多 16 个候选，超过即返回 400，不截断**。统一读取一次当前有效 Binding 集合，再对每个候选按 P2.4 的 Scope/Selector/Priority 求解，只冻结最终命中请求指定 PolicyRevision 的 Agent。最终必须命中 2–16 个兼容目标，`batch_size` 不超过命中数量。不属于当前 Revision 的更高优先级覆盖规则不会被下发；有同级内容冲突时拒绝发布。"
+        ],
+        [
+          17,
+          "`Idempotency-Key` 的请求 Hash 由策略 Revision、过滤条件、BatchSize、Actor 和发布模式确定，重试读取**原发布快照**，不重新扫描可能变化的 Inventory，也不重复创建 ConfigRevision。并发相同 Key 在唯一键竞争失败后回滚，再读取已提交 Release；相同 Hash 返回原发布，不同 Hash 返回 409。编译/冻结/审计任一失败时整个外层事务回滚。本实现复用 GORM 的嵌套事务 Savepoint 与 P3.1 代码，不新增数据表、Goose Migration 或独立队列。"
+        ],
+        [
+          39,
+          "| POST | `/api/v1/policy-rollouts` | 202，冻结的 Policy Release 与首批激活 UID | 400 边界/候选过多，404 PolicyRevision 不存在，409 同级冲突，422 不兼容 Target |"
+        ],
+        [
+          46,
+          "真实 PostgreSQL 17/MySQL 8.4 合同必须验证：按绑定正确冻结、Instance 覆盖排除、2–16 上限、跨 Workspace 拒绝、Policy 来源、幂等回放、初始未激活 Target 无 Desired、失败后的粘性 PAUSED、ACK 后 RowVersion CAS 恢复、再手动 Advance、最终 ACK 收敛；同时执行 Go race/vet、严格 gofmt 和 RepoFoundry。"
+        ]
+      ],
+      "tests": [
+        {
+          "path": "cmd/server/p32_rollouts_integration_test.go",
+          "name": "TestPolicyRolloutAndResumeAPIPostgresAndMySQL",
+          "line": 27,
+          "examples": [
+            [
+              108,
+              "%s %s: HTTP %d want %d: %s"
+            ],
+            [
+              130,
+              "wrong policy rollout: %+v wakes=%v"
+            ],
+            [
+              141,
+              "initial ConfigMap not offered: %v"
+            ],
+            [
+              177,
+              "next batch ConfigMap: %v"
+            ],
+            [
+              185,
+              "policy rollout did not complete: %+v"
+            ]
+          ]
+        },
+        {
+          "path": "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go",
+          "name": "TestPolicySelectedRolloutAndResumePostgresAndMySQL",
+          "line": 22,
+          "examples": [
+            [
+              93,
+              "batch_size exceeding matched agents accepted: %v"
+            ],
+            [
+              115,
+              "%s leaked after failed Policy rollout: rows=%d err=%v"
+            ],
+            [
+              134,
+              "expected one Binding snapshot for all Agents, got %d"
+            ],
+            [
+              174,
+              "idempotent policy rollout changed release: %+v %v"
+            ],
+            [
+              191,
+              "Binding change invalidated idempotent snapshot: %+v %v"
+            ]
+          ]
+        },
+        {
+          "path": "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go",
+          "name": "TestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL",
+          "line": 281,
+          "examples": [
+            [
+              341,
+              "same-key race did not replay original release: %+v"
+            ],
+            [
+              344,
+              "same-key race activated agents more than once: %+v"
+            ],
+            [
+              355,
+              "unexpected different-body race result: %+v"
+            ],
+            [
+              359,
+              "different-body race must create one release and return one conflict: %+v"
+            ],
+            [
+              364,
+              "%s should contain only the two successful publications, count=%d err=%v"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "PostgreSQL 16.12 · PASS\nTestPolicyRolloutAndResumeAPIPostgresAndMySQL pass\nTestPolicySelectedRolloutAndResumePostgresAndMySQL pass\nTestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL pass",
+        "states": {
+          "TestPolicyRolloutAndResumeAPIPostgresAndMySQL": "pass",
+          "TestPolicySelectedRolloutAndResumePostgresAndMySQL": "pass",
+          "TestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL": "pass"
+        },
+        "source": "c62c53bd391549bf3f2e3f747780fe31408ff9c6e47f90278ac6aee028d98269",
+        "ok": true,
+        "seconds": 5.543,
+        "stable": true
+      }
+    ],
+    "final_source": "c62c53bd391549bf3f2e3f747780fe31408ff9c6e47f90278ac6aee028d98269",
+    "guide_bytes": 4054
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/policy_rollouts_test.go": "2ec1d290dfc4ce59fb971b030574a4648752ac165930461b42da3bfe580ab3d2",
+    "cmd/server/rollouts.go": "b98c6e908e91fa050c16c2389baf3b5d7703779c31366a435e2fb1834224dee6",
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go": "2bec58a20a77d8a629f42cfc92bc42ede4865ab3161aff0f9ef14853130d4357",
+    "internal/storage/gormrepo/policy_rollouts.go": "2af1fbd4e1895ed2f9fe90daad014c17570d1084528f36cdc9b1e997805659f4"
+  },
+  "tests_changed": [
+    "cmd/server/policy_rollouts_test.go",
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.475s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.412s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.764s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.513s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.166s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.631s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "db": {
+    "task": "rollout",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": true
+}

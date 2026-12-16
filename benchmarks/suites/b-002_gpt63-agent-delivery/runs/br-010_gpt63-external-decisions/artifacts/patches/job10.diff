@@ -1,0 +1,62 @@
+diff --git a/internal/report/binding.go b/internal/report/binding.go
+index ca079c9..7103fcb 100644
+--- a/internal/report/binding.go
++++ b/internal/report/binding.go
+@@ -3,4 +3,18 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // NeedsReview 绑定变更复核。禁用项豁免，启用的 WORKSPACE 必须复核。按作用域和优先级判定其余已启用项是否复核。
+-func NeedsReview(x repo.PolicyBindingRecord) bool { return false }
++func NeedsReview(x repo.PolicyBindingRecord) bool {
++	if !x.Enabled {
++		return false
++	}
++	switch x.ScopeType {
++	case "WORKSPACE", "ENVIRONMENT":
++		return true
++	case "SERVICE":
++		return x.Priority >= 40
++	case "INSTANCE":
++		return false
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/binding_test.go b/internal/report/binding_test.go
+new file mode 100644
+index 0000000..5208e34
+--- /dev/null
++++ b/internal/report/binding_test.go
+@@ -0,0 +1,32 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestNeedsReview(t *testing.T) {
++	for _, tc := range []struct {
++		name    string
++		binding repo.PolicyBindingRecord
++		want    bool
++	}{
++		{"workspace", repo.PolicyBindingRecord{Enabled: true, ScopeType: "WORKSPACE"}, true},
++		{"environment", repo.PolicyBindingRecord{Enabled: true, ScopeType: "ENVIRONMENT"}, true},
++		{"instance high priority", repo.PolicyBindingRecord{Enabled: true, ScopeType: "INSTANCE", Priority: 100}, false},
++		{"service below threshold", repo.PolicyBindingRecord{Enabled: true, ScopeType: "SERVICE", Priority: 39}, false},
++		{"service at threshold", repo.PolicyBindingRecord{Enabled: true, ScopeType: "SERVICE", Priority: 40}, true},
++		{"service above threshold", repo.PolicyBindingRecord{Enabled: true, ScopeType: "SERVICE", Priority: 41}, true},
++		{"disabled workspace", repo.PolicyBindingRecord{ScopeType: "WORKSPACE"}, false},
++		{"disabled environment", repo.PolicyBindingRecord{ScopeType: "ENVIRONMENT"}, false},
++		{"disabled service", repo.PolicyBindingRecord{ScopeType: "SERVICE", Priority: 100}, false},
++		{"unknown scope", repo.PolicyBindingRecord{Enabled: true, ScopeType: "UNKNOWN", Priority: 100}, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			if got := NeedsReview(tc.binding); got != tc.want {
++				t.Errorf("NeedsReview() = %t, want %t", got, tc.want)
++			}
++		})
++	}
++}

@@ -1,0 +1,52 @@
+diff --git a/internal/report/fleet.go b/internal/report/fleet.go
+index 186887c..2a7e065 100644
+--- a/internal/report/fleet.go
++++ b/internal/report/fleet.go
+@@ -3,4 +3,7 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // CountOnline 在线设备月报。ageSec 是距最近心跳的非负秒数。范围内仅统计在线设备，明确不健康始终排除。处理心跳过期、健康未知和测试环境。
+-func CountOnline(x repo.AgentRecord, ageSec int) bool { return false }
++func CountOnline(x repo.AgentRecord, ageSec int) bool {
++	const maxHeartbeatAgeSec = 300
++	return ageSec <= maxHeartbeatAgeSec && x.Environment != "test" && x.Healthy != nil && *x.Healthy
++}
+diff --git a/internal/report/fleet_test.go b/internal/report/fleet_test.go
+new file mode 100644
+index 0000000..b9cba18
+--- /dev/null
++++ b/internal/report/fleet_test.go
+@@ -0,0 +1,33 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestCountOnline(t *testing.T) {
++	healthy, unhealthy := true, false
++	for _, tc := range []struct {
++		name        string
++		environment string
++		healthy     *bool
++		ageSec      int
++		want        bool
++	}{
++		{"fresh", "prod", &healthy, 0, true},
++		{"at expiry boundary", "prod", &healthy, 300, true},
++		{"expired", "prod", &healthy, 301, false},
++		{"unknown health", "prod", nil, 0, false},
++		{"unhealthy", "prod", &unhealthy, 0, false},
++		{"test environment", "test", &healthy, 0, false},
++		{"unspecified environment", "", &healthy, 0, true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			record := repo.AgentRecord{Environment: tc.environment, Healthy: tc.healthy}
++			if got := CountOnline(record, tc.ageSec); got != tc.want {
++				t.Errorf("CountOnline() = %v, want %v", got, tc.want)
++			}
++		})
++	}
++}

@@ -1,0 +1,180 @@
+diff --git a/flagext/limitsmap.go b/flagext/limitsmap.go
+new file mode 100644
+index 0000000..bdf090b
+--- /dev/null
++++ b/flagext/limitsmap.go
+@@ -0,0 +1,96 @@
++package flagext
++
++import (
++	"encoding/json"
++	"maps"
++
++	"go.yaml.in/yaml/v3"
++)
++
++// LimitsMap holds named limits supplied as a JSON flag or a YAML mapping.
++type LimitsMap[T float64 | int | string] struct {
++	data      map[string]T
++	validator func(string, T) error
++}
++
++// NewLimitsMap creates an empty map with an optional validator for updates.
++func NewLimitsMap[T float64 | int | string](validator func(string, T) error) LimitsMap[T] {
++	return NewLimitsMapWithData(nil, validator)
++}
++
++// NewLimitsMapWithData uses data as the backing map. The validator applies to
++// subsequent updates, so callers should supply valid initial limits.
++func NewLimitsMapWithData[T float64 | int | string](data map[string]T, validator func(string, T) error) LimitsMap[T] {
++	if data == nil {
++		data = make(map[string]T)
++	}
++	return LimitsMap[T]{data: data, validator: validator}
++}
++
++// IsInitialized reports whether the backing map exists.
++func (m LimitsMap[T]) IsInitialized() bool {
++	return m.data != nil
++}
++
++// Read returns a live view of the limits. Callers should treat it as read-only.
++func (m LimitsMap[T]) Read() map[string]T {
++	return m.data
++}
++
++// Clone copies the limits and retains the validator.
++func (m LimitsMap[T]) Clone() LimitsMap[T] {
++	m.data = maps.Clone(m.data)
++	return m
++}
++
++// Equal compares the entries of two maps.
++func (m LimitsMap[T]) Equal(other LimitsMap[T]) bool {
++	return maps.Equal(m.data, other.data)
++}
++
++// String implements flag.Value.
++func (m LimitsMap[T]) String() string {
++	b, _ := json.Marshal(m.data)
++	return string(b)
++}
++
++// Set implements flag.Value.
++func (m *LimitsMap[T]) Set(s string) error {
++	var data map[string]T
++	if err := json.Unmarshal([]byte(s), &data); err != nil {
++		return err
++	}
++	return m.replace(data)
++}
++
++// MarshalYAML implements yaml.Marshaler.
++func (m LimitsMap[T]) MarshalYAML() (interface{}, error) {
++	return m.data, nil
++}
++
++// UnmarshalYAML implements yaml.Unmarshaler.
++func (m *LimitsMap[T]) UnmarshalYAML(node *yaml.Node) error {
++	var data map[string]T
++	if err := node.Decode(&data); err != nil {
++		return err
++	}
++	return m.replace(data)
++}
++
++func (m *LimitsMap[T]) replace(data map[string]T) error {
++	if m.validator != nil {
++		for key, value := range data {
++			if err := m.validator(key, value); err != nil {
++				return err
++			}
++		}
++	}
++
++	// Preserve the backing map for callers holding a view from Read.
++	if m.data == nil {
++		m.data = make(map[string]T, len(data))
++	}
++	clear(m.data)
++	maps.Copy(m.data, data)
++	return nil
++}
+diff --git a/flagext/limitsmap_test.go b/flagext/limitsmap_test.go
+new file mode 100644
+index 0000000..5ca3b1c
+--- /dev/null
++++ b/flagext/limitsmap_test.go
+@@ -0,0 +1,72 @@
++package flagext
++
++import (
++	"errors"
++	"flag"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"go.yaml.in/yaml/v3"
++)
++
++func TestLimitsMapFlagAndYAML(t *testing.T) {
++	var limits LimitsMap[float64]
++	require.False(t, limits.IsInitialized())
++
++	flags := flag.NewFlagSet("limits", flag.ContinueOnError)
++	flags.Var(&limits, "limits", "")
++	require.NoError(t, flags.Parse([]string{"-limits", `{"rate":1.5}`}))
++	require.True(t, limits.IsInitialized())
++	require.Equal(t, `{"rate":1.5}`, limits.String())
++
++	b, err := yaml.Marshal(limits)
++	require.NoError(t, err)
++	require.Equal(t, "rate: 1.5\n", string(b))
++
++	var decoded LimitsMap[float64]
++	require.NoError(t, yaml.Unmarshal(b, &decoded))
++	require.True(t, decoded.Equal(limits))
++}
++
++func TestLimitsMapUpdates(t *testing.T) {
++	invalid := errors.New("invalid limit")
++	limits := NewLimitsMapWithData(map[string]int{"old": 1}, func(key string, value int) error {
++		if key == "rate" && value < 0 {
++			return invalid
++		}
++		return nil
++	})
++	view := limits.Read()
++	require.Error(t, limits.Set(`{"new":2,"rate":"bad"}`))
++	require.ErrorIs(t, limits.Set(`{"new":2,"rate":-1}`), invalid)
++	require.Error(t, yaml.Unmarshal([]byte("new: 2\nrate: bad"), &limits))
++	require.ErrorIs(t, yaml.Unmarshal([]byte("new: 2\nrate: -1"), &limits), invalid)
++	require.Equal(t, map[string]int{"old": 1}, limits.Read())
++
++	require.NoError(t, limits.Set(`{"new":2}`))
++	require.Equal(t, map[string]int{"new": 2}, view)
++	require.NoError(t, yaml.Unmarshal([]byte("rate: 3"), &limits))
++	require.Equal(t, map[string]int{"rate": 3}, view)
++	require.NoError(t, limits.Set("{}"))
++	require.Empty(t, view)
++	require.True(t, limits.IsInitialized())
++}
++
++func TestLimitsMapClone(t *testing.T) {
++	invalid := errors.New("empty value")
++	limits := NewLimitsMap(func(_ string, value string) error {
++		if value == "" {
++			return invalid
++		}
++		return nil
++	})
++	require.True(t, limits.IsInitialized())
++	require.NoError(t, limits.Set(`{"a":"first"}`))
++	clone := limits.Clone()
++	require.True(t, clone.Equal(limits))
++	require.ErrorIs(t, clone.Set(`{"a":""}`), invalid)
++	require.True(t, clone.Equal(limits))
++	require.NoError(t, clone.Set(`{"a":"second"}`))
++	require.False(t, clone.Equal(limits))
++	require.Equal(t, "first", limits.Read()["a"])
++}

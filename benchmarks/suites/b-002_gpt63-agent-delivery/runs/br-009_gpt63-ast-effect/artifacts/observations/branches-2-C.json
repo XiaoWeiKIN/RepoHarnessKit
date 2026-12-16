@@ -1,0 +1,264 @@
+{
+  "id": "branches-2-C",
+  "tree": "13ee58b28af0d603afad36ca8a58a0819f55ef29",
+  "code": 0,
+  "wall_s": 104.927,
+  "usage": {
+    "input_tokens": 280127,
+    "cached_input_tokens": 260262,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3314,
+    "reasoning_output_tokens": 158
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 11,
+  "events_sha256": "27fda9db920be85a46c3d1cbb1a7aa9e4033f755ad227c5b496a2f2cb33212c3",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M parser.go\n M parser_test.go\n M prettifier.go\n M prettifier_test.go",
+  "lite": {
+    "initial": {
+      "text": "Go · PASS\nTestGetCommonLabelFilters pass\nTestOptimize pass\nTestParseError pass\nTestParseSuccess pass\nTestPushdownBinaryOpFilters pass",
+      "states": {
+        "TestPushdownBinaryOpFilters": "pass",
+        "TestGetCommonLabelFilters": "pass",
+        "TestOptimize": "pass",
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass"
+      },
+      "source": "e257a359b230490a15723ce4a60517e18c1be49f7e658de2fc6d04e511ab99e1",
+      "ok": true,
+      "seconds": 1.556,
+      "stable": true
+    },
+    "setup_s": 1.662,
+    "selection": {
+      "sources": [
+        {
+          "path": "parser.go",
+          "line": 1734,
+          "symbol": "parseMetricExpr"
+        },
+        {
+          "path": "optimizer.go",
+          "line": 334,
+          "symbol": "getLabelFiltersWithoutMetricName"
+        },
+        {
+          "path": "parser.go",
+          "line": 2466,
+          "symbol": "isMetricNameFilter"
+        },
+        {
+          "path": "parser.go",
+          "line": 1394,
+          "symbol": "parseLabelFilterExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 2365,
+          "symbol": "mustGetMetricName"
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1697,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 124,
+          "text": "// Or return the first non-NaN item. If both left and right are NaN, it returns NaN."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 345,
+          "text": "// // e must be a part of binary operation - either left or right. // // For example, if e contains `foo + sum(bar)` and commonFilters={x=\"y\"}, // then the returned expression will contain `foo{x=\"y\"} + sum(bar)`. // The `{x=\"y\"}` cannot be pusehd down to `sum(bar)`, since this may change binary operation results."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 302,
+          "text": "// TrimFiltersByGroupModifier trims lfs by the specified be.GroupModifier.Op (e.g. on() or ignoring()). // // The following cases are possible: // - It returns lfs as is if be doesn't contain any group modifier // - It returns only filters specified in on() // - It drops filters specified inside ignoring()"
+        }
+      ],
+      "tests": [
+        {
+          "path": "optimizer_test.go",
+          "line": 68,
+          "name": "TestGetCommonLabelFilters",
+          "examples": [
+            [
+              87,
+              "f(`{__name__=\"foo\"}`, `{}`)"
+            ],
+            [
+              88,
+              "f(`{__name__=~\"bar\"}`, `{}`)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 642,
+          "name": "TestParseError",
+          "examples": [
+            [
+              679,
+              "f(`{\"foo\", __name__=\"bar\"}`)"
+            ],
+            [
+              646,
+              "e, err := Parse(s)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              128,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ],
+            [
+              129,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 7,
+          "name": "TestPushdownBinaryOpFilters",
+          "examples": [
+            [
+              10,
+              "e, err := Parse(q)"
+            ],
+            [
+              12,
+              "t.Fatalf(\"unexpected error in Parse(%s): %s\", q, err)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 128,
+          "name": "TestOptimize",
+          "examples": [
+            [
+              177,
+              "f(`{x=\"y\",__name__=\"a\"} + {a=\"b\"}`, `a{a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ],
+            [
+              178,
+              "f(`{x=\"y\",__name__=~\"a|b\"} + {a=\"b\"}`, `{__name__=~\"a|b\",a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "Go · PASS\nTestGetCommonLabelFilters pass\nTestOptimize pass\nTestParseError pass\nTestParseSuccess pass\nTestPushdownBinaryOpFilters pass",
+        "states": {
+          "TestPushdownBinaryOpFilters": "pass",
+          "TestGetCommonLabelFilters": "pass",
+          "TestOptimize": "pass",
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass"
+        },
+        "source": "68918e7cb7397215a84c3c69e59010542426b248afb30c50fab6fd2834fe362a",
+        "ok": true,
+        "seconds": 0.934,
+        "stable": true
+      }
+    ],
+    "final_source": "68918e7cb7397215a84c3c69e59010542426b248afb30c50fab6fd2834fe362a",
+    "guide_bytes": 2754
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "88f9cf8bfb6e5017d410abddc70fec659dd5c3d8bc013c50524a1b7c460a8145",
+    "parser_test.go": "35db5b78181c5d0b77c412a419e6b3edac92137bb44ed31d70187ed7a21198f4",
+    "prettifier.go": "652710b0a97349104af17d13cf0760d7ee0b3b0520c2bf6ce5c4b97e876c0acd",
+    "prettifier_test.go": "077fa28779d2529c48b2a2afd589d0d8e208cc83da0f479e435026c9431c6d4d"
+  },
+  "tests_changed": [
+    "parser_test.go",
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.263s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.507s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestParseMetricNamesAcrossBranches",
+        "TestPrettifySuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "parser_test.go:20: Parse(\"{\\\"queue\\\",pool=\\\"p\\\" or \\\"lane\\\",pool=\\\"q\\\"}\"): cannot expand WITH expressions: parse error: metric name must not be set twice: \"queue\" or \"lane\"",
+        "prettifier_test.go:115: unexpected query after prettifying;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  },
+  "evidence": {
+    "guide_in_input": true,
+    "receipt_in_outputs": [
+      true
+    ],
+    "current_check": true
+  }
+}

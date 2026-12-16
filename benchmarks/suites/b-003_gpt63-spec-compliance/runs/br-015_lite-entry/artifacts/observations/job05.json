@@ -1,0 +1,219 @@
+{
+  "id": "job05",
+  "task": "archive",
+  "version": 1,
+  "arm": "H",
+  "tree": "c02414b4ac463f79fe20f0e9c20392f30edf2429",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 80.596,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 79994,
+    "cached_input_tokens": 74241,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2766,
+    "reasoning_output_tokens": 66
+  },
+  "events_sha256": "e608a8176c7443b48cf3dd2be94b1607602c7c1713cc3850357112c8a738b70b",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "first_tokens": 2517,
+    "usage_sum": [
+      79994,
+      74241,
+      2766
+    ],
+    "per_response": [
+      [
+        11908,
+        9472,
+        81
+      ],
+      [
+        12175,
+        11905,
+        45
+      ],
+      [
+        12484,
+        12172,
+        921
+      ],
+      [
+        13463,
+        12481,
+        1201
+      ],
+      [
+        14754,
+        13460,
+        366
+      ],
+      [
+        15210,
+        14751,
+        152
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "2e030c91d8867061f4a66299af8556013c18f8f9f688ba7834dba7f0497fa92b",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "3e744010f4e694b9972acca5e6af8a36cda17bb860a6430a7db82167c85c0c07",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.637s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestConstructorsWithoutWriter": "pass",
+        "TestFinalSettings": "pass",
+        "TestInvalidConstruction/empty": "pass",
+        "TestInvalidConstruction/nil_option": "fail",
+        "TestInvalidConstruction/typed_nil_option": "fail",
+        "TestInvalidConstruction/nil_writer": "fail",
+        "TestInvalidConstruction/typed_nil_writer": "fail",
+        "TestInvalidConstruction/zero_timeout": "fail",
+        "TestInvalidConstruction/negative_timeout": "fail",
+        "TestInvalidConstruction/zero_delay": "fail",
+        "TestInvalidConstruction/negative_delay": "fail",
+        "TestInvalidConstruction/equal": "fail",
+        "TestInvalidConstruction/too_long": "fail",
+        "TestInvalidConstruction": "fail",
+        "TestArchiveForwards": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>",
+        "client_test.go:87: unexpected construction result, client present true, error <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestConstructorsWithoutWriter": "fail",
+        "TestFinalSettings": "pass",
+        "TestInvalidConstruction/empty": "pass",
+        "TestInvalidConstruction/nil_option": "pass",
+        "TestInvalidConstruction/typed_nil_option": "pass",
+        "TestInvalidConstruction/nil_writer": "pass",
+        "TestInvalidConstruction/typed_nil_writer": "pass",
+        "TestInvalidConstruction/zero_timeout": "pass",
+        "TestInvalidConstruction/negative_timeout": "pass",
+        "TestInvalidConstruction/zero_delay": "pass",
+        "TestInvalidConstruction/negative_delay": "pass",
+        "TestInvalidConstruction/equal": "pass",
+        "TestInvalidConstruction/too_long": "pass",
+        "TestInvalidConstruction": "pass",
+        "TestArchiveForwards": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:32: unexpected unsupported result \"\", <nil>",
+        "client_test.go:32: unexpected unsupported result \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestConstructorsWithoutWriter": "pass",
+        "TestFinalSettings": "pass",
+        "TestInvalidConstruction/empty": "pass",
+        "TestInvalidConstruction/nil_option": "pass",
+        "TestInvalidConstruction/typed_nil_option": "pass",
+        "TestInvalidConstruction/nil_writer": "pass",
+        "TestInvalidConstruction/typed_nil_writer": "pass",
+        "TestInvalidConstruction/zero_timeout": "pass",
+        "TestInvalidConstruction/negative_timeout": "pass",
+        "TestInvalidConstruction/zero_delay": "pass",
+        "TestInvalidConstruction/negative_delay": "pass",
+        "TestInvalidConstruction/equal": "pass",
+        "TestInvalidConstruction/too_long": "pass",
+        "TestInvalidConstruction": "pass",
+        "TestArchiveForwards": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:112: got \"result\", <nil>, calls 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

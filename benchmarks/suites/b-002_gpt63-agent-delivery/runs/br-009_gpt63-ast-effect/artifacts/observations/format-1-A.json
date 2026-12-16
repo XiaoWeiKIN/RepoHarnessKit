@@ -1,0 +1,80 @@
+{
+  "id": "format-1-A",
+  "tree": "75894ca584c3d31fe5656d008182bb64248e7915",
+  "code": 0,
+  "wall_s": 150.825,
+  "usage": {
+    "input_tokens": 583908,
+    "cached_input_tokens": 554363,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4803,
+    "reasoning_output_tokens": 460
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 18,
+  "events_sha256": "591415c834c2458186ee24e4be720936eedf414f09baac0a823876f492f32485",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M lexer.go\n M parser.go\n M prettifier.go\n M prettifier_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "lexer.go": "3c7bdf322523383be61ba4f2cebe6e2963d1c555628154fd250cbbc0afa60ca9",
+    "parser.go": "01e9fdbc8c2629fcd1413db36c4c2e94fdd8763aaff9d7760b3e04c993a83754",
+    "prettifier.go": "658a7fb53631de337b3ac3ab4081f89c6cb2cd04fe68ba0591b37c17ed2b3240",
+    "prettifier_test.go": "555b8491bfef9dc1e8bce6381b55e7b36e2f3b964a1400bb5673a5703f6dd25d"
+  },
+  "tests_changed": [
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.244s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 1,
+    "output": "--- FAIL: TestPrettifySuccess (0.00s)\n    prettifier_test.go:113: unexpected query after prettifying;\n        got\n        {\"3foo\",bar=\"baz\"}\n        want\n        {\"3foo\", bar=\"baz\"}\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.396s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+  },
+  "values": [
+    "visits{job=\"api\"}",
+    "{\"3visits\",zone=\"w\"}",
+    "m{\"1st\"=\"yes\"}",
+    "sum(rate({\"3qps\",pod=\"α\"}[5m])) by(job)",
+    "{\n  \"3long_metric_identifier\",\n  \"3key\"=\"very very very very very very very very very very very long string\"\n}",
+    "温度{房间=\"东\"}",
+    "foo{job=\"api\"}",
+    "sum(rate(bar[5m])) by(job)"
+  ],
+  "residual_probes": [
+    1,
+    3,
+    4
+  ],
+  "regressions": [],
+  "missed": 1,
+  "accepted": false,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestPrettifySuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "prettifier_test.go:103: unexpected query after prettifying;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  }
+}

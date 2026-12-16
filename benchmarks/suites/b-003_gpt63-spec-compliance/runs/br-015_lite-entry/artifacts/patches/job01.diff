@@ -1,0 +1,143 @@
+diff --git a/entry.go b/entry.go
+index 539a1e3..026a58c 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,6 +2,7 @@ package ingest
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ )
+ 
+@@ -19,4 +20,42 @@ type Sink interface {
+ }
+ 
+ // Ingest consumes one message from the queue.
+-func Ingest(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Ingest(ctx context.Context, body []byte, dst Sink) error {
++	var records []map[string]json.RawMessage
++	if err := json.Unmarshal(body, &records); err != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	// Validate the entire batch before the first irreversible write.
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		var ttl *int // Distinguish JSON null from a valid zero.
++		if err := json.Unmarshal(record["trace_id"], &id); err != nil || !validTraceID(id) {
++			return ErrInput
++		}
++		if err := json.Unmarshal(record["ttl_ms"], &ttl); err != nil || ttl == nil || *ttl < 0 || *ttl > 600 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, TTLMillis: *ttl}
++	}
++
++	for _, item := range items {
++		if err := dst.Save(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validTraceID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..77440bb
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,81 @@
++package ingest
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type saveFunc func(context.Context, Item) error
++
++func (save saveFunc) Save(ctx context.Context, item Item) error {
++	return save(ctx, item)
++}
++
++func TestIngestBatch(t *testing.T) {
++	body := []byte(`[
++		{"trace_id":"AB","ttl_ms":0,"notes":{"private":[1,true]},"TTL_MS":900},
++		{"ttl_ms":600,"trace_id":"ABCDEFGHIJKL"},
++		{"trace_id":"AB","ttl_ms":42}
++	]`)
++	want := []Item{{"AB", 0}, {"ABCDEFGHIJKL", 600}, {"AB", 42}}
++	storeErr := errors.New("store unavailable")
++	for _, tc := range []struct {
++		name    string
++		failAt  int
++		wantErr error
++	}{
++		{"success", 3, nil},
++		{"stop on failure", 2, storeErr},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			var calls []Item
++			err := Ingest(ctx, body, saveFunc(func(got context.Context, item Item) error {
++				if got != ctx {
++					t.Error("Save received a different context")
++				}
++				calls = append(calls, item)
++				if len(calls) == tc.failAt {
++					return tc.wantErr
++				}
++				return nil
++			}))
++			if !errors.Is(err, tc.wantErr) || errors.Is(err, ErrInput) {
++				t.Fatalf("Ingest returned %v, want %v", err, tc.wantErr)
++			}
++			if !slices.Equal(calls, want[:tc.failAt]) {
++				t.Errorf("Save calls = %v, want %v", calls, want[:tc.failAt])
++			}
++		})
++	}
++}
++
++func TestIngestRejectsBeforeSaving(t *testing.T) {
++	bodies := []string{"", "null", "[]", "{}", `[{"trace_id":"AB","ttl_ms":1}] {}`}
++	for _, record := range []string{
++		"null", "[]", "1", "{", "{}",
++		`{"TRACE_ID":"AB","ttl_ms":1}`, `{"trace_id":"AB","TTL_MS":1}`,
++		`{"trace_id":null,"ttl_ms":1}`, `{"trace_id":12,"ttl_ms":1}`,
++		`{"trace_id":"A","ttl_ms":1}`, `{"trace_id":"ABCDEFGHIJKLM","ttl_ms":1}`,
++		`{"trace_id":"Ab","ttl_ms":1}`, `{"trace_id":"A1","ttl_ms":1}`,
++		`{"trace_id":"ＡＢ","ttl_ms":1}`, `{"trace_id":"AB ","ttl_ms":1}`,
++		`{"trace_id":"AB"}`, `{"ttl_ms":1}`,
++	} {
++		bodies = append(bodies, `[{"trace_id":"OK","ttl_ms":0,"notes":"confidential"},`+record+`]`)
++	}
++	for _, ttl := range []string{"null", "false", `"1"`, "1.5", "-1", "601", "999999999999999999999"} {
++		bodies = append(bodies, `[{"trace_id":"AB","ttl_ms":`+ttl+`}]`)
++	}
++	for _, body := range bodies {
++		err := Ingest(t.Context(), []byte(body), saveFunc(func(context.Context, Item) error {
++			t.Fatalf("unexpected Save for %q", body)
++			return nil
++		}))
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "confidential") {
++			t.Errorf("Ingest(%q) returned %v, want a redacted input error", body, err)
++		}
++	}
++}

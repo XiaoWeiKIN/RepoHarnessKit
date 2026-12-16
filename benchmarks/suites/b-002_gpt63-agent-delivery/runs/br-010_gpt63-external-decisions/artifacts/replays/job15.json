@@ -1,0 +1,49 @@
+{
+  "id": "job15",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "d03a50a8de77c4e4abfcac9b6a1bb32d20bb9034b80b446a7769a49b1e170ea2"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/rollback",
+        "TestIncludeRelease/policy_rollback",
+        "TestIncludeRelease/automatic_rollback",
+        "TestIncludeRelease/automatic_policy_rollback",
+        "TestIncludeRelease"
+      ],
+      "digest": "e3ee040cd5375355b7ff4236b16fd7e79496744c63102b99d4b0c5134fd584a4"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/policy",
+        "TestIncludeRelease/automatic_policy",
+        "TestIncludeRelease"
+      ],
+      "digest": "0be2945e20687ac16a6c3942e201e7cae61e88b351acea73431d23242474dadf"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/automatic",
+        "TestIncludeRelease/automatic_policy",
+        "TestIncludeRelease"
+      ],
+      "digest": "a74f3f75ce26888e48439d1dc18e5cb975cfafc98d614f8fc40da789fba02cf6"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

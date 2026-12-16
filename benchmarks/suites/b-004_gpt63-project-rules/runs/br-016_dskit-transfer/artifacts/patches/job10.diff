@@ -1,0 +1,107 @@
+diff --git a/flagext/stringslicecsvmulti.go b/flagext/stringslicecsvmulti.go
+new file mode 100644
+index 0000000..01e4362
+--- /dev/null
++++ b/flagext/stringslicecsvmulti.go
+@@ -0,0 +1,41 @@
++package flagext
++
++import "strings"
++
++// StringSliceCSVMulti accepts repeated comma-separated flags. YAML replaces
++// the values with a CSV scalar or a sequence of literal strings.
++type StringSliceCSVMulti []string
++
++// String implements flag.Value.
++func (v StringSliceCSVMulti) String() string {
++	return strings.Join(v, ",")
++}
++
++// Set appends the comma-separated values of a nonempty flag.
++func (v *StringSliceCSVMulti) Set(s string) error {
++	if s != "" {
++		*v = append(*v, strings.Split(s, ",")...)
++	}
++	return nil
++}
++
++// UnmarshalYAML implements yaml.Unmarshaler.
++func (v *StringSliceCSVMulti) UnmarshalYAML(unmarshal func(interface{}) error) error {
++	var csv StringSliceCSV
++	if err := csv.UnmarshalYAML(unmarshal); err == nil {
++		*v = StringSliceCSVMulti(csv)
++		return nil
++	}
++
++	var values []string
++	if err := unmarshal(&values); err != nil {
++		return err
++	}
++	*v = values
++	return nil
++}
++
++// MarshalYAML implements yaml.Marshaler.
++func (v StringSliceCSVMulti) MarshalYAML() (interface{}, error) {
++	return v.String(), nil
++}
+diff --git a/flagext/stringslicecsvmulti_test.go b/flagext/stringslicecsvmulti_test.go
+new file mode 100644
+index 0000000..2c2028a
+--- /dev/null
++++ b/flagext/stringslicecsvmulti_test.go
+@@ -0,0 +1,54 @@
++package flagext
++
++import (
++	"flag"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	yaml "go.yaml.in/yaml/v3"
++	legacyyaml "gopkg.in/yaml.v3"
++)
++
++func TestStringSliceCSVMultiFlags(t *testing.T) {
++	var addresses StringSliceCSVMulti
++	flags := flag.NewFlagSet("memberlist", flag.ContinueOnError)
++	flags.Var(&addresses, "join", "")
++	assert.NoError(t, flags.Parse([]string{"-join=a,b", "-join=", "-join", "c", "-join=d,, e,"}))
++	assert.Equal(t, StringSliceCSVMulti{"a", "b", "c", "d", "", " e", ""}, addresses)
++	assert.Equal(t, "a,b,c,d,, e,", addresses.String())
++}
++
++func TestStringSliceCSVMultiYAML(t *testing.T) {
++	for _, codec := range []struct {
++		name      string
++		marshal   func(interface{}) ([]byte, error)
++		unmarshal func([]byte, interface{}) error
++	}{
++		{"go.yaml.in", yaml.Marshal, yaml.Unmarshal},
++		{"gopkg.in", legacyyaml.Marshal, legacyyaml.Unmarshal},
++	} {
++		t.Run(codec.name, func(t *testing.T) {
++			var cfg struct {
++				Join StringSliceCSVMulti `yaml:"join"`
++			}
++			cfg.Join = StringSliceCSVMulti{"old"}
++			assert.NoError(t, codec.unmarshal([]byte("join: a,b"), &cfg))
++			assert.Equal(t, StringSliceCSVMulti{"a", "b"}, cfg.Join)
++
++			assert.NoError(t, codec.unmarshal([]byte(`join: ["c,d", e]`), &cfg))
++			assert.Equal(t, StringSliceCSVMulti{"c,d", "e"}, cfg.Join)
++			data, err := codec.marshal(cfg)
++			assert.NoError(t, err)
++			assert.Equal(t, "join: c,d,e\n", string(data))
++
++			assert.Error(t, codec.unmarshal([]byte("join: [x, {bad: value}]"), &cfg))
++			assert.Equal(t, StringSliceCSVMulti{"c,d", "e"}, cfg.Join)
++
++			assert.NoError(t, codec.unmarshal([]byte(`join: ""`), &cfg))
++			assert.Nil(t, cfg.Join)
++			data, err = codec.marshal(cfg)
++			assert.NoError(t, err)
++			assert.Equal(t, "join: \"\"\n", string(data))
++		})
++	}
++}

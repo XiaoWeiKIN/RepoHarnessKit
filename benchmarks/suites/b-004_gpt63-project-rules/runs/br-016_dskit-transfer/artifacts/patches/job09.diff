@@ -1,0 +1,88 @@
+diff --git a/flagext/stringslicecsvmulti.go b/flagext/stringslicecsvmulti.go
+new file mode 100644
+index 0000000..dde87c5
+--- /dev/null
++++ b/flagext/stringslicecsvmulti.go
+@@ -0,0 +1,34 @@
++package flagext
++
++import "strings"
++
++// StringSliceCSVMulti collects comma-separated strings across repeated flags.
++type StringSliceCSVMulti []string
++
++// String implements flag.Value.
++func (v StringSliceCSVMulti) String() string {
++	return strings.Join(v, ",")
++}
++
++// Set appends the comma-separated values in order.
++func (v *StringSliceCSVMulti) Set(s string) error {
++	if s != "" {
++		*v = append(*v, strings.Split(s, ",")...)
++	}
++	return nil
++}
++
++// UnmarshalYAML accepts a list of addresses or a comma-separated string.
++// Like a plain []string, StringSliceCSVMulti marshals as a YAML sequence.
++func (v *StringSliceCSVMulti) UnmarshalYAML(unmarshal func(interface{}) error) error {
++	var addresses []string
++	if err := unmarshal(&addresses); err != nil {
++		var csv StringSliceCSV
++		if err := csv.UnmarshalYAML(unmarshal); err != nil {
++			return err
++		}
++		addresses = csv
++	}
++	*v = addresses
++	return nil
++}
+diff --git a/flagext/stringslicecsvmulti_test.go b/flagext/stringslicecsvmulti_test.go
+new file mode 100644
+index 0000000..d20075a
+--- /dev/null
++++ b/flagext/stringslicecsvmulti_test.go
+@@ -0,0 +1,42 @@
++package flagext
++
++import (
++	"flag"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
++)
++
++func TestStringSliceCSVMultiFlags(t *testing.T) {
++	var addresses StringSliceCSVMulti
++	flags := flag.NewFlagSet("memberlist", flag.ContinueOnError)
++	flags.Var(&addresses, "memberlist.join", "")
++
++	require.NoError(t, flags.Parse([]string{
++		"-memberlist.join=a:7946,b:7946",
++		"-memberlist.join", "c:7946",
++		"-memberlist.join=b:7946,[::1]:7946",
++	}))
++	require.Equal(t, StringSliceCSVMulti{"a:7946", "b:7946", "c:7946", "b:7946", "[::1]:7946"}, addresses)
++	require.Equal(t, "a:7946,b:7946,c:7946,b:7946,[::1]:7946", addresses.String())
++}
++
++func TestStringSliceCSVMultiInvalidYAML(t *testing.T) {
++	addresses := StringSliceCSVMulti{"original"}
++	err := yaml.Unmarshal([]byte("address: invalid\n"), &addresses)
++	require.Error(t, err)
++	require.Equal(t, StringSliceCSVMulti{"original"}, addresses)
++}
++
++func TestStringSliceCSVMultiYAML(t *testing.T) {
++	for _, input := range []string{"[a:7946, b:7946]", "a:7946,b:7946"} {
++		var addresses StringSliceCSVMulti
++		require.NoError(t, yaml.Unmarshal([]byte(input), &addresses))
++		require.Equal(t, StringSliceCSVMulti{"a:7946", "b:7946"}, addresses)
++
++		data, err := yaml.Marshal(addresses)
++		require.NoError(t, err)
++		require.YAMLEq(t, "[a:7946, b:7946]", string(data))
++	}
++}

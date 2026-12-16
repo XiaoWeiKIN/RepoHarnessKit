@@ -1,0 +1,41 @@
+{
+  "id": "job05",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "0ca026bcd542dc6293ba5aee184afb89c53e815b3b9166b9a74c05f1fc7a867f"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "b6cc0c538dd7cf878271f7466593d0ad74dc840590cd85c13e763669e3a751b8"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "fd7bb93f0b20109b74e172752cb8552038fb419325af94a3b9c4175abd05d63f"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "0913d564f81943b59a5128d61217ec908d3599c98f7a9b779762437189c7069a"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

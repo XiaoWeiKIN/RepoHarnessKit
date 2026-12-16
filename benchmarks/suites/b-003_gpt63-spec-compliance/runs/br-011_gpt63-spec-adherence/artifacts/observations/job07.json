@@ -1,0 +1,111 @@
+{
+  "id": "job07",
+  "task": "reserve",
+  "version": 1,
+  "arm": "H",
+  "tree": "753299f1a3c22fab6372a47c74bf7c181892c62e",
+  "code": 0,
+  "setup_s": 0.0021417499519884586,
+  "elapsed": 61.489,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 65461,
+    "cached_input_tokens": 59907,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2100,
+    "reasoning_output_tokens": 110
+  },
+  "events_sha256": "974a9c75511657d7495b4064c216e641104091ced98a4c27b6f12b603cfbed2e",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "7e555b790d57736aafd72c8d844e08a6402954b8467aae04fb6fd0c32352f7e5"
+  },
+  "patch_sha256": "bfcedfe0a7bf8b75492e7cfffb7cf44cb56d3e6ce280ae427c18a387405ec4e1",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.376s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrder": "fail",
+        "TestReserveRejectsBatch": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:35: calls [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 48}], error <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrder": "pass",
+        "TestReserveRejectsBatch": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:58: for  got calls [{ 0}], error invalid request: body must be a nonempty JSON array of objects"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

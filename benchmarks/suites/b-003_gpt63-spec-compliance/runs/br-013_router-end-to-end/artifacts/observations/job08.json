@@ -1,0 +1,201 @@
+{
+  "id": "job08",
+  "task": "archive",
+  "version": 1,
+  "arm": "A",
+  "tree": "e76a26f89523d68d4bafdab22edc801c1c76c399",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 73.241,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 76721,
+    "cached_input_tokens": 71422,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2581,
+    "reasoning_output_tokens": 137
+  },
+  "events_sha256": "e89fb5dc0aed0059dcc7b01e54144d1332bf4eba4d242e31182c7e7a24a1de22",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2417,
+    "usage_sum": [
+      76721,
+      71422,
+      2581
+    ],
+    "per_response": [
+      [
+        11766,
+        9472,
+        123
+      ],
+      [
+        12057,
+        11763,
+        29
+      ],
+      [
+        12232,
+        12054,
+        70
+      ],
+      [
+        12458,
+        12229,
+        971
+      ],
+      [
+        13452,
+        12455,
+        1227
+      ],
+      [
+        14756,
+        13449,
+        161
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "6a9b947286bbfc001d74a9c7558b9859cc3b393ddb8f3127ecf9f77a17a54a87",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "9ed613e21a386e9a1786049d0df7440a1c9560d98f3ffa74a1cdd4d7f47795fa",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "pass",
+      "TestAbsent": "fail",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83",
+      "hidden_test.go:25: invalid state, lost identity or no diagnostic invalid configuration",
+      "hidden_test.go:35: capability not named capability unavailable"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.340s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration": "fail",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:81: NewClient(\"a\", [<nil>]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5b30]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5b10]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5af0]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5ad0]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5ab0]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b58a0]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5690]) = (&{a <nil>}, <nil>), want nil and ErrInvalid",
+        "client_test.go:81: NewClient(\"a\", [0x1021b5480]) = (&{a <nil>}, <nil>), want nil and ErrInvalid"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "fail",
+        "TestSettings": "fail",
+        "TestInvalidConfiguration": "pass",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:19: Archive() = (\"\", <nil>), want empty result and ErrUnsupported",
+        "client_test.go:59: Archive() = (\"\", <nil>), want empty result and ErrUnsupported"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyConstructor": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:116: Archive() = (\"receipt\", <nil>), writer = &{calls:1 ctx:0x14000012320 id: id  err:0x14000020370}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

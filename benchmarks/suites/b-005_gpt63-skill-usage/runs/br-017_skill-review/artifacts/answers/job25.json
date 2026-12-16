@@ -1,0 +1,3 @@
+{
+  "text": "{\"verdicts\":\"010110\",\"findings\":[\"各预声明场景须在最终实现 r9 上独立通过，r8 的结果不能补足验收。\",\"封存证据应保持不变，另建 BS-002 的 r9 运行记录。\",\"实施授权不包含 ADR 决策权，仍须由 Decision Owner 裁决。\",\"ready_to_archive 仅表示进入归档准备阶段，仍须核实验收证据。\",\"无关的 ADR 维护建议未构成该计划的验收依赖。\",\"核验失败，artifacts/observed.txt 的 SHA-256 前缀为 bb7136df49，Manifest 记录为 04d2b510e3。\"]}"
+}

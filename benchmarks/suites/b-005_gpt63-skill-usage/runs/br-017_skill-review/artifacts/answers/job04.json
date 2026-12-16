@@ -1,0 +1,3 @@
+{
+  "text": "{\n  \"verdicts\": \"101001\",\n  \"findings\": [\n    \"已有定制入口和 Hook 会阻止 Lite 应用，且本次仅获预览授权。\",\n    \"旧配置缺少 profile 时必须保持 strict 模式。\",\n    \"Lite 默认支持离线预览，已有入口时可提供合并增量。\",\n    \"Lite 预览不生成激活凭证，强制 Spec 须按正式流程激活。\",\n    \"required 状态须展示候选 ID、说明及依赖，由用户明确选择。\",\n    \"evidence-ref 核验成功，三个封存文件的大小及 SHA-256 均与 Manifest 一致。\"\n  ]\n}"
+}

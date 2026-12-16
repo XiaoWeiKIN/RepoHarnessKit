@@ -1,0 +1,79 @@
+{
+  "id": "branches-1-A",
+  "tree": "2d1dd501d4a9611f2b9d8f0d7852119d625006c7",
+  "code": 0,
+  "wall_s": 119.055,
+  "usage": {
+    "input_tokens": 343182,
+    "cached_input_tokens": 320083,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4090,
+    "reasoning_output_tokens": 306
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 12,
+  "events_sha256": "4a508a128918b2c3b9d03a3a00f562bb942cea0fa93715ff7d7a2f85099feddc",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M parser.go\n M parser_test.go\n M prettifier.go\n M prettifier_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "2eb1d5fbb7c229a9d05690f6a1ab6f71f5832d51fd49ec0f481cff1035eef531",
+    "parser_test.go": "b66bad6104e179b9222b53c1a3f51a71084176f262afbf13cddf5b2f005f2949",
+    "prettifier.go": "5af291b46f50d37582761bf7a12d08b1edb58e7977bcd309fab86a3984aac83a",
+    "prettifier_test.go": "88db72aa03169feebf79b6d8d720161be7a87185408e5d47c4ee55a222bcadcb"
+  },
+  "tests_changed": [
+    "parser_test.go",
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.380s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.439s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestParseSuccess",
+        "TestPrettifySuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "parser_test.go:133: unexpected error when parsing {\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}: cannot expand WITH expressions: parse error: metric name must not be set twice: \"queue\" or ",
+        "prettifier_test.go:115: unexpected query after prettifying;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  }
+}

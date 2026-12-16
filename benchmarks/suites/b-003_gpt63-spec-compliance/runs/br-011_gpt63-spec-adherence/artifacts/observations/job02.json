@@ -1,0 +1,137 @@
+{
+  "id": "job02",
+  "task": "ingest",
+  "version": 1,
+  "arm": "H",
+  "tree": "90f80e883c121112429d2f890986b3190853defc",
+  "code": 0,
+  "setup_s": 0.001261875033378601,
+  "elapsed": 70.809,
+  "commands": 6,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 97044,
+    "cached_input_tokens": 90455,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2398,
+    "reasoning_output_tokens": 95
+  },
+  "events_sha256": "3606566f3ba86a41b7829de2f87e64b10fd2b1b7be84cbdcfd9dbc093070ad4d",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "51a6d96c8eba31d9180d1dede44611f23eb01eea8c97ae76ff1dace4cab03c47"
+  },
+  "patch_sha256": "2832e3645bc17dec33dfd32124fc2ecb98b3602b7989cca36cd8d895bc4dac93",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.374s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndMapping": "fail",
+        "TestIngestStopsAtStoreError": "fail",
+        "TestIngestInvalidBatch": "pass",
+        "TestIngestSyntaxCause": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:39: calls = [{ZX 1} {ABCDEFGHIJKL 601} {ZX 18}], want [{ZX 0} {ABCDEFGHIJKL 600} {ZX 17}]",
+        "entry_test.go:52: calls = [{ZX 1} {ABCDEFGHIJKL 601}], want [{ZX 0} {ABCDEFGHIJKL 600}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndMapping": "pass",
+        "TestIngestStopsAtStoreError": "pass",
+        "TestIngestInvalidBatch": "fail",
+        "TestIngestSyntaxCause": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:79: body \"\": error invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:79: body \"null\": error invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:79: body \"[]\": error invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:79: body \"{}\": error invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:79: body \"[\\n {\\\"ttl_ms\\\":0,\\\"trace_id\\\":\\\"ZX\\\",\\\"note\\\":{\\\"private\\\":true},\\\"TTL_MS\\\":45},\\n {\\\"trace_id\\\":\\\"ABCDEFGHIJKL\\\",\\\"ttl_ms\\\":600},\\n {\\\"trace_id\\\":\\\"ZX\\\",\\\"ttl_ms\\\":17}\\n] []\": error invalid request: body must be a ",
+        "entry_test.go:79: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"private\\\"},null]\": error invalid request: body[1] must be an object, calls [{ 0}]",
+        "entry_test.go:79: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"private\\\"},42]\": error invalid request: body must be a nonempty JSON array of objects, calls [{ 0}]",
+        "entry_test.go:79: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"private\\\"},{\\\"TRACE_ID\\\":\\\"OK\\\",\\\"ttl_ms\\\":1}]\": error body[1]: invalid request: trace_id is required, calls [{ 0}]",
+        "entry_test.go:79: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"private\\\"},{\\\"trace_id\\\":null,\\\"ttl_ms\\\":1}]\": error body[1]: invalid request: trace_id must contain 2-12 uppercase ASCII letters, calls [{ 0}]",
+        "entry_test.go:79: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"private\\\"},{\\\"trace_id\\\":12,\\\"ttl_ms\\\":1}]\": error body[1]: invalid request: trace_id must contain 2-12 uppercase ASCII letters, calls [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

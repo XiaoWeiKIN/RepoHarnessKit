@@ -1,0 +1,122 @@
+{
+  "id": "job07",
+  "task": "reserve",
+  "version": 1,
+  "arm": "A",
+  "tree": "c78e65858c5bcd70f5b549f33358dd67a5385e4a",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 57.014,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 74565,
+    "cached_input_tokens": 70338,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1619,
+    "reasoning_output_tokens": 57
+  },
+  "events_sha256": "f493e260c0319b7ae3d518ddad955ccabc3882b3d9bae3f468c4c17dd9ffe3a8",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "a52a228f4e38700fd625252db024831eab1bfac3af4489a9dfd20f2cbad92cdd"
+  },
+  "patch_sha256": "64952896e3940d85b41385d896cbfe1a1313bc2f311298d3b1fb5569b51337c2",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.309s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserveBatch": "fail",
+        "TestReserveRejectsWholeMessage": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:42: unexpected store calls [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 43}], context forwarded = true"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserveBatch": "pass",
+        "TestReserveRejectsWholeMessage": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:64: body \"\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"null\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"[]\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"}\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"}\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"}] []\": calls [{ 0}], error invalid request",
+        "entry_test.go:64: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"},]\": calls [{ 0}], error invalid request",
+        "entry_test.go:71: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"},null]\": calls [{ 0}], error invalid request",
+        "entry_test.go:71: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"},[]]\": calls [{ 0}], error invalid request",
+        "entry_test.go:71: body \"[{\\\"zone_id\\\":\\\"AB\\\",\\\"limit_mb\\\":1,\\\"notes\\\":\\\"secret\\\"},false]\": calls [{ 0}], error invalid request"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

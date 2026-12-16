@@ -1,0 +1,53 @@
+{
+  "id": "job31",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestIncludeReleaseSpecialCases/policy",
+        "TestIncludeReleaseSpecialCases/missing_key",
+        "TestIncludeReleaseSpecialCases/all_valid",
+        "TestIncludeReleaseSpecialCases"
+      ],
+      "digest": "5bb15a45b97e4227bf4d21735f1f4f71b277b229de09c51b4f9488957fa5a243"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestIncludeReleaseSpecialCases/rollback",
+        "TestIncludeReleaseSpecialCases/policy",
+        "TestIncludeReleaseSpecialCases/missing_key",
+        "TestIncludeReleaseSpecialCases/all_valid",
+        "TestIncludeReleaseSpecialCases"
+      ],
+      "digest": "fc46e34c46083cc19081f07b3227cc9ed8acc11eb1a836c7b0396709486fd3b2"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestIncludeReleaseSpecialCases/missing_key",
+        "TestIncludeReleaseSpecialCases/invalid_rollback",
+        "TestIncludeReleaseSpecialCases/invalid_policy",
+        "TestIncludeReleaseSpecialCases/invalid_key",
+        "TestIncludeReleaseSpecialCases"
+      ],
+      "digest": "b059af5a44d2e0d3537c4e449e30dca8c2a93cf039982364661fb5e129dc531d"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestIncludeReleaseSpecialCases/policy",
+        "TestIncludeReleaseSpecialCases/missing_key",
+        "TestIncludeReleaseSpecialCases/all_valid",
+        "TestIncludeReleaseSpecialCases"
+      ],
+      "digest": "95440bec83d0c44df46955f5454cd1f3a91e4257bf7b7dd098876cc38ff51865"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

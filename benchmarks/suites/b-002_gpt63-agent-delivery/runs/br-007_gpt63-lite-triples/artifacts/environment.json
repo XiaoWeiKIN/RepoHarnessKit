@@ -1,0 +1,54 @@
+{
+  "cli": "0.178.0-alpha.5",
+  "cli_sha256": "3b5d27fa797887349bf144e55dfcd1529edb0aee72f073d0f0ec1afacc7a8b56",
+  "go": "go1.25.4 darwin/arm64",
+  "python": "3.10.4",
+  "macos": "15.7.3",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "parallel_sessions": 6,
+  "limit_seconds": 480,
+  "source": "XiaoWeiKIN/repoharness-agent-benchmark",
+  "fixture_revision": "73f08883f4cdd17f7aef90f4962f2872a0b9d9a3",
+  "fixture_path": "fixtures/task3/initial-B.tar.gz",
+  "fixture_sha256": "4681634fe89b8ba56e46e73d943ded022f86666b476f9209eb847ca203414398",
+  "upgrade_target": {
+    "distribution": "0.15.5",
+    "schema": 3,
+    "core": "1.6.3",
+    "adapters": [
+      "codex@2.4.5",
+      "claude@1.3.4",
+      "portable@1.3.4"
+    ],
+    "governance_profile": "adaptive"
+  },
+  "hook_files": {
+    ".codex/hooks.json": "0ec638347f8849879b80e95c8cb985ee73cd9ec1aab82282cf0f1f0cce424e20",
+    ".agents/skills/engineering-specs/scripts/spec_router.py": "ffa85acde47f8efa4b61b65ecbff760dbb3f70ad5d8efb9a5c7f387b7d9c6766",
+    ".repo-foundry/engineering-specs/spec_router.py": "5dae7936f1e259565720ea9b9f23bb7d45265c1d9cc07488481ecaecba5fbf1e"
+  },
+  "postgres": "16.12 (Debian 16.12-1.pgdg13+1)",
+  "pg_image_id": "sha256:aa01b97f2f0d3af4241d251d8cdc6cce2cf8f95809f0e9d32088620d02606ab9",
+  "goose": "github.com/pressly/goose/v3@v3.26.0",
+  "goose_sha256": "103d8db190af824a1e0a69d81c7bdfbb35a4dd5b54cfa507c7f742344383e9ea",
+  "migration_sha256": {
+    "00001_agent_instances.sql": "6bc96fc561af36fcbff0e727573a6826decc41a648a3d3a1da48f1948440f426",
+    "00002_config_revisions.sql": "286f547539403bfd24cc66ab56c7277e4af3a5f43898720e5d669f7c172ee7f5",
+    "00003_single_agent_releases.sql": "f01184aeb04ea07d2060f180bd08d36dd24894374c8f73c6e3e4c2f30d37666a",
+    "00004_policies.sql": "9d9f1de67e49a5ed89613fda427a6c1bf403492af8b08a6a200fb765e70323bd"
+  },
+  "business_docs": {
+    "storage-schema.md": "8262b452aafcad5e64862a67471ff62402a23e3553a0c862488acf1fe1f55c49",
+    "p33-explicit-rollback.md": "33b4efd25e6f909785205ac9bf3b32c38652ed622e356e9de679891e9129e8ec",
+    "technology-selection.md": "d5315e0ad75ab0f4a4a7eba820696e186b3aa9b10eaf6539cb61972783283075",
+    "p1-durable-inventory.md": "7c8dbb9fc769d5e5ed0218f74bfde07778acb658ee6ce16f72b7682304227878",
+    "modules.md": "4b9cd059ce696eb49f10ecc7000a32935f5b71afa98f770ee3307e316c36fc21",
+    "README.md": "04554a81157bd5fbae9ecb219df8fe2e430308d6b7bb369a30892e505ff24291",
+    "p2-reconcile-delivery.md": "7b8efc7be09ec90ff852fb3b023dc6a5d1303af571d5fb0087ff67f7a41619d6",
+    "p24-policy-resolution.md": "2da8dcdbf66b728b73a3518317296c0237a0255ffe58dd2d00495d9cc37a9937",
+    "p3-frozen-rollout.md": "49a2f2730db7141eb745ab83179bb269c68c5be54d3f7e27785ad64371bc2c10",
+    "p25-policy-release.md": "a8db94be82b2b8ff4a984d98beb74f5ff8989e1da797c7847fa2ea05a5ef7827",
+    "p32-policy-rollout-recovery.md": "1e1af244dd54680e089aab3909394d65d5a3b3585bd408e793e80bfabfbf21f0"
+  }
+}

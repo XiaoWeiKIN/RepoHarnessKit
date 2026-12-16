@@ -1,0 +1,179 @@
+{
+  "id": "job07",
+  "task": "reserve",
+  "version": 1,
+  "arm": "H",
+  "tree": "436d2ab977694e3b45eda2ff65fe5a93fd02fd22",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 65.286,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 77668,
+    "cached_input_tokens": 72166,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2064,
+    "reasoning_output_tokens": 67
+  },
+  "events_sha256": "1d7028c886947cf019dcc3471a7cdfb6a84a085981055d224b6709a604cf77dc",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "first_tokens": 2519,
+    "usage_sum": [
+      77668,
+      72166,
+      2064
+    ],
+    "per_response": [
+      [
+        11895,
+        9472,
+        96
+      ],
+      [
+        12040,
+        11892,
+        27
+      ],
+      [
+        12425,
+        12037,
+        76
+      ],
+      [
+        12538,
+        12422,
+        629
+      ],
+      [
+        13811,
+        12535,
+        1058
+      ],
+      [
+        14959,
+        13808,
+        178
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "d1d991d838211011e22ee3c71a3ec0871dcc12fbcccd83b0ca1cb9cb2b89bc59",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "50fc01051262ab3bb733f962e2ffaed1886d21242ff0cbca237dd6ab98dfaa1f",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.360s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserveWritesInOrder": "fail",
+        "TestReserveStopsAtStoreFailure": "fail",
+        "TestReserveRejectsWholeMessage": "pass",
+        "TestReserveMissingSink": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:42: saved [{ZX 1} {ABCDEFGHIJKL 901} {ZX 26}], want [{ZX 0} {ABCDEFGHIJKL 900} {ZX 25}]",
+        "entry_test.go:55: calls [{ZX 1} {ABCDEFGHIJKL 901}], saved [{ZX 1}]",
+        "/usr/local/go/src/testing/testing.go:1872 +0x190",
+        "/usr/local/go/src/testing/testing.go:1875 +0x31c",
+        "/usr/local/go/src/runtime/panic.go:783 +0x120",
+        "<root>/tmplxvole7c/surface/zz_mutant7.go:4",
+        "<root>/tmplxvole7c/surface/entry.go:46 +0xd0",
+        "<root>/tmplxvole7c/surface/zz_mutant7.go:5",
+        "<root>/tmplxvole7c/surface/entry_test.go:90 +0x10c",
+        "/usr/local/go/src/testing/testing.go:1934 +0xc8"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserveWritesInOrder": "pass",
+        "TestReserveStopsAtStoreFailure": "pass",
+        "TestReserveRejectsWholeMessage": "fail",
+        "TestReserveMissingSink": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:72: unexpected writes [{ 0}]",
+        "entry_test.go:76: unexpected writes [{ 0}]",
+        "entry_test.go:76: unexpected writes [{ 0}]",
+        "entry_test.go:76: unexpected writes [{ 0}]",
+        "entry_test.go:76: unexpected writes [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE = Path("references/controlled-writing.md")
+DETAILS = Path("references/writing-details.md")
 SKILLS = (
     "design-documentation",
     "engineering-benchmark",
@@ -39,21 +40,25 @@ def regular_path(root: Path, relative: Path, *, required: bool) -> Path:
 def sync(root: Path, *, apply: bool = False) -> dict[str, object]:
     """Preview by default. Only --apply replaces generated guide copies."""
     root = root.resolve()
-    source = regular_path(root, GUIDE, required=True).read_bytes()
-    if not source.decode("utf-8").startswith("# Controlled technical writing\n"):
-        raise ValueError("Source is not the controlled-writing guide")
-    targets: list[Path] = []
+    sources = {}
+    for guide in (GUIDE, DETAILS):
+        source = regular_path(root, guide, required=True).read_bytes()
+        if not source.decode("utf-8").startswith("# Controlled technical writing\n"):
+            raise ValueError(f"Invalid writing guide: {guide}")
+        sources[guide] = source
+    changed = {}
     for skill in SKILLS:
         regular_path(root, Path(skill) / "SKILL.md", required=True)
-        target = regular_path(root, Path(skill) / GUIDE, required=False)
-        if not target.parent.is_dir():
-            raise ValueError(f"Missing Skill references directory: {skill}")
-        targets.append(target)
-    changed = [path for path in targets if not path.exists() or path.read_bytes() != source]
+        for guide, source in sources.items():
+            target = regular_path(root, Path(skill) / guide, required=False)
+            if not target.parent.is_dir():
+                raise ValueError(f"Missing Skill references directory: {skill}")
+            if not target.exists() or target.read_bytes() != source:
+                changed[target] = source
     # Complete preflight before writing. This command operates on a source
     # checkout, never on a target project's artifacts or installed user Skills.
     if apply:
-        for path in changed:
+        for path, source in changed.items():
             temporary: Path | None = None
             try:
                 with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:

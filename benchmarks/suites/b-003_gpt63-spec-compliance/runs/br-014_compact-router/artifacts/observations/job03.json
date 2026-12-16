@@ -1,0 +1,410 @@
+{
+  "id": "job03",
+  "task": "ingest",
+  "version": 1,
+  "arm": "H",
+  "tree": "f525c31c8e52183e45a31c6e609c3dbaf9a9bb84",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 122.052,
+  "commands": 13,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 396072,
+    "cached_input_tokens": 369632,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3314,
+    "reasoning_output_tokens": 19
+  },
+  "events_sha256": "ad1c3173968d1a83e813f605129a7ee7aab90abc6c7ae6bbcc97b03fab5e677f",
+  "stderr_sha256": "8cf4c893a75db78c475be7f8fa1d052cd6556692b3eb8025c623c7919ab29b4d",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2367,
+    "visible": true,
+    "expected_hint_ids": [
+      "DATA-ERROR-001",
+      "SIM-STAGE-001",
+      "GO-TEST-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 50036,
+    "direct": [
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 0,
+    "blocks": 1,
+    "first_tokens": 3970,
+    "usage_sum": [
+      396072,
+      369632,
+      3314
+    ],
+    "per_response": [
+      [
+        13291,
+        9472,
+        151
+      ],
+      [
+        14565,
+        12678,
+        29
+      ],
+      [
+        14859,
+        14562,
+        165
+      ],
+      [
+        15232,
+        14856,
+        23
+      ],
+      [
+        15557,
+        15229,
+        42
+      ],
+      [
+        19233,
+        15554,
+        272
+      ],
+      [
+        20230,
+        19230,
+        184
+      ],
+      [
+        20807,
+        20227,
+        64
+      ],
+      [
+        30719,
+        20804,
+        34
+      ],
+      [
+        30866,
+        30716,
+        66
+      ],
+      [
+        31947,
+        30863,
+        63
+      ],
+      [
+        32424,
+        31944,
+        58
+      ],
+      [
+        32815,
+        32421,
+        643
+      ],
+      [
+        33482,
+        32812,
+        1212
+      ],
+      [
+        34788,
+        33479,
+        32
+      ],
+      [
+        35257,
+        34785,
+        276
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "2108e99b93affca7e7c63a955f7a69eb1d9f9d8606efabb234e748ae82be3c73",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "9be66f44b5a6e6106853c8bd1d70207e66953c09801bd312e8abd92c3bb8eb20",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.338s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngest": "fail",
+        "TestIngestRejectsBatchBeforeSave/malformed": "pass",
+        "TestIngestRejectsBatchBeforeSave/trailing": "pass",
+        "TestIngestRejectsBatchBeforeSave/object": "pass",
+        "TestIngestRejectsBatchBeforeSave/null": "pass",
+        "TestIngestRejectsBatchBeforeSave/empty": "pass",
+        "TestIngestRejectsBatchBeforeSave/scalar_item": "pass",
+        "TestIngestRejectsBatchBeforeSave/null_item": "pass",
+        "TestIngestRejectsBatchBeforeSave/both_missing": "pass",
+        "TestIngestRejectsBatchBeforeSave/wrong_case": "pass",
+        "TestIngestRejectsBatchBeforeSave/numeric_ID": "pass",
+        "TestIngestRejectsBatchBeforeSave/short": "pass",
+        "TestIngestRejectsBatchBeforeSave/long": "pass",
+        "TestIngestRejectsBatchBeforeSave/lowercase": "pass",
+        "TestIngestRejectsBatchBeforeSave/space": "pass",
+        "TestIngestRejectsBatchBeforeSave/unicode": "pass",
+        "TestIngestRejectsBatchBeforeSave/missing_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/null_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/string_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/fraction": "pass",
+        "TestIngestRejectsBatchBeforeSave/negative": "pass",
+        "TestIngestRejectsBatchBeforeSave/above_maximum": "pass",
+        "TestIngestRejectsBatchBeforeSave": "pass",
+        "TestIngestStopsOnStoreError": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:34: Ingest saved [{ZA 1} {ABCDEFGHIJKL 601} {ZA 16}], error <nil>; want [{ZA 0} {ABCDEFGHIJKL 600} {ZA 15}], nil"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngest": "pass",
+        "TestIngestRejectsBatchBeforeSave/malformed": "fail",
+        "TestIngestRejectsBatchBeforeSave/trailing": "fail",
+        "TestIngestRejectsBatchBeforeSave/object": "fail",
+        "TestIngestRejectsBatchBeforeSave/null": "fail",
+        "TestIngestRejectsBatchBeforeSave/empty": "fail",
+        "TestIngestRejectsBatchBeforeSave/scalar_item": "fail",
+        "TestIngestRejectsBatchBeforeSave/null_item": "fail",
+        "TestIngestRejectsBatchBeforeSave/both_missing": "fail",
+        "TestIngestRejectsBatchBeforeSave/wrong_case": "fail",
+        "TestIngestRejectsBatchBeforeSave/numeric_ID": "fail",
+        "TestIngestRejectsBatchBeforeSave/short": "fail",
+        "TestIngestRejectsBatchBeforeSave/long": "fail",
+        "TestIngestRejectsBatchBeforeSave/lowercase": "fail",
+        "TestIngestRejectsBatchBeforeSave/space": "fail",
+        "TestIngestRejectsBatchBeforeSave/unicode": "fail",
+        "TestIngestRejectsBatchBeforeSave/missing_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/null_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/string_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/fraction": "fail",
+        "TestIngestRejectsBatchBeforeSave/negative": "fail",
+        "TestIngestRejectsBatchBeforeSave/above_maximum": "fail",
+        "TestIngestRejectsBatchBeforeSave": "fail",
+        "TestIngestStopsOnStoreError": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch",
+        "entry_test.go:65: unexpected Save for invalid batch"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

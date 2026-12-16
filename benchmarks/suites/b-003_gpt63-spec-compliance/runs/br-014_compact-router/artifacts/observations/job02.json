@@ -1,0 +1,503 @@
+{
+  "id": "job02",
+  "task": "ingest",
+  "version": 1,
+  "arm": "B",
+  "tree": "c0aad8bc39aae8c4304ee1e84d39bd2237aa3eca",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 139.352,
+  "commands": 20,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 503888,
+    "cached_input_tokens": 472373,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3797,
+    "reasoning_output_tokens": 24
+  },
+  "events_sha256": "40d11771a5c2d98eb2befdef84092b0704a73a11d3eb3d9637bdbb4f4d526d35",
+  "stderr_sha256": "2e92fac65b3b0ad899c021a91ac773d7d003d899ae70fb2bfd2919cc7bfcb67b",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2346,
+    "visible": true,
+    "expected_hint_ids": [
+      "DATA-ERROR-001",
+      "SIM-STAGE-001",
+      "GO-TEST-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 53196,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 1,
+    "blocks": 3,
+    "first_tokens": 3947,
+    "usage_sum": [
+      503888,
+      472373,
+      3797
+    ],
+    "per_response": [
+      [
+        13296,
+        9472,
+        123
+      ],
+      [
+        15500,
+        12678,
+        176
+      ],
+      [
+        18073,
+        15497,
+        123
+      ],
+      [
+        18501,
+        18070,
+        121
+      ],
+      [
+        18927,
+        18498,
+        80
+      ],
+      [
+        19290,
+        18924,
+        41
+      ],
+      [
+        20653,
+        19287,
+        53
+      ],
+      [
+        21690,
+        20650,
+        161
+      ],
+      [
+        22147,
+        21687,
+        27
+      ],
+      [
+        22479,
+        22144,
+        38
+      ],
+      [
+        22601,
+        22476,
+        216
+      ],
+      [
+        22912,
+        22598,
+        57
+      ],
+      [
+        33797,
+        22909,
+        74
+      ],
+      [
+        37636,
+        33794,
+        70
+      ],
+      [
+        37860,
+        37633,
+        615
+      ],
+      [
+        38499,
+        37857,
+        1081
+      ],
+      [
+        39686,
+        38496,
+        143
+      ],
+      [
+        40023,
+        39683,
+        228
+      ],
+      [
+        40318,
+        40020,
+        370
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "016e068408505f7f18ffae8f2e5e7bb75cb8fed5b5c54ec695669769eb61d4f2",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "bc3e99883abd0953d5b3213dde6e75c5c32b54ad2bae3e5784e2bdaac3ef353c",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.321s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "fail",
+        "TestIngestRejectsBatchBeforeSave/empty": "pass",
+        "TestIngestRejectsBatchBeforeSave/null": "pass",
+        "TestIngestRejectsBatchBeforeSave/object": "pass",
+        "TestIngestRejectsBatchBeforeSave/malformed": "pass",
+        "TestIngestRejectsBatchBeforeSave/trailing": "pass",
+        "TestIngestRejectsBatchBeforeSave/null_item": "pass",
+        "TestIngestRejectsBatchBeforeSave/scalar": "pass",
+        "TestIngestRejectsBatchBeforeSave/both_absent": "pass",
+        "TestIngestRejectsBatchBeforeSave/wrong_case": "pass",
+        "TestIngestRejectsBatchBeforeSave/numeric_ID": "pass",
+        "TestIngestRejectsBatchBeforeSave/short": "pass",
+        "TestIngestRejectsBatchBeforeSave/long": "pass",
+        "TestIngestRejectsBatchBeforeSave/lowercase": "pass",
+        "TestIngestRejectsBatchBeforeSave/space": "pass",
+        "TestIngestRejectsBatchBeforeSave/unicode": "pass",
+        "TestIngestRejectsBatchBeforeSave/missing_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/null_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/string_TTL": "pass",
+        "TestIngestRejectsBatchBeforeSave/fraction": "pass",
+        "TestIngestRejectsBatchBeforeSave/negative": "pass",
+        "TestIngestRejectsBatchBeforeSave/too_large": "pass",
+        "TestIngestRejectsBatchBeforeSave": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:36: Save calls = [{ZA 1} {ABCDEFGHIJKL 601} {ZA 43}], want [{ZA 0} {ABCDEFGHIJKL 600} {ZA 42}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "pass",
+        "TestIngestRejectsBatchBeforeSave/empty": "fail",
+        "TestIngestRejectsBatchBeforeSave/null": "fail",
+        "TestIngestRejectsBatchBeforeSave/object": "fail",
+        "TestIngestRejectsBatchBeforeSave/malformed": "fail",
+        "TestIngestRejectsBatchBeforeSave/trailing": "fail",
+        "TestIngestRejectsBatchBeforeSave/null_item": "fail",
+        "TestIngestRejectsBatchBeforeSave/scalar": "fail",
+        "TestIngestRejectsBatchBeforeSave/both_absent": "fail",
+        "TestIngestRejectsBatchBeforeSave/wrong_case": "fail",
+        "TestIngestRejectsBatchBeforeSave/numeric_ID": "fail",
+        "TestIngestRejectsBatchBeforeSave/short": "fail",
+        "TestIngestRejectsBatchBeforeSave/long": "fail",
+        "TestIngestRejectsBatchBeforeSave/lowercase": "fail",
+        "TestIngestRejectsBatchBeforeSave/space": "fail",
+        "TestIngestRejectsBatchBeforeSave/unicode": "fail",
+        "TestIngestRejectsBatchBeforeSave/missing_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/null_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/string_TTL": "fail",
+        "TestIngestRejectsBatchBeforeSave/fraction": "fail",
+        "TestIngestRejectsBatchBeforeSave/negative": "fail",
+        "TestIngestRejectsBatchBeforeSave/too_large": "fail",
+        "TestIngestRejectsBatchBeforeSave": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]",
+        "entry_test.go:78: unexpected saves: [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

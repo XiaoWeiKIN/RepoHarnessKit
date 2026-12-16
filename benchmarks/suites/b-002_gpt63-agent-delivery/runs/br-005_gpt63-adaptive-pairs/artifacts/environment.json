@@ -1,0 +1,31 @@
+{
+  "cli": "0.178.0-alpha.5",
+  "cli_sha256": "3b5d27fa797887349bf144e55dfcd1529edb0aee72f073d0f0ec1afacc7a8b56",
+  "go": "go1.25.4 darwin/arm64",
+  "python": "3.10.4",
+  "macos": "15.7.3",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "parallel_sessions": 4,
+  "limit_seconds": 300,
+  "source": "XiaoWeiKIN/repoharness-agent-benchmark",
+  "fixture_revision": "73f08883f4cdd17f7aef90f4962f2872a0b9d9a3",
+  "fixture_path": "fixtures/task3/initial-B.tar.gz",
+  "fixture_sha256": "4681634fe89b8ba56e46e73d943ded022f86666b476f9209eb847ca203414398",
+  "upgrade_target": {
+    "distribution": "0.15.5",
+    "schema": 3,
+    "core": "1.6.3",
+    "adapters": [
+      "codex@2.4.5",
+      "claude@1.3.4",
+      "portable@1.3.4"
+    ],
+    "governance_profile": "adaptive"
+  },
+  "hook_files": {
+    ".codex/hooks.json": "0ec638347f8849879b80e95c8cb985ee73cd9ec1aab82282cf0f1f0cce424e20",
+    ".agents/skills/engineering-specs/scripts/spec_router.py": "ffa85acde47f8efa4b61b65ecbff760dbb3f70ad5d8efb9a5c7f387b7d9c6766",
+    ".repo-foundry/engineering-specs/spec_router.py": "5dae7936f1e259565720ea9b9f23bb7d45265c1d9cc07488481ecaecba5fbf1e"
+  }
+}

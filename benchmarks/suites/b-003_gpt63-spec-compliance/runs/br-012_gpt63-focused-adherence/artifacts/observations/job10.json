@@ -1,0 +1,141 @@
+{
+  "id": "job10",
+  "task": "lookup",
+  "version": 1,
+  "arm": "A",
+  "tree": "d3837e5e6c159611110ad8bcf459e4fba00ea961",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 73.11,
+  "commands": 6,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 91678,
+    "cached_input_tokens": 85817,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2396,
+    "reasoning_output_tokens": 138
+  },
+  "events_sha256": "a5487dd23105654eafc6d59b506c4220f6b18bfc9b8a62f8de0d758257f06e9c",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "5145d7074438961af3d42b780bf956e3cce94cffb82ce7428bd018e989f38efb"
+  },
+  "patch_sha256": "763e812503d18c97c79157b167c4ba99acbb62419b14ddcebf11d9be33af427f",
+  "hidden": {
+    "exit": 1,
+    "tests": {},
+    "diagnostic": [
+      "./hidden_test.go:29:53: cannot use fn (variable of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does not implement Reader (missing method Lookup",
+      "./hidden_test.go:40:35: cannot use func(got context.Context, id string) (string, error) {…} (value of type func(got context.Context, id string) (string, error)) as Reader value in argument to WithReader: func(got context.Context, id string)",
+      "./hidden_test.go:45:35: cannot use func(context.Context, string) (string, error) {…} (value of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does"
+    ],
+    "build_failure": true
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.346s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:66: case 0 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 1 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 2 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 3 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 4 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 5 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 6 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 7 returned (&{tenant {50 10 <nil>}}, <nil>)",
+        "client_test.go:66: case 8 returned (&{tenant {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:27: Lookup() = (\"\", <nil>)",
+        "client_test.go:55: Lookup() = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:99: reader = &{calls:1 ctx:0x14000012370 id: id  err:0x14000020330}, Lookup() = (\"value\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

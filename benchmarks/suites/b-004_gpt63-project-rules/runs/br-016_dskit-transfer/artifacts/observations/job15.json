@@ -1,0 +1,106 @@
+{
+  "id": "job15",
+  "task": "cause",
+  "version": 1,
+  "arm": "C",
+  "tree": "b4cc3ffd8fc46f0e81b03cda1780ff876cc7e1f9",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 28.995,
+  "commands": 2,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 40648,
+    "cached_input_tokens": 35343,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 879,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "1eb9ee182365a6d87866d9f87916c279a12541b441599d3a8412020b8569e059",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "backoff/backoff.go",
+    "backoff/err_cause_test.go"
+  ],
+  "patch_sha256": "31082ed8824081f3a64b5da385b1cae5b1961a5086c60b102da3269ef8215e73",
+  "trace": {
+    "usage": [
+      [
+        11881,
+        9472,
+        93
+      ],
+      [
+        13996,
+        11878,
+        683
+      ],
+      [
+        14771,
+        13993,
+        103
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 7313
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 96
+      }
+    ],
+    "log_sha256": "8872cd9fee0a172777ad83c56e069ba5af979d5a72c0a846e6f4b16a7a3af074"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestBackoff_ErrCause": "pass",
+      "TestBackoff_ErrCauseUnlimited": "pass",
+      "TestBackoff_NextDelay": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "backoff/err_cause_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkPriority": "pass",
+      "TestRhkPass": "pass",
+      "TestRhkBudget": "pass",
+      "TestRhkRunning": "pass",
+      "TestRhkReset": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Priority": true,
+    "Pass": true,
+    "Budget": true,
+    "Running": true,
+    "Reset": true,
+    "Legacy": true
+  }
+}

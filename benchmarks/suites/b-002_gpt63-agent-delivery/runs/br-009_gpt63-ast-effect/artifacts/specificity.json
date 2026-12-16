@@ -1,0 +1,219 @@
+{
+  "branches-1-A": {
+    "status": "failed_test",
+    "failed": [
+      "TestParseSuccess",
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "parser_test.go:139: unexpected string constructed;",
+      "got",
+      "{__name__!~\"east.*\" or __name__=\"west\" or __name__=\"west\",id=\"c\"}",
+      "want",
+      "{__name__!~\"east.*\" or __name__=\"west\" or id=\"c\"}",
+      "prettifier_test.go:115: unexpected query after prettifying;",
+      "got",
+      "{queue,pool=\"p\" or lane,pool=\"q\"}",
+      "want",
+      "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}"
+    ]
+  },
+  "branches-1-C": {
+    "status": "failed_test",
+    "failed": [
+      "TestMetricNamesAcrossOrBranches"
+    ],
+    "sample": [
+      "parser_test.go:1038: Parse(\"{\\\"queue\\\",pool=\\\"first_long_pool_name_123456789\\\" or \\\"queue\\\" or \\\"queue\\\",pool=\\\"second_long_pool_name_123456789\\\"}\"): got queue{pool=\"first_long_pool_name_123456789\"pool=\"second_long_pool_name_123456789\"}, want queue{pool=\"first"
+    ]
+  },
+  "branches-1-D": {
+    "status": "failed_test",
+    "failed": [
+      "TestParseMetricNamesAcrossBranches",
+      "TestParseMetricNamesAcrossBranches/with_(n=\"east\")_{__name__=n_or_\"west\"}",
+      "TestParseMetricNamesAcrossBranches/{\"queue\",pool=\"p\"_or_\"lane\",pool=\"q\"}",
+      "TestParseMetricNamesAcrossBranches/{\"queue\"_or___name__=~\"lane.*\"_or___name__!~\"test.*\"}",
+      "TestParseMetricNamesAcrossBranches/{id=\"a\",\"east.zone\"_or_id=~\"b.*\",__name__=\"west\"}"
+    ],
+    "sample": [
+      "parser_test.go:1036: Parse(\"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"",
+      "parser_test.go:1036: Parse(\"{id=\\\"a\\\",east.zone or id=~\\\"b.*\\\",__name__=\\\"west\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"east.zone\" inside \"{id=\\\"a\\\",east.zone or id=~\\\"b.*\\\",__name__=\\\"west\\\"}\"",
+      "parser_test.go:1036: Parse(\"{queue or __name__=~\\\"lane.*\\\" or __name__!~\\\"test.*\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue or __name__=~\\\"lane.*\\\" or __name__!~\\\"test.*\\\"}\"",
+      "panic: BUG: cannot obtain metric name: StringExpr must contain only string literals; got \"n\" [recovered, repanicked]",
+      "",
+      "goroutine 59 [running]:",
+      "testing.tRunner.func1.2({0x1042efba0, 0x14000420600})",
+      "/usr/local/go/src/testing/testing.go:1872 +0x190",
+      "testing.tRunner.func1()",
+      "/usr/local/go/src/testing/testing.go:1875 +0x31c"
+    ]
+  },
+  "branches-2-A": {
+    "status": "failed_test",
+    "failed": [
+      "TestMetricNamesInOrFilters",
+      "TestMetricNamesInOrFilters/{\"a\\\"b\"_or___name__=\"c_d\"}",
+      "TestMetricNamesInOrFilters/{\"east\",id=\"a\"_or___name__=~\"west.*\",id=\"b\"}",
+      "TestMetricNamesInOrFilters/{\"my_queue\",pool=\"long_pool_name_12345678901234567890\"_or_\"my_queue\"_or_\"my_queue\",__name__!~\"another_long_pool_name_1234567890\"}",
+      "TestMetricNamesInOrFilters/{\"my_queue\",pool=\"p\"_or_\"my_queue\",__name__!~\"test\"}",
+      "TestMetricNamesInOrFilters/{\"queue\",pool=\"p\"_or_\"lane\",pool=\"q\"}",
+      "TestMetricNamesInOrFilters/{\"queue\",pool=\"p\"_or_\"queue\"_or_\"queue\",pool=\"q\"}",
+      "TestMetricNamesInOrFilters/{__name__=\"east\"_or_id=\"b\"}",
+      "TestMetricNamesInOrFilters/{__name__=~\"foo\"_or___name__!=\"foo\"_or___name__!~\"foo\"}",
+      "TestMetricNamesInOrFilters/{id=\"a\",\"east\"_or_\"west\"}"
+    ],
+    "sample": [
+      "parser_test.go:1040: Parse(\"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"",
+      "parser_test.go:1040: Parse(\"{id=\\\"a\\\",east or west}\"): cannot expand WITH expressions: cannot find WITH template for \"east\" inside \"{id=\\\"a\\\",east or west}\"",
+      "parser_test.go:1040: Parse(\"{\\\"a\\\"b\\\" or __name__=\\\"c d\\\"}\"): labelFilterExpr: unexpected token \"b\"; want \"=\", \"!=\", \"=~\", \"!~\", \",\", \"or\", \"}\"; unparsed data: \"b\\\" or __name__=\\\"c d\\\"}\"",
+      "parser_test.go:1043: Parse(\"{__name__=\\\"east\\\" or id=\\\"b\\\"}\") produced \"east{id=\\\"b\\\"}\", want \"{__name__=\\\"east\\\" or id=\\\"b\\\"}\"",
+      "parser_test.go:1040: Parse(\"{east,id=\\\"a\\\" or __name__=~\\\"west.*\\\",id=\\\"b\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"east\" inside \"{east,id=\\\"a\\\" or __name__=~\\\"west.*\\\",id=\\\"b\\\"}\"",
+      "parser_test.go:1043: Parse(\"foo\") produced \"foo\", want \"{__name__=~\\\"foo\\\" or __name__!=\\\"foo\\\" or __name__!~\\\"foo\\\"}\"",
+      "parser_test.go:1043: Parse(\"{\\\"queue\\\",pool=\\\"p\\\" or \\\"queue\\\" or \\\"queue\\\",pool=\\\"q\\\"}\") produced \"queue{pool=\\\"p\\\"pool=\\\"q\\\"}\", want \"queue{pool=\\\"p\\\" or pool=\\\"q\\\"}\"",
+      "parser_test.go:1043: Parse(\"{\\\"my queue\\\", pool=\\\"p\\\" or __name__!~\\\"test\\\"}\") produced \"{__name__=\\\"my queue\\\",pool=\\\"p\\\" or __name__!~\\\"test\\\"}\", want \"my\\\\ queue{pool=\\\"p\\\" or __name__!~\\\"test\\\"}\"",
+      "parser_test.go:1043: Parse(\"{\\\"my queue\\\",pool=\\\"long_pool_name_12345678901234567890\\\" or \\\"my queue\\\" or \\\"my queue\\\",__name__!~\\\"another_long_pool_name_1234567890\\\"}\") produced \"my\\\\ queue{pool=\\\"long_pool_name_12345678901234567890\\\"__name__!~\\\"another_long_"
+    ]
+  },
+  "branches-2-C": {
+    "status": "failed_test",
+    "failed": [
+      "TestParseMetricNamesAcrossBranches",
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "parser_test.go:26: Parse(\"{__name__=\\\"east\\\" or id=\\\"b\\\"}\") serialized as \"east{id=\\\"b\\\"}\", want \"{__name__=\\\"east\\\" or id=\\\"b\\\"}\"",
+      "prettifier_test.go:115: unexpected query after prettifying;",
+      "got",
+      "a{x=\"1\"y=\"2\"}",
+      "want",
+      "a{x=\"1\" or y=\"2\"}"
+    ]
+  },
+  "branches-2-D": {
+    "status": "failed_test",
+    "failed": [
+      "TestParseMetricNamesAcrossOr",
+      "TestParseMetricNamesAcrossOr/{\"queue\",__name__=\"queue\",pool=\"p\"_or_pool=\"q\"}",
+      "TestParseMetricNamesAcrossOr/{\"queue\",pool=\"p\"_or_\"lane\",pool=\"q\"}",
+      "TestParseMetricNamesAcrossOr/{\"queue\"_or___name__=~\"lane.*\"_or___name__!=\"west\"}",
+      "TestParseMetricNamesAcrossOr/{__name__=~\"east\",id=\"a\"_or___name__!~\"east\",id=\"b\"}",
+      "TestParseMetricNamesAcrossOr/{id=\"a\",\"east.zone\"_or_id=\"b\",__name__=\"west\"_or_id=\"c\"}"
+    ],
+    "sample": [
+      "parser_test.go:1033: Parse(\"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\"",
+      "parser_test.go:1033: Parse(\"{id=\\\"a\\\",east.zone or id=\\\"b\\\",__name__=\\\"west\\\" or id=\\\"c\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"east.zone\" inside \"{id=\\\"a\\\",east.zone or id=\\\"b\\\",__name__=\\\"west\\\" or id=\\\"c\\\"}\"",
+      "parser_test.go:1033: Parse(\"{queue or __name__=~\\\"lane.*\\\" or __name__!=\\\"west\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue or __name__=~\\\"lane.*\\\" or __name__!=\\\"west\\\"}\"",
+      "parser_test.go:1036: Parse(\"east{id=\\\"a\\\" or id=\\\"b\\\"}\") serialized as \"east{id=\\\"a\\\" or id=\\\"b\\\"}\", want \"{__name__=~\\\"east\\\",id=\\\"a\\\" or __name__!~\\\"east\\\",id=\\\"b\\\"}\"",
+      "parser_test.go:1033: Parse(\"{queue,__name__=\\\"queue\\\",pool=\\\"p\\\" or pool=\\\"q\\\"}\"): cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue,__name__=\\\"queue\\\",pool=\\\"p\\\" or pool=\\\"q\\\"}\""
+    ]
+  },
+  "fold-1-A": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "fold-1-C": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "fold-1-D": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "fold-2-A": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "fold-2-C": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "fold-2-D": {
+    "status": "pass",
+    "failed": [],
+    "sample": []
+  },
+  "format-1-A": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:103: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  },
+  "format-1-C": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:102: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  },
+  "format-1-D": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:103: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  },
+  "format-2-A": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:106: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  },
+  "format-2-C": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:102: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  },
+  "format-2-D": {
+    "status": "failed_test",
+    "failed": [
+      "TestPrettifySuccess"
+    ],
+    "sample": [
+      "prettifier_test.go:103: unexpected query after prettifying;",
+      "got",
+      "{\"9city\", host=\"p\"}",
+      "want",
+      "{\"9city\",host=\"p\"}"
+    ]
+  }
+}

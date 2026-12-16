@@ -1,0 +1,86 @@
+{
+  "encoder": "o200k_base",
+  "version": "1.0.22",
+  "rows": {
+    "original/kit": {
+      "entry": 1978,
+      "metadata": 62,
+      "writing": 4368
+    },
+    "compact/kit": {
+      "entry": 446,
+      "metadata": 39,
+      "writing": 214
+    },
+    "original/arch": {
+      "entry": 1771,
+      "metadata": 59,
+      "writing": 0
+    },
+    "compact/arch": {
+      "entry": 408,
+      "metadata": 35,
+      "writing": 0
+    },
+    "original/docs": {
+      "entry": 1868,
+      "metadata": 45,
+      "writing": 4368
+    },
+    "compact/docs": {
+      "entry": 408,
+      "metadata": 39,
+      "writing": 214
+    },
+    "original/case": {
+      "entry": 2462,
+      "metadata": 49,
+      "writing": 4368
+    },
+    "compact/case": {
+      "entry": 456,
+      "metadata": 34,
+      "writing": 214
+    },
+    "original/research": {
+      "entry": 3904,
+      "metadata": 49,
+      "writing": 4368
+    },
+    "compact/research": {
+      "entry": 591,
+      "metadata": 37,
+      "writing": 214
+    },
+    "original/design": {
+      "entry": 2192,
+      "metadata": 43,
+      "writing": 4368
+    },
+    "compact/design": {
+      "entry": 503,
+      "metadata": 34,
+      "writing": 214
+    },
+    "original/ep": {
+      "entry": 2098,
+      "metadata": 57,
+      "writing": 4368
+    },
+    "compact/ep": {
+      "entry": 595,
+      "metadata": 38,
+      "writing": 214
+    },
+    "original/bench": {
+      "entry": 3542,
+      "metadata": 73,
+      "writing": 4368
+    },
+    "compact/bench": {
+      "entry": 602,
+      "metadata": 40,
+      "writing": 214
+    }
+  }
+}

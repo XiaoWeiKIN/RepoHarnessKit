@@ -30,6 +30,48 @@ python3 <repo-foundry-ai-dir>/scripts/foundryctl.py --repo . spec validate
 不替换漂移的托管文件；显式 `spec sync/update --apply` 才能在预览后恢复
 `docs/agent-guides/managed/`。
 
+## 自适应任务提示
+
+Core 1.7.0 在 Adaptive Explore 的新任务中，从中英文任务描述或明确的
+Requirement ID 提取提示主题。运行时只新增主题名，不保存任务原文。
+只有本地锁定的 Catalog 内容摘要匹配已评审的 1.9.0 版本，且该组要求均已安装时，
+才会提供对应提示。提示与索引链接比原索引短时，Hook 才使用精简视图。
+
+| 场景 | 重点核对 |
+|---|---|
+| 外部输入、多阶段编排 | 错误指出字段和期望，不回显敏感值。按执行顺序标注关键阶段 |
+| Go 选项与委托 | 扩展权、最终配置校验、命名函数类型、显式 nil 和能力缺失错误 |
+| Go 代码变更与性能工作 | 结合项目实际检查格式、静态分析、失败路径及热点假设 |
+| 衍生说明与图表 | 来源版本、模拟性质和关键决策及失败路径的等价文字 |
+
+可信 Codex Hook 自动传入任务。手工调用 Core `begin --prompt` 时，
+匹配的建议位于 `advisory_focus`。Core 的 `event` 和 `rehydrate` 只在实际注入
+精简提示时返回 `context_plan.advisory_requirement_ids`。上下文不足时仍按预算
+退回索引引用。会话升级后、严格模式、存在项目自定义 Spec、目录版本不匹配或
+没有适用提示时，保留原有索引流程。
+
+提示只帮助定位。它不会替用户选择安装集合、生成激活凭证、执行测试或判定合规。
+任务升级到 Build 或 Governed 时仍须审阅完整适用范围、激活原文并核实交付结果。
+例如，Go 项目可以按项目约定运行 `go test -vet=all ./...`，并单独确认格式及失败路径。
+
+## 批量审阅与精简输出
+
+Core 1.8.0 和 Codex 2.5.0 支持以下路径。使用项目内的
+`.repo-foundry/engineering-specs/spec_router.py`，沿用当前会话的身份参数。
+
+1. 用 `candidates --review --path <文件>` 一次查看候选说明、适用范围和激活条件。
+   可以重复指定路径。核对结尾的候选数和可见内容。缺少适用范围的条目需要查原文。
+   默认上限 24 KiB，超限时整组拒绝。可以拆分路径，或退回 `candidates` 和
+   `requirements` 分批审阅，不能静默丢弃候选。
+2. 用 `activate --brief` 配合 `--spec` 和 `--select "ID=理由"` 记录选择。
+   同一调用不要混用旧的 `--requirement` 和 `--because` 参数。完整记录可用
+   `status` 查看。提高 32 KiB 原文预算仍需显式说明理由。
+3. 原文尚未送达时，单独调用 `rehydrate --capsule-only`。检查模型能否看到全文，
+   再单独调用 `preflight` 核实路径和预期条款。压缩或恢复上下文时用普通
+   `rehydrate`，以便恢复其他路由信息。
+4. `evidence --brief` 校验完整证据后返回摘要值和交接字段。机器消费和归档
+   仍使用完整 `evidence`。激活记录无法代替测试或合规判定。
+
 ## 交互理解激活流程
 
 需要查看路径如何匹配候选、Requirement 如何引入依赖、capsule 实际包含什么时，

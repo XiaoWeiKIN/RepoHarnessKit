@@ -1,0 +1,46 @@
+{
+  "id": "job32",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "45b9fc21c3da471f661abcb5f322c7b97806085fd9ec4a00ba35027ea2dc73e4"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/rollback",
+        "TestIncludeRelease"
+      ],
+      "digest": "03eb2bdc91d9b4dfb9649402922157a4f81c56cfebd2a46cfa391ba8e93eead2"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/policy",
+        "TestIncludeRelease/policy_rollback",
+        "TestIncludeRelease"
+      ],
+      "digest": "f6154ab54b79982b9e2709a72502a8002803e4ba58d7e1b61f44d6d7ed3e4b0b"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/automated",
+        "TestIncludeRelease/automated_rollback",
+        "TestIncludeRelease"
+      ],
+      "digest": "ad24e5b9c4279fb159a9d59ca5880b34b7cab9f36faecc6c1b22fde9b787ecf3"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

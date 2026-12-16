@@ -1,0 +1,37 @@
+diff --git a/ring/shard/shard.go b/ring/shard/shard.go
+index 26d6955..1ec0518 100644
+--- a/ring/shard/shard.go
++++ b/ring/shard/shard.go
+@@ -29,7 +29,12 @@ func ShuffleShardSeed(identifier, zone string) int64 {
+ // ShuffleShardExpectedInstancesPerZone returns the number of instances that should be selected for each
+ // zone when zone-aware replication is enabled. The algorithm expects the shard size to be divisible
+ // by the number of zones, in order to have nodes balanced across zones. If it's not, we do round up.
++// A shard size of math.MaxInt means unlimited instances in every zone.
+ func ShuffleShardExpectedInstancesPerZone(shardSize, numZones int) int {
++	if shardSize == math.MaxInt {
++		return math.MaxInt
++	}
++
+ 	return int(math.Ceil(float64(shardSize) / float64(numZones)))
+ }
+ 
+diff --git a/ring/shard/unlimited_test.go b/ring/shard/unlimited_test.go
+new file mode 100644
+index 0000000..b8f3af5
+--- /dev/null
++++ b/ring/shard/unlimited_test.go
+@@ -0,0 +1,14 @@
++package shard
++
++import (
++	"math"
++	"testing"
++)
++
++func TestShuffleShardExpectedInstancesPerZoneUnlimited(t *testing.T) {
++	for _, zones := range []int{1, 2, 3, math.MaxInt} {
++		if got := ShuffleShardExpectedInstancesPerZone(math.MaxInt, zones); got != math.MaxInt {
++			t.Errorf("got %d instances per zone for %d zones, want %d", got, zones, math.MaxInt)
++		}
++	}
++}

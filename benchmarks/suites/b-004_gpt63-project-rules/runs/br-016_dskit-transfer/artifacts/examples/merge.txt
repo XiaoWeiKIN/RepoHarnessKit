@@ -1,0 +1,14 @@
+package concurrency_test
+
+import (
+	"context"
+	. "github.com/grafana/dskit/concurrency"
+	"testing"
+)
+
+func TestRhkExample(t *testing.T) {
+	v, e := ForEachJobMergeResults(context.Background(), []int{}, 1, func(context.Context, int) ([]int, error) { return nil, nil })
+	if v == nil || e != nil {
+		t.Fatal("empty success must be a slice")
+	}
+}

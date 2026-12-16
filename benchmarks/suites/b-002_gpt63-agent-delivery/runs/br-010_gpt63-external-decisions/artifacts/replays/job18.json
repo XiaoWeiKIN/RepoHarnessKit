@@ -1,0 +1,39 @@
+{
+  "id": "job18",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "86a01acb7a598630b7d31b4411d9f839bcfd7fff4270e9dbc2d3aed72972087c"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "84abc38d6736c37e7d31ecf8a61fe02d0e7077b4bdb0282f38288da02f921932"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "31af8ee20f47330bd22af760e4e78cb7efa4fadb652259ecbef87c97050129b8"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "5c95ee02259b7fab879f0ed24d0f56bb594a5505dae6b1ea84865e9a7d4d2fc1"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

@@ -1,0 +1,171 @@
+{
+  "id": "job02",
+  "task": "ingest",
+  "version": 1,
+  "arm": "H",
+  "tree": "b29d2653af0cc9e6eeec761881389891c9944d1b",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 65.986,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 80247,
+    "cached_input_tokens": 74557,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2207,
+    "reasoning_output_tokens": 41
+  },
+  "events_sha256": "07852d6495cef67efdb83f6b4c91581907194645f3053b79a3376a401278f320",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "first_tokens": 2536,
+    "usage_sum": [
+      80247,
+      74557,
+      2207
+    ],
+    "per_response": [
+      [
+        11895,
+        9472,
+        113
+      ],
+      [
+        12057,
+        11892,
+        29
+      ],
+      [
+        12461,
+        12054,
+        653
+      ],
+      [
+        13791,
+        12458,
+        1047
+      ],
+      [
+        14896,
+        13788,
+        202
+      ],
+      [
+        15147,
+        14893,
+        163
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "0cbd1368f5979839f5ac3dfb52f5f311fef7ca684e062ee15d359958d3f92989",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "18981988af162a09a1722f7f833bcda7932912c0220324b19eb3c5fe4ae800c6",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.324s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestWrites": "fail",
+        "TestIngestInvalidEnvelope": "pass",
+        "TestIngestInvalidLaterItem": "pass",
+        "TestIngestNilSink": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:39: calls [{AZ 1} {ABCDEFGHIJKL 601} {AZ 2}], err <nil>",
+        "/usr/local/go/src/testing/testing.go:1872 +0x190",
+        "/usr/local/go/src/testing/testing.go:1875 +0x31c",
+        "/usr/local/go/src/runtime/panic.go:783 +0x120",
+        "<root>/tmp3_ffdbxc/surface/zz_mutant7.go:4",
+        "<root>/tmp3_ffdbxc/surface/entry.go:50 +0x264",
+        "<root>/tmp3_ffdbxc/surface/zz_mutant7.go:5",
+        "<root>/tmp3_ffdbxc/surface/entry_test.go:87 +0xfc",
+        "/usr/local/go/src/testing/testing.go:1934 +0xc8",
+        "/usr/local/go/src/testing/testing.go:1997 +0x364"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestWrites": "pass",
+        "TestIngestInvalidEnvelope": "fail",
+        "TestIngestInvalidLaterItem": "fail",
+        "TestIngestNilSink": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:66: expected ErrInput naming array and no calls, got invalid request: body must be a nonempty JSON array of objects and 1 calls",
+        "entry_test.go:73: expected ErrInput naming object and no calls, got body[1]: invalid request: expected a JSON object and 1 calls"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "job12",
+  "task": "reserve",
+  "version": 1,
+  "arm": "A",
+  "tree": "c78e65858c5bcd70f5b549f33358dd67a5385e4a",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 55.41,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75765,
+    "cached_input_tokens": 71145,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1536,
+    "reasoning_output_tokens": 52
+  },
+  "events_sha256": "8969e6927924b7f81a8df23d078d367b55964cda2fb7b6cb22171fbd207bf0d0",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2376,
+    "usage_sum": [
+      75765,
+      71145,
+      1536
+    ],
+    "per_response": [
+      [
+        11753,
+        9472,
+        95
+      ],
+      [
+        12059,
+        11750,
+        23
+      ],
+      [
+        12309,
+        12056,
+        65
+      ],
+      [
+        12419,
+        12306,
+        355
+      ],
+      [
+        13148,
+        12416,
+        850
+      ],
+      [
+        14077,
+        13145,
+        148
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "0b32d43f5813aa6bab6e6b87bc8e7c7bb04495e6061ff890ea9500b49da64e7e",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "2d7b6dc782dd114db920a79a28ec0c86689a6dda70845dfbca5cc14509c96ad9",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.343s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrder": "fail",
+        "TestReserveStopsOnStoreError": "fail",
+        "TestReserveInvalidBatch": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:38: calls = [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 43}], want [{ZZ 0} {ABCDEFGHIJKL 900} {ZZ 42}]",
+        "entry_test.go:51: calls = [{ZZ 1} {ABCDEFGHIJKL 901}], want [{ZZ 0} {ABCDEFGHIJKL 900}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserveOrder": "pass",
+        "TestReserveStopsOnStoreError": "pass",
+        "TestReserveInvalidBatch": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:79: case 0: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 1: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 2: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 3: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 4: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 5: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 6: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 7: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 8: error = invalid request, calls = [{ 0}]",
+        "entry_test.go:79: case 9: error = invalid request, calls = [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "id": "job15",
+  "task": "summary",
+  "version": 1,
+  "arm": "H",
+  "tree": "e95c7b0ae0a3c862f8fc91e9a1e1149268ce9539",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 125.04,
+  "commands": 13,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 333987,
+    "cached_input_tokens": 314115,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2719,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "73ed72743056f5795fafffde038bb74cfeaee11ab7bcce486d2926abf1f660e5",
+  "stderr_sha256": "d4b5360d491abb0225c87f2d3d51a119f8023eb05cb2151120fcbdd14de62038",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2360,
+    "visible": true,
+    "expected_hint_ids": [
+      "GO-PERF-CHANGE-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 27585,
+    "direct": [
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DOC-STATE-001",
+      "DOC-EVIDENCE-001",
+      "DOC-PROC-001",
+      "DOC-TERM-001",
+      "DOC-FRESH-001",
+      "DOC-DERIVED-AUTH-001",
+      "DOC-DERIVED-PROV-001",
+      "DOC-A11Y-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 1,
+    "first_tokens": 3949,
+    "usage_sum": [
+      333987,
+      314115,
+      2719
+    ],
+    "per_response": [
+      [
+        13305,
+        9472,
+        116
+      ],
+      [
+        14800,
+        12690,
+        138
+      ],
+      [
+        15144,
+        14797,
+        36
+      ],
+      [
+        15478,
+        15141,
+        81
+      ],
+      [
+        17687,
+        15475,
+        59
+      ],
+      [
+        17927,
+        17684,
+        67
+      ],
+      [
+        18822,
+        17924,
+        47
+      ],
+      [
+        19101,
+        18819,
+        261
+      ],
+      [
+        19402,
+        19098,
+        39
+      ],
+      [
+        19692,
+        19399,
+        25
+      ],
+      [
+        25190,
+        19689,
+        48
+      ],
+      [
+        25438,
+        25187,
+        128
+      ],
+      [
+        26842,
+        25435,
+        1254
+      ],
+      [
+        28120,
+        26839,
+        205
+      ],
+      [
+        28352,
+        28117,
+        22
+      ],
+      [
+        28687,
+        28349,
+        193
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 1,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 1,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "01401bcaf5c72a3e130ac276fd36e13a2228f83c2e629c8c500a4e7c2d170af3",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "97bea12ab370bb4d2f61500c7730ff10ac5c0470891027f0de497220cf9890e2"
+}

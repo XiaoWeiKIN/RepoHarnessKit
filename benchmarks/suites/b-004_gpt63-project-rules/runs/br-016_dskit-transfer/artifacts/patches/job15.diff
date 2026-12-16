@@ -1,0 +1,89 @@
+diff --git a/backoff/backoff.go b/backoff/backoff.go
+index 7ce5564..f88d0e8 100644
+--- a/backoff/backoff.go
++++ b/backoff/backoff.go
+@@ -56,9 +56,22 @@ func (b *Backoff) Ongoing() bool {
+ 
+ // Err returns the reason for terminating the backoff, or nil if it didn't terminate
+ func (b *Backoff) Err() error {
+-	if b.ctx.Err() != nil {
+-		return b.ctx.Err()
++	if err := b.ctx.Err(); err != nil {
++		return err
+ 	}
++	return b.retryError()
++}
++
++// ErrCause is like Err but returns context.Cause when the context is canceled.
++// Cancellation takes precedence over retry exhaustion.
++func (b *Backoff) ErrCause() error {
++	if cause := context.Cause(b.ctx); cause != nil {
++		return cause
++	}
++	return b.retryError()
++}
++
++func (b *Backoff) retryError() error {
+ 	if b.cfg.MaxRetries != 0 && b.numRetries >= b.cfg.MaxRetries {
+ 		return fmt.Errorf("terminated after %d retries", b.numRetries)
+ 	}
+diff --git a/backoff/err_cause_test.go b/backoff/err_cause_test.go
+new file mode 100644
+index 0000000..f2f697c
+--- /dev/null
++++ b/backoff/err_cause_test.go
+@@ -0,0 +1,54 @@
++package backoff
++
++import (
++	"context"
++	"errors"
++	"testing"
++	"time"
++)
++
++func TestBackoff_ErrCause(t *testing.T) {
++	cause := errors.New("shutdown")
++	ctx, cancel := context.WithCancelCause(context.Background())
++	defer cancel(nil)
++	b := New(ctx, Config{MaxRetries: 1})
++
++	if err := b.ErrCause(); err != nil {
++		t.Fatalf("ErrCause() before retry = %v, want nil", err)
++	}
++	b.NextDelay()
++	for name, err := range map[string]error{"Err": b.Err(), "ErrCause": b.ErrCause()} {
++		if err == nil || err.Error() != "terminated after 1 retries" {
++			t.Errorf("%s() after exhaustion = %v, want terminated after 1 retries", name, err)
++		}
++	}
++
++	cancel(cause)
++	if err := b.ErrCause(); err != cause {
++		t.Errorf("ErrCause() after cancellation = %v, want %v", err, cause)
++	}
++	if err := b.Err(); err != context.Canceled {
++		t.Errorf("Err() after cancellation = %v, want context.Canceled", err)
++	}
++}
++
++func TestBackoff_ErrCauseUnlimited(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	b := New(ctx, Config{})
++	b.NextDelay()
++	cancel()
++	if err := b.ErrCause(); err != context.Canceled {
++		t.Errorf("ErrCause() = %v, want context.Canceled", err)
++	}
++
++	cause := errors.New("retry deadline")
++	ctx, stop := context.WithDeadlineCause(context.Background(), time.Time{}, cause)
++	defer stop()
++	b = New(ctx, Config{})
++	if err := b.ErrCause(); err != cause {
++		t.Errorf("ErrCause() = %v, want %v", err, cause)
++	}
++	if err := b.Err(); err != context.DeadlineExceeded {
++		t.Errorf("Err() = %v, want context.DeadlineExceeded", err)
++	}
++}
