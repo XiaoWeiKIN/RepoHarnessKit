@@ -1,0 +1,7 @@
+# Sealed benchmark manifests hash the original bytes, including CSV line endings.
+benchmarks/suites/*/runs/*/artifacts/** -text
+benchmarks/suites/*/runs/*/artifacts/**/*.csv whitespace=cr-at-eol
+# Unified diffs prefix blank and tab-indented context lines with a space.
+benchmarks/suites/*/runs/*/artifacts/**/*.diff whitespace=-blank-at-eol,-space-before-tab
+# Preserve the final blank line in the sealed BR-008 transfer notes.
+benchmarks/suites/b-002_gpt63-agent-delivery/runs/br-008_gpt63-metricsql-blind/artifacts/TRANSFER.md whitespace=-blank-at-eof

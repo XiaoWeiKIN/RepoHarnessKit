@@ -1,0 +1,59 @@
+diff --git a/internal/report/alert.go b/internal/report/alert.go
+index 8b88dd2..1419275 100644
+--- a/internal/report/alert.go
++++ b/internal/report/alert.go
+@@ -2,5 +2,14 @@ package report
+ 
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+-// PageOperator 回执告警。FAILED 需要呼叫，APPLIED 等正常态不呼叫。处理超时、能力不支持和持续等待 ACK。
+-func PageOperator(x repo.AgentAssignmentRecord) bool { return false }
++// PageOperator 判断回执是否需要呼叫。能力不支持不呼叫，等待 ACK 从第 3 次发送起呼叫。
++func PageOperator(x repo.AgentAssignmentRecord) bool {
++	switch x.State {
++	case "FAILED", "TIMED_OUT", "TIMEOUT":
++		return true
++	case "WAITING_ACK":
++		return x.AttemptCount >= 3
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/alert_test.go b/internal/report/alert_test.go
+new file mode 100644
+index 0000000..3c9ca4a
+--- /dev/null
++++ b/internal/report/alert_test.go
+@@ -0,0 +1,32 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestPageOperator(t *testing.T) {
++	for _, tc := range []struct {
++		name   string
++		record repo.AgentAssignmentRecord
++		want   bool
++	}{
++		{"failed", repo.AgentAssignmentRecord{State: "FAILED"}, true},
++		{"timed out", repo.AgentAssignmentRecord{State: "TIMED_OUT"}, true},
++		{"timeout", repo.AgentAssignmentRecord{State: "TIMEOUT"}, true},
++		{"unsupported", repo.AgentAssignmentRecord{State: "UNSUPPORTED", AttemptCount: 5}, false},
++		{"applied after retries", repo.AgentAssignmentRecord{State: "APPLIED", AttemptCount: 5}, false},
++		{"pending", repo.AgentAssignmentRecord{State: "PENDING"}, false},
++		{"waiting below threshold", repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 2}, false},
++		{"waiting at threshold", repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 3}, true},
++		{"waiting above threshold", repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 4}, true},
++		{"empty", repo.AgentAssignmentRecord{}, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			if got := PageOperator(tc.record); got != tc.want {
++				t.Errorf("PageOperator(state=%q, attempts=%d) = %t, want %t", tc.record.State, tc.record.AttemptCount, got, tc.want)
++			}
++		})
++	}
++}

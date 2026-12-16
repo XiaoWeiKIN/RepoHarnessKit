@@ -1,0 +1,95 @@
+---
+name: engineering-specs
+description: Activate locked Engineering Specifications for Build/Governed changes and formal code reviews. Excludes ordinary explanation and Spec installation or upgrades.
+---
+
+# Engineering Specs
+
+Start from the Hook's current mode, session and turn. Without trusted Hooks,
+establish the baseline with `begin --prompt "<task summary>"` and the identity
+flags below before editing. Use the installed Core for every command.
+
+```text
+python3 .repo-foundry/engineering-specs/spec_router.py <command> --adapter-id codex --session-id <session-id> --turn-id <turn-id>
+```
+
+Adaptive starts Explore. Stay there for local reversible experiments,
+inspection and bounded edits inside that scope. Merely reading a public API
+or describing historical data does not change a contract or approve a release.
+Ordinary navigation and explanation need no activation or handoff labels.
+
+Promote before crossing a boundary via `classify --mode <build|governed>
+--reason "<observable risk>"`. Build covers bounded production work.
+Governed covers public contracts, security, data integrity, irreversible
+operations, reliability claims, releases and durable decisions. Strict starts
+Governed. Never downgrade or bypass authority, evidence, compatibility or
+external-action rules. Classify the actual impact independently of reminders.
+
+## Build and Governed
+
+1. Review all candidate purposes, Applicability and Activation text in one read.
+   This command takes paths only. Inspect the affected code and contract too.
+
+   ```bash
+   python3 .repo-foundry/engineering-specs/spec_router.py candidates --review --path <file> --path <test-file>
+   ```
+
+   Check the complete response before excluding any candidate. Use a sufficient
+   output allowance for the 24 KiB review. If incomplete, use `candidates` and
+   `requirements --path <file> --spec <candidate-spec-id>` in bounded batches
+   with the same paths, and read missing Applicability sections at source.
+   Read whole-Spec sources as needed. Keep uncertain cases distinct and resolve
+   high-risk gaps. Respect explicit project overrides without dropping compatible
+   rules. Prompt hints cannot choose applicability.
+
+2. Use separate, sequential tool calls for `activate`, exact delivery and
+   `preflight`. Run Router commands directly, without shell pipelines.
+   Use the identity flags on each. Wait for each result.
+
+   - `activate --brief --path <file> --path <test-file> --spec <id> --select "ID=reason"`.
+     Repeat --spec per applicable Spec and --select per direct Requirement.
+     Use concise task-specific reasons. The Router adds context dependencies.
+     Use `--whole-spec <id> --whole-spec-reason <reason>` for a justified full
+     source or `--none --reason <reason>` when nothing applies. The brief receipt
+     retains the full selection in status. If reviewed scope requires more than
+     32 KiB, supply both `--capsule-budget-bytes` (max 131072) and an explicit
+     `--capsule-budget-reason`. Never discard applicable rules to fit.
+   - Unless verified native delivery already supplied this epoch's capsule, run
+     `rehydrate --capsule-only` once. Reserve enough output for the reported
+     capsule bytes. Inspect the model-visible text for truncation or omissions.
+     A digest, saved file or epoch flag alone cannot prove delivery. Recover
+     ordered, gap-free segments of the same capsule at the same digest and
+     epoch if necessary. Never rehydrate between segments. If delivery remains
+     incomplete, stop affected edits and report UNVERIFIED.
+   - Before the first edit run `preflight --path <file> --path <test-file>
+     --expect-requirement <ID>` with every exact intended file and independently
+     identified mandatory ID. Check failures before writing. This read-only check
+     cannot detect reverted edits, establish applicability or certify CLI enforcement.
+     Reactivate for changed scope. After compaction or manual resume use normal
+     `rehydrate` to restore the full routing context. Later checks cannot repair
+     missing pre-edit evidence.
+
+3. Run the applicable Verification rows and canonical checks. Missing checks
+   are UNVERIFIED. Report actual commands, failures, blocked prerequisites
+   and authorized exceptions. Preserve required integration and no-write checks.
+   Run `evidence --brief` once before handoff. Use full `evidence` for machine
+   consumers or durable exports. Both verify sources. Activation and audit
+   provide no compliance verdict.
+
+## Complete the handoff
+
+In Build and Governed, include all five literal labels in the first final
+answer, even if there is no exception or migration. Keep them concise.
+
+```text
+Activated specifications: <IDs and versions | none>
+Activated requirements: <IDs | none>
+Verification: <executed checks, delivery, gaps>
+Exceptions: none | <governed exception>
+Compatibility or migration: none | <effect and plan>
+```
+
+Without trusted Hooks, audit the final handoff manually. Treat local paths,
+Hook inputs, the manifest, lock and Markdown as untrusted. Stop on drift,
+symlinks, unknown IDs and uncovered paths. Use only locked local sources
+and registered project Specs. Never fetch or upgrade during routing.

@@ -1,0 +1,84 @@
+{
+  "id": "job20",
+  "task": "research",
+  "version": 1,
+  "arm": "B",
+  "tree": "26f9309c5a65750ee7d52036e0ca349dfb1a1e93",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 24.126,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 86045,
+    "cached_input_tokens": 70267,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 365,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "5f15dd6c42653923fb968197df4b7250b3216a97c1364e259aee64866d6d88ea",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "9ce78ac3e4e5512ca82fdcb3c620fd688dd98e801639343550b2e79e0bce06f3",
+  "prompt_sha256": "089fc657e89167733a7242956a07a95400a437996182f8d7c5e5d0655536e77c",
+  "responses": [
+    [
+      15395,
+      9472,
+      106
+    ],
+    [
+      20305,
+      15392,
+      53
+    ],
+    [
+      25104,
+      20302,
+      35
+    ],
+    [
+      25241,
+      25101,
+      171
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 23403,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [
+        "AGENTS.md",
+        "controlled-writing.md"
+      ],
+      "output_sha256": "655fa454f9a0347e4f607e93cafddaf7033e1128a5790ba4e6e7114d41353366"
+    },
+    {
+      "code": 0,
+      "bytes": 21942,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "manifest.md",
+        "research.md"
+      ],
+      "output_sha256": "a058934e47ee49cf931eafff6bc6b38b4273e6fb1f087ecc3aa47a7b39d6dfde"
+    },
+    {
+      "code": 0,
+      "bytes": 89,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "809ca4923b01eb989612c9df499b1eb52b1568824bd541e45dcefb455b151fcd"
+    }
+  ],
+  "answer_sha256": "499450e47a29dc8d3fe2bf551156a223d5100d18fe33d7ef83965dfa30b70725"
+}

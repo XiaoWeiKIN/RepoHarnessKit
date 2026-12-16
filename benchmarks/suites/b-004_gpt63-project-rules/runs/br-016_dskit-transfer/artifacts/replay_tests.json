@@ -1,0 +1,382 @@
+{
+  "job01": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneMaxInt"
+      ]
+    ]
+  },
+  "job02": {
+    "example_on_candidate": "fail",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneMaxInt"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneMaxInt"
+      ]
+    ]
+  },
+  "job03": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneUnlimited"
+      ]
+    ]
+  },
+  "job04": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneMaxInt"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestShuffleShardExpectedInstancesPerZoneMaxInt"
+      ]
+    ]
+  },
+  "job05": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestLimitsMapFlagAndYAML"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestLimitsMapFlagAndYAML",
+        "TestLimitsMapUpdates",
+        "TestLimitsMapClone"
+      ]
+    ]
+  },
+  "job06": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestLimitsMapFlag"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestLimitsMapFlag",
+        "TestLimitsMapUpdates",
+        "TestLimitsMapCloneAndYAML"
+      ]
+    ]
+  },
+  "job07": {
+    "example_on_candidate": "fail",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestLimitsMapFlag"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestLimitsMapFlag",
+        "TestLimitsMapRoundTrip",
+        "TestLimitsMapValidation"
+      ]
+    ]
+  },
+  "job08": {
+    "example_on_candidate": "fail",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestLimitsMapFlagAndYAML",
+        "TestLimitsMapCloneAndEquality",
+        "TestLimitsMapFailuresPreserveData"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestLimitsMapFlagAndYAML",
+        "TestLimitsMapCloneAndEquality",
+        "TestLimitsMapFailuresPreserveData"
+      ]
+    ]
+  },
+  "job09": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestStringSliceCSVMultiYAML"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestStringSliceCSVMultiYAML"
+      ]
+    ]
+  },
+  "job10": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestStringSliceCSVMultiFlags"
+      ]
+    ]
+  },
+  "job11": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "Test_StringSliceCSVMultiYAML"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "Test_StringSliceCSVMultiYAML",
+        "Test_StringSliceCSVMultiEmptyFlag"
+      ]
+    ]
+  },
+  "job12": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestStringSliceCSVMultiFlags"
+      ]
+    ]
+  },
+  "job13": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestBackoff_ErrCause",
+        "TestBackoff_ErrCauseDeadline"
+      ]
+    ]
+  },
+  "job14": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestBackoff_ErrCause"
+      ]
+    ]
+  },
+  "job15": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestBackoff_ErrCause",
+        "TestBackoff_ErrCauseUnlimited"
+      ]
+    ]
+  },
+  "job16": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestBackoff_ErrCause",
+        "TestBackoff_ErrCauseDeadline"
+      ]
+    ]
+  },
+  "job17": {
+    "example_on_candidate": "fail",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestMultiError_As",
+        "TestMultiError_Is"
+      ]
+    ]
+  },
+  "job18": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestMultiError_As",
+        "TestMultiError_Is"
+      ]
+    ]
+  },
+  "job19": {
+    "example_on_candidate": "pass",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestMultiError_Is",
+        "TestErrAsFindsFirstWrappedMatch"
+      ]
+    ]
+  },
+  "job20": {
+    "example_on_candidate": "fail",
+    "agent_tests": "caught",
+    "reference": [
+      0,
+      []
+    ],
+    "mutant": [
+      1,
+      [
+        "TestMultiErrorAsFirstMatch",
+        "TestMultiError_Is"
+      ]
+    ]
+  },
+  "job21": {
+    "example_on_candidate": "fail",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestForEachJobMergeResultsNoWork"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestForEachJobMergeResultsNoWork"
+      ]
+    ]
+  },
+  "job22": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestForEachJobMergeResultsCanceled"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestForEachJobMergeResultsEmpty",
+        "TestForEachJobMergeResultsCanceled"
+      ]
+    ]
+  },
+  "job23": {
+    "example_on_candidate": "pass",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestForEachJobMergeResultsCanceled"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestForEachJobMergeResultsEmpty",
+        "TestForEachJobMergeResultsCanceled"
+      ]
+    ]
+  },
+  "job24": {
+    "example_on_candidate": "fail",
+    "agent_tests": "unverified",
+    "reference": [
+      1,
+      [
+        "TestForEachJobMergeResults_CanceledContext"
+      ]
+    ],
+    "mutant": [
+      1,
+      [
+        "TestForEachJobMergeResults_CanceledContext"
+      ]
+    ]
+  }
+}

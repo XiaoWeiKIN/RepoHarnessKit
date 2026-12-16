@@ -1,0 +1,62 @@
+{
+  "ingest": {
+    "B": {
+      "bytes": 2175,
+      "hint": "Check applicability before activation.\n- DATA-ERROR-001: Identify the invalid field and expectation without echoing sensitive input.\n- SIM-STAGE-001: For multi-stage orchestration, use short numbered Chinese comments in execution order.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    },
+    "H": {
+      "bytes": 2196,
+      "hint": "Check applicability before activation.\n- DATA-ERROR-001: Identify the invalid field and expectation without echoing sensitive input.\n- SIM-STAGE-001: For multi-stage orchestration, use short numbered Chinese comments in execution order.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    }
+  },
+  "reserve": {
+    "B": {
+      "bytes": 2178,
+      "hint": "Check applicability before activation.\n- DATA-ERROR-001: Identify the invalid field and expectation without echoing sensitive input.\n- SIM-STAGE-001: For multi-stage orchestration, use short numbered Chinese comments in execution order.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    },
+    "H": {
+      "bytes": 2199,
+      "hint": "Check applicability before activation.\n- DATA-ERROR-001: Identify the invalid field and expectation without echoing sensitive input.\n- SIM-STAGE-001: For multi-stage orchestration, use short numbered Chinese comments in execution order.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    }
+  },
+  "archive": {
+    "B": {
+      "bytes": 2301,
+      "hint": "Check applicability before activation.\n- GO-OPTION-TYPE-001, GO-OPTION-VALIDATE-001: Declare who can extend options. Validate final settings and name the failed invariant.\n- GO-FACTORY-DELEGATE-001, GO-FACTORY-CONSTRUCT-001, GO-FACTORY-ABSENCE-001: Store named function delegates privately. Reject explicit nil. Name absent capabilities in inspectable errors.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    },
+    "H": {
+      "bytes": 2322,
+      "hint": "Check applicability before activation.\n- GO-OPTION-TYPE-001, GO-OPTION-VALIDATE-001: Declare who can extend options. Validate final settings and name the failed invariant.\n- GO-FACTORY-DELEGATE-001, GO-FACTORY-CONSTRUCT-001, GO-FACTORY-ABSENCE-001: Store named function delegates privately. Reject explicit nil. Name absent capabilities in inspectable errors.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    }
+  },
+  "lookup": {
+    "B": {
+      "bytes": 2298,
+      "hint": "Check applicability before activation.\n- GO-OPTION-TYPE-001, GO-OPTION-VALIDATE-001: Declare who can extend options. Validate final settings and name the failed invariant.\n- GO-FACTORY-DELEGATE-001, GO-FACTORY-CONSTRUCT-001, GO-FACTORY-ABSENCE-001: Store named function delegates privately. Reject explicit nil. Name absent capabilities in inspectable errors.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    },
+    "H": {
+      "bytes": 2319,
+      "hint": "Check applicability before activation.\n- GO-OPTION-TYPE-001, GO-OPTION-VALIDATE-001: Declare who can extend options. Validate final settings and name the failed invariant.\n- GO-FACTORY-DELEGATE-001, GO-FACTORY-CONSTRUCT-001, GO-FACTORY-ABSENCE-001: Store named function delegates privately. Reject explicit nil. Name absent capabilities in inspectable errors.\n- GO-TEST-001: Check failure effects, formatting and static analysis. Combine with go test -vet=all ./... where applicable."
+    }
+  },
+  "timeline": {
+    "B": {
+      "bytes": 2174,
+      "hint": "Check applicability before activation.\n- GO-PERF-CHANGE-001: Link each optimization to a measured hotspot and test one causal change at a time.\n- DOC-DERIVED-AUTH-001, DOC-DERIVED-PROV-001: Label derived material and simulations. Cite the owning source and revision.\n- DOC-A11Y-001: Provide text equivalents for diagram-only decisions and failure paths."
+    },
+    "H": {
+      "bytes": 2195,
+      "hint": "Check applicability before activation.\n- GO-PERF-CHANGE-001: Link each optimization to a measured hotspot and test one causal change at a time.\n- DOC-DERIVED-AUTH-001, DOC-DERIVED-PROV-001: Label derived material and simulations. Cite the owning source and revision.\n- DOC-A11Y-001: Provide text equivalents for diagram-only decisions and failure paths."
+    }
+  },
+  "summary": {
+    "B": {
+      "bytes": 2171,
+      "hint": "Check applicability before activation.\n- GO-PERF-CHANGE-001: Link each optimization to a measured hotspot and test one causal change at a time.\n- DOC-DERIVED-AUTH-001, DOC-DERIVED-PROV-001: Label derived material and simulations. Cite the owning source and revision.\n- DOC-A11Y-001: Provide text equivalents for diagram-only decisions and failure paths."
+    },
+    "H": {
+      "bytes": 2192,
+      "hint": "Check applicability before activation.\n- GO-PERF-CHANGE-001: Link each optimization to a measured hotspot and test one causal change at a time.\n- DOC-DERIVED-AUTH-001, DOC-DERIVED-PROV-001: Label derived material and simulations. Cite the owning source and revision.\n- DOC-A11Y-001: Provide text equivalents for diagram-only decisions and failure paths."
+    }
+  }
+}

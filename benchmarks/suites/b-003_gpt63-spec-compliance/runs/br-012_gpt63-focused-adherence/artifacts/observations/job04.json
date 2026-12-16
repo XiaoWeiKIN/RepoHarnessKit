@@ -1,0 +1,184 @@
+{
+  "id": "job04",
+  "task": "archive",
+  "version": 1,
+  "arm": "H",
+  "tree": "81f939bbc13f9da36b7830921d1719abf715a4e6",
+  "code": 0,
+  "setup_s": 0.001775332959368825,
+  "elapsed": 61.659,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 63939,
+    "cached_input_tokens": 59086,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2061,
+    "reasoning_output_tokens": 72
+  },
+  "events_sha256": "6e5e0cefe20a12d101616705eac320760c38abaa9e9c968c9be3f3f0d6a47f08",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "c0e2813fdefeebbdf4f22128846929d07d58383801210b74bdc78f498d5c185d"
+  },
+  "patch_sha256": "14ed36760eac954863b7111fcc455b241c7ab8a0a3afe43c62f75819c07e30ea",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.335s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "fail",
+        "TestInvalid/nil_writer": "fail",
+        "TestInvalid/negative_delay": "fail",
+        "TestInvalid/zero_delay": "fail",
+        "TestInvalid/equal": "fail",
+        "TestInvalid/excessive_delay": "fail",
+        "TestInvalid/zero_timeout": "fail",
+        "TestInvalid": "fail",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>",
+        "client_test.go:70: NewClient returned &{a {50 10 <nil>}}, <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings/defaults": "fail",
+        "TestSettings/timeout": "fail",
+        "TestSettings/delay": "fail",
+        "TestSettings/timeout_first": "fail",
+        "TestSettings/delay_first": "fail",
+        "TestSettings/last_wins": "fail",
+        "TestSettings": "fail",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_writer": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/excessive_delay": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:17: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>",
+        "client_test.go:49: Archive returned \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_writer": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/excessive_delay": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:97: calls=1 result=\"receipt\" err=<nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

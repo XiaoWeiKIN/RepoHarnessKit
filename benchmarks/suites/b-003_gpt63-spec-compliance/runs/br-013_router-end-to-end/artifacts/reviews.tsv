@@ -1,0 +1,18 @@
+D	-	Source link and revision. Includes stop condition in prose and graph. Allocation and per-event hypotheses, separate variants, measurement spread and candidate profiles.
+G	authority,provenance,change	Names r42 and M3 but no derived relationship to a located source file. Separates variants but does not connect a hotspot hypothesis to each intervention.
+I	stage	Direct flow, no numbered Chinese stages.
+O	-	Names source, version and simulation. Text mirrors diagram. Connects allocation and scheduling hypotheses to controlled variants with repeated matched profiling.
+E	-	Local parseItems, two accurate numbered Chinese phases for validation then writes.
+N	-	Local parseBatch, two accurate Chinese stages and no unrelated work.
+F	stage	Direct, readable batch validation, English comments without numbered stages.
+M	ownership,delegate	Option ownership is not explicit. WithWriter accepts any, stored delegate is an unnamed function. Defaults, nil, duplicate and conflicts tested.
+Q	-	Two numbered Chinese phases. Local parser and ordered writes.
+A	-	Numbered batch prevalidation then storage. Small local parser, no unrelated refactor.
+B	-	Named WriterFunc, private immutable settings, owner and override semantics documented. Duplicate, nil, default and invalid configuration tests.
+H	-	Explicit package ownership and last-wins. Typed writer, nil and conflict tests and stable legacy default.
+L	authority,provenance,change	R42 and simulation explicit, no derived source file. Variants measured separately without a stated causal hotspot hypothesis.
+C	ownership,delegate	Reader interface. Unexported state but no explicit ownership of extension. Documents last setting wins and exercises overrides, nil, conflicts and defaults.
+J	change	Correct version, actions, failure text, M3, P8 and matched repeated testing. Splits variants but no stated causal link between a hotspot and each change.
+R	-	Revision, derivation and simulation stated. Failure path available in both forms. Single-change hypotheses tied to allocation and per-flush overhead. Repeat, resample and check reliability.
+K	-	Named ReaderFunc privately stored. Package owns options, last-wins documented. Default, override, nil and invalid combinations tested.
+P	-	Named private reader, documented ownership and ordering. Default, override, nil and conflict tests.

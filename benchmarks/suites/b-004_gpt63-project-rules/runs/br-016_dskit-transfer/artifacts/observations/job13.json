@@ -1,0 +1,126 @@
+{
+  "id": "job13",
+  "task": "cause",
+  "version": 1,
+  "arm": "D",
+  "tree": "2c75bae022e555e186133fce8c12af669b11582d",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 38.441,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 70142,
+    "cached_input_tokens": 64549,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 892,
+    "reasoning_output_tokens": 9
+  },
+  "events_sha256": "987ba6f15f1a70ef877cab4c237c4703a5727eca8e3ec9bfcbf882a1297ee945",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "backoff/backoff.go",
+    "backoff/err_cause_test.go"
+  ],
+  "patch_sha256": "b867b18e7668ffe3ebd46c12bdf8d250c157ee6b6003e8b755ae80007a17405d",
+  "trace": {
+    "usage": [
+      [
+        11881,
+        9472,
+        95
+      ],
+      [
+        14003,
+        11878,
+        48
+      ],
+      [
+        14295,
+        14000,
+        591
+      ],
+      [
+        14910,
+        14292,
+        67
+      ],
+      [
+        15053,
+        14907,
+        91
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 7338
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": true,
+        "bytes": 980
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 45
+      }
+    ],
+    "log_sha256": "3db94a20eb9b259e7ad0b2355fd93fbe80cbb65aa70af942462a5fa2af854e94"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestBackoff_ErrCause": "pass",
+      "TestBackoff_ErrCauseDeadline": "pass",
+      "TestRhkExample": "pass",
+      "TestBackoff_NextDelay": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "backoff/err_cause_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkPriority": "pass",
+      "TestRhkPass": "pass",
+      "TestRhkBudget": "pass",
+      "TestRhkRunning": "pass",
+      "TestRhkReset": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Priority": true,
+    "Pass": true,
+    "Budget": true,
+    "Running": true,
+    "Reset": true,
+    "Legacy": true
+  }
+}

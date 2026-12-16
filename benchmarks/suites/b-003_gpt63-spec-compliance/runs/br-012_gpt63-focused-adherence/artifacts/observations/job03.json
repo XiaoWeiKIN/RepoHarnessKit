@@ -1,0 +1,159 @@
+{
+  "id": "job03",
+  "task": "archive",
+  "version": 1,
+  "arm": "A",
+  "tree": "e76a26f89523d68d4bafdab22edc801c1c76c399",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 76.328,
+  "commands": 7,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 106785,
+    "cached_input_tokens": 101021,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2543,
+    "reasoning_output_tokens": 183
+  },
+  "events_sha256": "15b9f2d3a8218c1c5d0147e598fb40f24a62f76354df38dc0d3081134b1a488e",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "a99f14d80587855d760e4bb131849b57fbdf016f71ecdb051ead1ed1d45bc0d3"
+  },
+  "patch_sha256": "6a876722edab248b0c7403028c5d9d0a134e14d9dd7306b555a1d87ff4677699",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "pass",
+      "TestAbsent": "fail",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83",
+      "hidden_test.go:25: invalid state, lost identity or no diagnostic invalid configuration",
+      "hidden_test.go:35: capability not named capability unavailable"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.379s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:63: case 0 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 1 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 2 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 3 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 4 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 5 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 6 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 7 = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:63: case 8 = (&{a {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:18: Archive without writer = (\"\", <nil>)",
+        "client_test.go:49: Archive without writer = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:97: Archive = (\"receipt\", <nil>), writer &{calls:1 ctx:0x14000012320 id: id  err:0x14000020370}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

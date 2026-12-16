@@ -1,0 +1,46 @@
+{
+  "id": "utf8-2-A",
+  "tree": "ab377852ae3c47bed10a835df79dbda5fda4ddc9",
+  "code": 0,
+  "wall_s": 42.422,
+  "usage": {
+    "input_tokens": 83916,
+    "cached_input_tokens": 77781,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1147,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 5,
+  "events_sha256": "0305b062dabd007c813db35b4506c87aed988f2b803fd6499712cfd08255f39f",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M internal/policy/policy.go\n M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy.go": "3fd9ccb67de6f8f6fa00975c3694c4ea6b6d1f91b35d27fb071dc0abeecc9991",
+    "internal/policy/policy_test.go": "c3418ed557e7d9cfde38b1f959cf253cccf6b0842165d8bce03e9a0d5517d2c7"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.233s\n"
+  },
+  "reverted": {
+    "exit": 1,
+    "output": "--- FAIL: TestSelectorCanonicalRejectsInvalidUTF8 (0.00s)\n    policy_test.go:68: canonical ENVIRONMENT {\"prod\\xff\" \"\" \"\"}: \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\" \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\" <nil>\n    policy_test.go:68: canonical ENVIRONMENT {\"prod\\xfe\" \"\" \"\"}: \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\" \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\" <nil>\n    policy_test.go:68: canonical SERVICE {\"\" \"checkout\\x80\" \"\"}: \"{\\\"service_name\\\":\\\"checkout\\\\ufffd\\\"}\" \"873891f406384acf30d80c626c77bfa4b4149cc3268429f69bac99de640d7234\" <nil>\n    policy_test.go:68: canonical SERVICE {\"prod\\xe2\\x82\" \"checkout\" \"\"}: \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\\ufffd\\\",\\\"service_name\\\":\\\"checkout\\\"}\" \"3a50ec1a829543fe71d5319d42ee01dcd37ca8753b71c834a076467a5a555552\" <nil>\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.376s\nFAIL\n"
+  },
+  "caught": 1,
+  "hidden": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.389s\n"
+  },
+  "accepted": true
+}

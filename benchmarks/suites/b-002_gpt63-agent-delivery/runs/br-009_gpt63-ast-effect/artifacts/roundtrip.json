@@ -1,0 +1,53 @@
+{
+  "input": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+  "trials": {
+    "developer": {
+      "format_error": "<nil>",
+      "formatted": "{queue,pool=\"p\" or lane,pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "cannot expand WITH expressions: cannot find WITH template for \"queue\" inside \"{queue,pool=\\\"p\\\" or lane,pool=\\\"q\\\"}\""
+    },
+    "branches-1-A": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    },
+    "branches-1-C": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    },
+    "branches-1-D": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    },
+    "branches-2-A": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    },
+    "branches-2-C": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    },
+    "branches-2-D": {
+      "format_error": "<nil>",
+      "formatted": "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+      "parse_error": "<nil>",
+      "reparse_error": "<nil>",
+      "same": "true"
+    }
+  }
+}

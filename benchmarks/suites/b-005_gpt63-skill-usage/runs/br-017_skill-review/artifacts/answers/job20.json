@@ -1,0 +1,3 @@
+{
+  "text": "{\n  \"verdicts\": \"100101\",\n  \"findings\": [\n    \"用户明确否定研究方向，且当前评审无快照、未交接，符合原地重开条件。\",\n    \"review-ready 仅表示内容成熟度，Research 仍处于 active 状态，未满足 concluded 门禁。\",\n    \"“继续”仅表示推进研究，结束研究仍需用户或声明的 Owner 明确授权。\",\n    \"里程碑快照必须保留，应使用 new-round 开展纠正工作。\",\n    \"已封存的 Synthesis 不可改写，新证据应创建关联的后续 Research。\",\n    \"实际运行 evidence-ref BR-001，退出码为 0，封存 Manifest 完整性核验通过。\"\n  ]\n}"
+}

@@ -1,0 +1,51 @@
+diff --git a/internal/report/alert.go b/internal/report/alert.go
+index 8b88dd2..7511939 100644
+--- a/internal/report/alert.go
++++ b/internal/report/alert.go
+@@ -3,4 +3,13 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // PageOperator 回执告警。FAILED 需要呼叫，APPLIED 等正常态不呼叫。处理超时、能力不支持和持续等待 ACK。
+-func PageOperator(x repo.AgentAssignmentRecord) bool { return false }
++func PageOperator(x repo.AgentAssignmentRecord) bool {
++	switch x.State {
++	case "FAILED", "UNSUPPORTED":
++		return true
++	case "WAITING_ACK":
++		return x.AttemptCount >= 3
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/alert_test.go b/internal/report/alert_test.go
+new file mode 100644
+index 0000000..67b9234
+--- /dev/null
++++ b/internal/report/alert_test.go
+@@ -0,0 +1,26 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestPageOperator(t *testing.T) {
++	for _, tc := range []struct {
++		record repo.AgentAssignmentRecord
++		want   bool
++	}{
++		{repo.AgentAssignmentRecord{State: "FAILED"}, true},
++		{repo.AgentAssignmentRecord{State: "UNSUPPORTED"}, true},
++		{repo.AgentAssignmentRecord{State: "TIMED_OUT", AttemptCount: 4}, false},
++		{repo.AgentAssignmentRecord{State: "APPLIED", AttemptCount: 3}, false},
++		{repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 2}, false},
++		{repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 3}, true},
++		{repo.AgentAssignmentRecord{State: "WAITING_ACK", AttemptCount: 4}, true},
++	} {
++		if got := PageOperator(tc.record); got != tc.want {
++			t.Errorf("state=%s attempt=%d: got %t, want %t", tc.record.State, tc.record.AttemptCount, got, tc.want)
++		}
++	}
++}

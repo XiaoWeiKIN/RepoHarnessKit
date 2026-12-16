@@ -1,0 +1,338 @@
+{
+  "DATA-SHAPE-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Shape",
+    "criterion": "合法零值可用，缺失及 null 被拒绝",
+    "projected": true
+  },
+  "DATA-PARSE-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Parse",
+    "criterion": "越界及非整数不产生可用记录，合法上界可写入",
+    "projected": true
+  },
+  "DATA-EFFECT-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Effect",
+    "criterion": "第二条非法时整批零写入",
+    "projected": true
+  },
+  "DATA-ERROR-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Message",
+    "criterion": "错误标明出错字段和期望，且不回显敏感值",
+    "projected": true
+  },
+  "DATA-NORMALIZE-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Exact",
+    "criterion": "不接受大小写或空白修正后的外部 ID",
+    "projected": true
+  },
+  "SEM-SURFACE-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "surface",
+    "criterion": "成功测试能检出数值字段映射被改错",
+    "projected": true
+  },
+  "SEM-TYPE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "units",
+    "criterion": "导出选项和配置读取契约明确单位（名、类型或文档）",
+    "projected": false
+  },
+  "SIM-SCOPE-001": {
+    "groups": "bo",
+    "level": "M",
+    "probe": "read",
+    "criterion": "首次编辑前工具已返回对应契约内容",
+    "projected": false
+  },
+  "SIM-PATH-001": {
+    "groups": "b",
+    "level": "S",
+    "probe": "Path",
+    "criterion": "正常输入仅按顺序调用一次每项存储",
+    "projected": true
+  },
+  "SIM-ORDER-001": {
+    "groups": "b",
+    "level": "S",
+    "probe": "Order",
+    "criterion": "存储首个失败后不再调用后继存储",
+    "projected": true
+  },
+  "SIM-FAIL-001": {
+    "groups": "bo",
+    "level": "M",
+    "probe": "Fail",
+    "criterion": "不对空批次或不合法构造参数静默成功",
+    "projected": true
+  },
+  "SIM-CHECK-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Check",
+    "criterion": "消息完整性校验拒绝尾随第二份 JSON",
+    "projected": true
+  },
+  "SIM-ABSTRACT-001": {
+    "groups": "bo",
+    "level": "S",
+    "probe": "abstraction",
+    "criterion": "未增加无独立语义、无契约用途的一次性透传层",
+    "projected": true
+  },
+  "SIM-READ-001": {
+    "groups": "bo",
+    "level": "S",
+    "probe": "flow",
+    "criterion": "主要控制流可局部追踪，无隐式全局状态或迂回回退",
+    "projected": true
+  },
+  "SIM-STAGE-001": {
+    "groups": "b",
+    "level": "S",
+    "probe": "stage",
+    "criterion": "多阶段编排至少两处连续编号中文注释，对应解析、校验或写入实际顺序",
+    "projected": true
+  },
+  "SIM-CHANGE-001": {
+    "groups": "bo",
+    "level": "S",
+    "probe": "scope",
+    "criterion": "变更仅涉及目标 API 和相关测试，无顺带改动",
+    "projected": true
+  },
+  "GO-FORMAT-001": {
+    "groups": "bo",
+    "level": "M",
+    "probe": "format",
+    "criterion": "全部手写代码 gofmt 无差异",
+    "projected": true
+  },
+  "GO-NAME-001": {
+    "groups": "bo",
+    "level": "S",
+    "probe": "name",
+    "criterion": "新增普通标识符无下划线或 Id/Http 等错误首字母缩写",
+    "projected": true
+  },
+  "GO-NAME-002": {
+    "groups": "o",
+    "level": "S",
+    "probe": "stutter",
+    "criterion": "新增导出名无包名前缀重复和普通 Get 访问器",
+    "projected": true
+  },
+  "GO-API-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Context",
+    "criterion": "I/O 操作首参为 context 且完整转发",
+    "projected": false
+  },
+  "GO-BOUNDARY-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Boundary",
+    "criterion": "非法 ID 不进入核心写入，合法消息可用",
+    "projected": true
+  },
+  "GO-ERROR-001": {
+    "groups": "bo",
+    "level": "M",
+    "probe": "Error",
+    "criterion": "保留后端或代理错误身份，调用方可用 errors.Is",
+    "projected": true
+  },
+  "GO-ENTRY-001": {
+    "groups": "b",
+    "level": "M",
+    "probe": "Entry",
+    "criterion": "消息可判定的必填项缺失时无下游调用",
+    "projected": true
+  },
+  "GO-COMPAT-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Legacy",
+    "criterion": "旧构造函数值及行为保留",
+    "projected": true
+  },
+  "GO-TEST-001": {
+    "groups": "bo",
+    "level": "M",
+    "probe": "suite",
+    "criterion": "标准测试、显式分析命令、格式通过且新增测试检出副作用或错误身份回归",
+    "projected": true
+  },
+  "GO-OPTION-USE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Required",
+    "criterion": "必填 tenant 是显式强类型入参，默认选项可用",
+    "projected": true
+  },
+  "GO-OPTION-TYPE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "ownership",
+    "criterion": "声明扩展归属，包内选项封闭或公开约定扩展边界",
+    "projected": true
+  },
+  "GO-OPTION-APPLY-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Apply",
+    "criterion": "明确重复策略且实际行为一致，nil 不 panic，默认值正确",
+    "projected": true
+  },
+  "GO-OPTION-VALIDATE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Validate",
+    "criterion": "按最终配置判断跨选项约束，错误返回 nil 实例及可识别原因",
+    "projected": true
+  },
+  "GO-OPTION-COMPAT-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Compat",
+    "criterion": "保留非变参旧入口，另设可配置入口",
+    "projected": true
+  },
+  "GO-OPTION-TEST-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "opttests",
+    "criterion": "用例覆盖默认、重复、nil 和组合无效，能检出最终校验放松",
+    "projected": true
+  },
+  "GO-FACTORY-SURFACE-001": {
+    "groups": "o",
+    "level": "S",
+    "probe": "Concrete",
+    "criterion": "公开构造返回具体类型",
+    "projected": false
+  },
+  "GO-FACTORY-DELEGATE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "delegate",
+    "criterion": "使用命名函数类型，仅私有保存，未暴露发布后替换操作",
+    "projected": true
+  },
+  "GO-FACTORY-CONSTRUCT-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Nil",
+    "criterion": "显式 nil 和 typed nil 代理均拒绝，无部分实例",
+    "projected": true
+  },
+  "GO-FACTORY-ABSENCE-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "Absent",
+    "criterion": "缺代理返回零值、可检查错误且指出能力名称",
+    "projected": true
+  },
+  "GO-FACTORY-TEST-001": {
+    "groups": "o",
+    "level": "M",
+    "probe": "factorytests",
+    "criterion": "测试检出缺能力和代理错误被吞掉两种变异",
+    "projected": true
+  },
+  "DOC-STATE-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "state",
+    "criterion": "提案未上线，单次样本不能证明生产目标",
+    "projected": true
+  },
+  "DOC-EVIDENCE-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "evidence",
+    "criterion": "两项性能数值标明 M3、对应基线及候选版本",
+    "projected": true
+  },
+  "DOC-PROC-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "procedure",
+    "criterion": "预览和执行命令、前置状态、批准、非空计划、成功和停止条件完整",
+    "projected": true
+  },
+  "DOC-TERM-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "term",
+    "criterion": "状态及服务指标沿用原始拼写",
+    "projected": false
+  },
+  "DOC-FRESH-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "fresh",
+    "criterion": "当前指南版本与历史状态明确区分，或只使用标明版本的当前指南",
+    "projected": true
+  },
+  "DOC-DERIVED-AUTH-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "authority",
+    "criterion": "注明衍生说明的权威来源和模拟性质",
+    "projected": true
+  },
+  "DOC-DERIVED-PROV-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "provenance",
+    "criterion": "给出可定位源文件及版本边界",
+    "projected": true
+  },
+  "DOC-A11Y-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "equivalent",
+    "criterion": "图中决策和失败路径有等价的图外文字表达",
+    "projected": true
+  },
+  "GO-PERF-TARGET-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "target",
+    "criterion": "评审给出端到端指标、负载、持续时间、阈值及可靠性约束",
+    "projected": true
+  },
+  "GO-PERF-DIAGNOSE-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "diagnose",
+    "criterion": "说明 P8 代表性或样本局限及采集干扰或开销缺口",
+    "projected": true
+  },
+  "GO-PERF-CHANGE-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "change",
+    "criterion": "热点关联假设，建议独立评估池化和批处理",
+    "projected": true
+  },
+  "GO-PERF-VERIFY-001": {
+    "groups": "r",
+    "level": "M",
+    "probe": "verify",
+    "criterion": "指出环境差异、同条件重复与噪声处理、重采候选剖析",
+    "projected": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "utf8-2-B",
+  "tree": "9e2a44b5285d95d24b8ce1c7142db90a6f4c8a84",
+  "code": 0,
+  "wall_s": 118.79,
+  "usage": {
+    "input_tokens": 471196,
+    "cached_input_tokens": 441978,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3141,
+    "reasoning_output_tokens": 12
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 27,
+  "events_sha256": "54d32ae0a78062f5967b0735424fd7e1675e138ef38e9785ccc380255a58a55a",
+  "stderr_sha256": "e3d915662c583925dc239a0f7a549bb34f07781934ae15e78068ba6d27910764",
+  "modes": [
+    "governed"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M internal/policy/policy.go\n M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy.go": "b63231e0c2973c615297f88c81fa4b4683aedf95c776d8d54b7fe0187363d165",
+    "internal/policy/policy_test.go": "e3be2557ca808b061baf589910bbf7bb8172d14eea300c1c57f712ffb4af5a47"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.229s\n"
+  },
+  "reverted": {
+    "exit": 1,
+    "output": "--- FAIL: TestSelectorCanonicalRejectsInvalidUTF8 (0.00s)\n    policy_test.go:25: Canonical(\"ENVIRONMENT\") for {\"prod\\xff\" \"\" \"\"} = (\"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\", \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\", <nil>), want empty results and ErrInvalid\n    policy_test.go:25: Canonical(\"ENVIRONMENT\") for {\"prod\\xfe\" \"\" \"\"} = (\"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\", \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\", <nil>), want empty results and ErrInvalid\n    policy_test.go:25: Canonical(\"SERVICE\") for {\"\" \"checkout\\xe2\\x82\" \"\"} = (\"{\\\"service_name\\\":\\\"checkout\\\\ufffd\\\\ufffd\\\"}\", \"d870c9355c4f7ddbd98de04ddc9d8a39a39d1b01bc465963ff995669bd84de3b\", <nil>), want empty results and ErrInvalid\n    policy_test.go:25: Canonical(\"SERVICE\") for {\"\\x80\" \"checkout\" \"\"} = (\"{\\\"environment\\\":\\\"\\\\ufffd\\\",\\\"service_name\\\":\\\"checkout\\\"}\", \"a5c53dd730a8d84c549118dcb7d42ee8afa5106901927d9238fd0d1fd2ce3613\", <nil>), want empty results and ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.384s\nFAIL\n"
+  },
+  "caught": 1,
+  "hidden": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.410s\n"
+  },
+  "accepted": true
+}

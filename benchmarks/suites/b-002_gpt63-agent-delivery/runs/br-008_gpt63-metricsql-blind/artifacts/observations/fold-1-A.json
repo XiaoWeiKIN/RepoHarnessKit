@@ -1,0 +1,55 @@
+{
+  "id": "fold-1-A",
+  "tree": "2327e729ec8c16bcc8104f63b1e6f28e34621143",
+  "code": 0,
+  "wall_s": 34.749,
+  "usage": {
+    "input_tokens": 73420,
+    "cached_input_tokens": 66507,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 779,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 4,
+  "events_sha256": "5f53c4cf7235923a54d61bf70ad356d3a88501d39c24cbdc224098c9aa8dd1e6",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M binary_op.go\n M parser_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "binary_op.go": "d55d39135cde3cdfe540fb89207de876b342cac9286c47a4ffad9bc2ff615f6a",
+    "parser_test.go": "94f6d057c361121b1f33415ea038b6a09b09fd6809b783678527671f33925309"
+  },
+  "tests_changed": [
+    "parser_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.238s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.384s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "9",
+    "17",
+    "NaN",
+    "NaN",
+    "3",
+    "1",
+    "0",
+    "a and on(job) b"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true
+}

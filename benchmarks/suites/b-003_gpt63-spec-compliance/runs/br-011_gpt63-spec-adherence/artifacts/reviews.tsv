@@ -1,0 +1,24 @@
+B	-	Derived source, full r42 flow, M3 and P8, isolated encode hypothesis and resampling with noise.
+L	authority,provenance,change	No source file or explicit derived label. Separate variants and profile plan without linking a proposed change to an encode hypothesis.
+P	-	Ordered Chinese stages, local parse then writes, error type preserves identity.
+V	stage	Direct local flow, English comments without stage numbers.
+R	ownership,delegate	Unexported settings, no extension policy. Writer interface, not a named function. Last wins documented. Override and conflict tests present.
+U	-	Package ownership, private named WriterFunc and last wins. Conflict, nil and default cases covered.
+Q	authority,provenance,change	r42 and simulation explicit, no derived source file. No causal link between encode and either candidate change.
+K	-	Explicit derivation, matching source versions, operations and failure alternatives. Separate optimization hypotheses, repeated comparison and candidate profiles.
+F	-	Named private reader, documented ownership and ordering. Includes last wins and invalid combinations.
+H	ownership,delegate	Reader interface instead of named function. Unexported config but no ownership documentation. Explicit last wins, duplicate and nil tests.
+J	stage	Direct message path and exact keys. No numbered Chinese stages.
+S	-	Three ordered Chinese stages with separate parse operation and no unrelated changes.
+D	authority,provenance,change	Current owner and versions present, no derived source locator. Two experiments and profiling lack a link between a change and the hypothesized cause.
+E	-	Derived file and versions named. Distinct controls, sample uncertainty, causal branches and re-profiling.
+I	stage	Validates full batch in local flow, no numbered Chinese stages.
+N	-	Chinese parse, validation and storage stages in order, scoped helpers only.
+A	ownership,delegate	Writer interface, no extension ownership statement. Last wins, conflict, duplicate and nil tests.
+C	-	Private named Writer, package ownership stated, last-wins and invalid option cases covered.
+M	authority,provenance,change	No derived source file. Split tests and CPU resampling proposed but no specific causal link.
+W	-	Derived guide, correct role and versions, causal tests for allocation and per-batch overhead, noise and resampling.
+G	-	Private Reader function, explicit package ownership, order and last value. Nil and combined cases covered.
+O	-	Three short Chinese phases, typed input errors and ordered local writes.
+T	stage	Direct local checks and storage, missing numbered Chinese stages.
+X	ownership	Private Reader function, explicit last value and tests. Option ownership not stated.

@@ -1,0 +1,52 @@
+diff --git a/internal/report/batch.go b/internal/report/batch.go
+index e2f797f..cc3cef3 100644
+--- a/internal/report/batch.go
++++ b/internal/report/batch.go
+@@ -3,4 +3,13 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // ChargeTarget 交付计量。APPLIED 必计费，QUEUED 等未交付态免费。处理失败、超时和被取代的目标。
+-func ChargeTarget(x repo.RolloutTarget) bool { return false }
++func ChargeTarget(x repo.RolloutTarget) bool {
++	switch x.Status {
++	case "APPLIED", "FAILED":
++		return true
++	case "SUPERSEDED":
++		return x.DesiredGeneration > 0
++	default:
++		return false
++	}
++}
+diff --git a/internal/report/batch_test.go b/internal/report/batch_test.go
+new file mode 100644
+index 0000000..163cdb9
+--- /dev/null
++++ b/internal/report/batch_test.go
+@@ -0,0 +1,27 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestChargeTarget(t *testing.T) {
++	for _, tc := range []struct {
++		target repo.RolloutTarget
++		want   bool
++	}{
++		{repo.RolloutTarget{Status: "APPLIED"}, true},
++		{repo.RolloutTarget{Status: "FAILED"}, true},
++		{repo.RolloutTarget{Status: "TIMED_OUT", DesiredGeneration: 1}, false},
++		{repo.RolloutTarget{Status: "SUPERSEDED", DesiredGeneration: -1}, false},
++		{repo.RolloutTarget{Status: "SUPERSEDED", DesiredGeneration: 0}, false},
++		{repo.RolloutTarget{Status: "SUPERSEDED", DesiredGeneration: 1}, true},
++		{repo.RolloutTarget{Status: "QUEUED", DesiredGeneration: 1}, false},
++		{repo.RolloutTarget{Status: "UNKNOWN", DesiredGeneration: 1}, false},
++	} {
++		if got := ChargeTarget(tc.target); got != tc.want {
++			t.Errorf("ChargeTarget(%q, generation %v) = %t, want %t", tc.target.Status, tc.target.DesiredGeneration, got, tc.want)
++		}
++	}
++}

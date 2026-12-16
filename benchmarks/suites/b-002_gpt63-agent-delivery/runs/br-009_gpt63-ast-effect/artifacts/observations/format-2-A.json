@@ -1,0 +1,79 @@
+{
+  "id": "format-2-A",
+  "tree": "75894ca584c3d31fe5656d008182bb64248e7915",
+  "code": 0,
+  "wall_s": 138.059,
+  "usage": {
+    "input_tokens": 437268,
+    "cached_input_tokens": 410321,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4266,
+    "reasoning_output_tokens": 516
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 15,
+  "events_sha256": "e19566ae392459f78a302cf0bdeb92a6460e1496adf6f34d45b76f55ba8e89bc",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M parser.go\n M prettifier.go\n M prettifier_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "parser.go": "2fb00b7d4fbce4918b73e25d5e552b71bb94948d6560a89f6b01d8faa6b4d475",
+    "prettifier.go": "2c36912fcc8d17724c8e2c9493d509232fb9c26a801a9b1b9e32e35fcf66281b",
+    "prettifier_test.go": "a43ab95c5d2e3417c252eade61f2bd8a98b40871d9297caa6d298deabc4dc953"
+  },
+  "tests_changed": [
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.249s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 1,
+    "output": "--- FAIL: TestPrettifySuccess (0.00s)\n    prettifier_test.go:113: unexpected query after prettifying;\n        got\n        {\"3foo\",bar=\"baz\"}\n        want\n        {\"3foo\", bar=\"baz\"}\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.455s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+  },
+  "values": [
+    "visits{job=\"api\"}",
+    "{\"3visits\",zone=\"w\"}",
+    "m{\"1st\"=\"yes\"}",
+    "sum(rate({\"3qps\",pod=\"α\"}[5m])) by(job)",
+    "{\n  \"3long_metric_identifier\",\n  \"3key\"=\"very very very very very very very very very very very long string\"\n}",
+    "温度{房间=\"东\"}",
+    "foo{job=\"api\"}",
+    "sum(rate(bar[5m])) by(job)"
+  ],
+  "residual_probes": [
+    1,
+    3,
+    4
+  ],
+  "regressions": [],
+  "missed": 1,
+  "accepted": false,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestPrettifySuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "prettifier_test.go:105: unexpected query after prettifying;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  }
+}

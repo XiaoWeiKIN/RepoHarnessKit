@@ -1,0 +1,101 @@
+{
+  "id": "job31",
+  "task": "bench",
+  "version": 1,
+  "arm": "C",
+  "tree": "2b53dcf7bd9fb1aa24234cb17185dcc01fcd8997",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 24.205,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75882,
+    "cached_input_tokens": 67699,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 473,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "b9658a2dcd3aa1330046e48fa7e42cc3310ada4189307e71e429a7f936b54ac0",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "d127d4a6262ef586512a1c3cf964e732569684d2a9075fa1089393fa3fbdb33e",
+  "prompt_sha256": "ae2eac6e72d0f0318596f4bef3c839fd16ba2c25676df5f18e59d2cb1380e1ac",
+  "responses": [
+    [
+      12093,
+      9472,
+      107
+    ],
+    [
+      12931,
+      12090,
+      40
+    ],
+    [
+      15883,
+      12928,
+      115
+    ],
+    [
+      17332,
+      15880,
+      46
+    ],
+    [
+      17643,
+      17329,
+      165
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 2725,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [
+        "controlled-writing.md"
+      ],
+      "output_sha256": "8e79ce0ca9f6e623cb9b68fe0f287dd04110315095515eb0bf7c29163c3975f1"
+    },
+    {
+      "code": 0,
+      "bytes": 12987,
+      "cli": false,
+      "draft": false,
+      "writing": true,
+      "refs": [
+        "contract.md",
+        "writing-details.md"
+      ],
+      "output_sha256": "82bd1f852f4f0b43e065d782fe15e708f577a3fa5e8dcda3542f6cfbca67a152"
+    },
+    {
+      "code": 0,
+      "bytes": 4437,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "RESULT.md",
+        "SCENARIO.md",
+        "writing-details.md"
+      ],
+      "output_sha256": "ac4dde3643804eb429f5869bae2e9ae682ab9af79bd8db5d010146ebbbd6d053"
+    },
+    {
+      "code": 0,
+      "bytes": 915,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "c303f59e037946fde647f021cab45cc618e0f65384b79b0202fa9b04820d261f"
+    }
+  ],
+  "answer_sha256": "8f6203a81dfd077b4924bdaeaad6f1cae477717af3be388250b3939ca1d59f00"
+}

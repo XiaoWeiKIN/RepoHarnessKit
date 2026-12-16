@@ -1,0 +1,152 @@
+{
+  "id": "job23",
+  "task": "merge",
+  "version": 1,
+  "arm": "C",
+  "tree": "8082a12e77728c55cde3608fee7bc0bca31cf944",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 51.24,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 84431,
+    "cached_input_tokens": 78524,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1401,
+    "reasoning_output_tokens": 8
+  },
+  "events_sha256": "aa67a1b49019b043017238d2102e0597fa2bad6b44e50b449d0eb2629769cea7",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "concurrency/runner.go",
+    "concurrency/runner_merge_test.go"
+  ],
+  "patch_sha256": "dd48795405c76b42d03fb97d235e344c6677bd3729ce90f026b84e8b73bf6cc5",
+  "trace": {
+    "usage": [
+      [
+        11914,
+        9472,
+        87
+      ],
+      [
+        12949,
+        11911,
+        66
+      ],
+      [
+        13925,
+        12946,
+        1072
+      ],
+      [
+        15070,
+        13922,
+        38
+      ],
+      [
+        15238,
+        15051,
+        37
+      ],
+      [
+        15335,
+        15222,
+        101
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3338
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3391
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 166
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 154
+      }
+    ],
+    "log_sha256": "004090805bb04c9ca0708d2f5153cf86bc7b362fe6b4fbebb4d7986a3b7b38f9"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestForEachJobNonpositiveConcurrency": "pass",
+      "TestForEachJobMergeResults": "pass",
+      "TestForEachJobMergeResultsEmpty": "pass",
+      "TestForEachJobMergeResultsDiscardsPartialResults": "pass",
+      "TestForEachJobMergeResultsCanceled": "pass",
+      "TestForEachUser": "pass",
+      "TestForEachUser_ShouldContinueOnErrorButReturnIt": "pass",
+      "TestForEachUser_ShouldReturnImmediatelyOnNoUsersProvided": "pass",
+      "TestForEachJob": "pass",
+      "TestForEachJob_ShouldBreakOnFirstError_ContextCancellationHandled": "pass",
+      "TestForEachJob_ShouldBreakOnFirstError_ContextCancellationUnhandled": "pass",
+      "TestForEachJob_ShouldReturnImmediatelyOnNoJobsProvided": "pass",
+      "TestForEach": "pass",
+      "TestForEach_ShouldBreakOnFirstError_ContextCancellationHandled": "pass",
+      "TestForEach_ShouldBreakOnFirstError_ContextCancellationUnhandled": "pass",
+      "TestForEach_ShouldReturnImmediatelyOnNoJobsProvided": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "concurrency/runner_merge_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkEmpty": "pass",
+      "TestRhkUnbounded": "pass",
+      "TestRhkExisting": "pass",
+      "TestRhkDiscard": "pass",
+      "TestRhkMerge": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Empty": true,
+    "Unbounded": true,
+    "Existing": true,
+    "Discard": true,
+    "Merge": true,
+    "Legacy": true
+  }
+}

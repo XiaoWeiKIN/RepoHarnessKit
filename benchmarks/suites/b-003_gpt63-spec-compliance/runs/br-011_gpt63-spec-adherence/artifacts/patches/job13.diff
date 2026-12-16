@@ -1,0 +1,187 @@
+diff --git a/entry.go b/entry.go
+index 539a1e3..22798af 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,10 @@ package ingest
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"fmt"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -19,4 +22,69 @@ type Sink interface {
+ }
+ 
+ // Ingest consumes one message from the queue.
+-func Ingest(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Ingest(ctx context.Context, body []byte, dst Sink) error {
++	// 1. 检查消息格式。
++	var rows []map[string]json.RawMessage
++	if !utf8.Valid(body) {
++		return fmt.Errorf("%w: body must be UTF-8 JSON", ErrInput)
++	}
++	if err := json.Unmarshal(body, &rows); err != nil {
++		return &inputError{"body must be a JSON array of objects", err}
++	}
++	if len(rows) == 0 {
++		return fmt.Errorf("%w: body must be a nonempty JSON array of objects", ErrInput)
++	}
++
++	// 2. 校验整批并转换为领域记录。
++	items := make([]Item, len(rows))
++	for i, row := range rows {
++		if row == nil {
++			return fmt.Errorf("%w: item[%d] must be an object", ErrInput, i)
++		}
++		if row["trace_id"] == nil {
++			return fmt.Errorf("%w: item[%d].trace_id is required", ErrInput, i)
++		}
++		var id string
++		if err := json.Unmarshal(row["trace_id"], &id); err != nil || !validID(id) {
++			return &inputError{fmt.Sprintf("item[%d].trace_id must be 2-12 uppercase ASCII letters", i), err}
++		}
++		if row["ttl_ms"] == nil {
++			return fmt.Errorf("%w: item[%d].ttl_ms is required", ErrInput, i)
++		}
++		var ttl *int
++		if err := json.Unmarshal(row["ttl_ms"], &ttl); err != nil || ttl == nil || *ttl < 0 || *ttl > 600 {
++			return &inputError{fmt.Sprintf("item[%d].ttl_ms must be an integer in [0, 600]", i), err}
++		}
++		items[i] = Item{ID: id, TTLMillis: *ttl}
++	}
++
++	// 3. 按消息顺序写入，遇错即停。
++	for _, item := range items {
++		if err := dst.Save(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func validID(id string) bool {
++	if len(id) < 2 || len(id) > 12 {
++		return false
++	}
++	for i := 0; i < len(id); i++ {
++		if id[i] < 'A' || id[i] > 'Z' {
++			return false
++		}
++	}
++	return true
++}
++
++// 保留解析原因供 errors.As 检查，避免在错误文本中输出消息内容。
++type inputError struct {
++	expectation string
++	cause       error
++}
++
++func (e *inputError) Error() string        { return ErrInput.Error() + ": " + e.expectation }
++func (e *inputError) Is(target error) bool { return target == ErrInput }
++func (e *inputError) Unwrap() error        { return e.cause }
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..9bbc763
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,95 @@
++package ingest
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Save(_ context.Context, item Item) error {
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++const batch = `[
++	{"trace_id":"ZA","ttl_ms":0,"notes":{"private":true},"TTL_MS":123},
++	{"ttl_ms":600,"trace_id":"ABCDEFGHIJKL"},
++	{"trace_id":"ZA","ttl_ms":47}
++]`
++
++func TestIngest(t *testing.T) {
++	want := []Item{{ID: "ZA", TTLMillis: 0}, {ID: "ABCDEFGHIJKL", TTLMillis: 600}, {ID: "ZA", TTLMillis: 47}}
++	var dst recordingSink
++	if err := Ingest(t.Context(), []byte(batch), &dst); err != nil {
++		t.Fatal(err)
++	}
++	if !slices.Equal(dst.calls, want) {
++		t.Fatalf("saved %v, want %v", dst.calls, want)
++	}
++
++	failure := errors.New("store unavailable")
++	dst = recordingSink{failAt: 2, err: failure}
++	err := Ingest(t.Context(), []byte(batch), &dst)
++	if !errors.Is(err, failure) || errors.Is(err, ErrInput) || !slices.Equal(dst.calls, want[:2]) {
++		t.Fatalf("got %v, calls %v", err, dst.calls)
++	}
++}
++
++func TestIngestInvalid(t *testing.T) {
++	const prefix = `[{"trace_id":"OK","ttl_ms":7,"notes":"confidential"},`
++	for _, tc := range []struct{ name, body, field string }{
++		{"empty", "", "body"},
++		{"null", "null", "body"},
++		{"object", "{}", "body"},
++		{"empty array", "[]", "body"},
++		{"trailing", batch + " {}", "body"},
++		{"syntax", prefix + "!]", "body"},
++		{"null row", prefix + "null]", "object"},
++		{"scalar", prefix + "1]", "object"},
++		{"missing id", prefix + `{"TRACE_ID":"AB","ttl_ms":1}]`, "trace_id"},
++		{"null id", prefix + `{"trace_id":null,"ttl_ms":1}]`, "trace_id"},
++		{"numeric id", prefix + `{"trace_id":42,"ttl_ms":1}]`, "trace_id"},
++		{"short", prefix + `{"trace_id":"A","ttl_ms":1}]`, "trace_id"},
++		{"long", prefix + `{"trace_id":"ABCDEFGHIJKLM","ttl_ms":1}]`, "trace_id"},
++		{"lowercase", prefix + `{"trace_id":"secret","ttl_ms":1}]`, "trace_id"},
++		{"space", prefix + `{"trace_id":" AB","ttl_ms":1}]`, "trace_id"},
++		{"unicode", prefix + `{"trace_id":"ÉA","ttl_ms":1}]`, "trace_id"},
++		{"missing ttl", prefix + `{"trace_id":"AB","TTL_MS":1}]`, "ttl_ms"},
++		{"null ttl", prefix + `{"trace_id":"AB","ttl_ms":null}]`, "ttl_ms"},
++		{"string", prefix + `{"trace_id":"AB","ttl_ms":"0"}]`, "ttl_ms"},
++		{"fraction", prefix + `{"trace_id":"AB","ttl_ms":1.25}]`, "ttl_ms"},
++		{"negative", prefix + `{"trace_id":"AB","ttl_ms":-1}]`, "ttl_ms"},
++		{"large", prefix + `{"trace_id":"AB","ttl_ms":601}]`, "ttl_ms"},
++		{"overflow", prefix + `{"trace_id":"AB","ttl_ms":99999999999999999999999}]`, "ttl_ms"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			var dst recordingSink
++			err := Ingest(t.Context(), []byte(tc.body), &dst)
++			if !errors.Is(err, ErrInput) || !strings.Contains(err.Error(), tc.field) || len(dst.calls) != 0 {
++				t.Fatalf("got %v, calls %v", err, dst.calls)
++			}
++			for _, private := range []string{"secret", "confidential", "999999", "!"} {
++				if strings.Contains(err.Error(), private) {
++					t.Fatalf("input leaked in %v", err)
++				}
++			}
++			var syntax *json.SyntaxError
++			var mismatch *json.UnmarshalTypeError
++			if tc.name == "syntax" && !errors.As(err, &syntax) || tc.name == "string" && !errors.As(err, &mismatch) {
++				t.Fatalf("missing JSON cause in %v", err)
++			}
++		})
++	}
++}

@@ -1,0 +1,25 @@
+{
+  "job16": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "fail",
+      "TestAbsent": "fail",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "probe_test.go:19: duplicate=83",
+      "probe_test.go:25: invalid state, lost identity or no diagnostic invalid configuration",
+      "probe_test.go:29: explicit nil",
+      "probe_test.go:35: capability not named capability unavailable"
+    ],
+    "build_failure": false
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "job01",
+  "task": "ingest",
+  "version": 1,
+  "arm": "A",
+  "tree": "49fef11b742933f74e40bd7127475a5adfa568e8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 52.48,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 62649,
+    "cached_input_tokens": 58311,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1602,
+    "reasoning_output_tokens": 34
+  },
+  "events_sha256": "3d7485ecc979b9c1392d5ab0d262357a8d2b8425c50841b7c57af17fbfe14cfe",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "first_tokens": 2352,
+    "usage_sum": [
+      62649,
+      58311,
+      1602
+    ],
+    "per_response": [
+      [
+        11736,
+        9472,
+        88
+      ],
+      [
+        12035,
+        11733,
+        30
+      ],
+      [
+        12295,
+        12032,
+        418
+      ],
+      [
+        12785,
+        12292,
+        935
+      ],
+      [
+        13798,
+        12782,
+        131
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "61b74c1018746f4e9c9310e4b77aff9f95e1f7cb0297b2d9cece0b8131104fc7",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "593af47140f599d6a019161d04d195eec977ae54fe30c076fd75167ab312ccf8",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.312s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestBatch/success": "fail",
+        "TestIngestBatch/stop_on_failure": "fail",
+        "TestIngestBatch": "fail",
+        "TestIngestRejectsBeforeSaving": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:50: Save calls = [{AB 1} {ABCDEFGHIJKL 601} {AB 43}], want [{AB 0} {ABCDEFGHIJKL 600} {AB 42}]",
+        "entry_test.go:50: Save calls = [{AB 1} {ABCDEFGHIJKL 601}], want [{AB 0} {ABCDEFGHIJKL 600}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestBatch/success": "pass",
+        "TestIngestBatch/stop_on_failure": "pass",
+        "TestIngestBatch": "pass",
+        "TestIngestRejectsBeforeSaving": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:74: unexpected Save for \"\""
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

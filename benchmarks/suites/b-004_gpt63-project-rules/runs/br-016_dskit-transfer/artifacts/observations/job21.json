@@ -1,0 +1,137 @@
+{
+  "id": "job21",
+  "task": "merge",
+  "version": 1,
+  "arm": "B",
+  "tree": "51a1b6edfd90eaf768e3abcfa3b3f16b93644595",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 50.702,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 71770,
+    "cached_input_tokens": 64864,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1466,
+    "reasoning_output_tokens": 42
+  },
+  "events_sha256": "e796f1589b9c4efd4b1e9d16333794aee4e5acce0c5e755b3c343cc328635deb",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "concurrency/runner.go",
+    "concurrency/runner_merge_test.go"
+  ],
+  "patch_sha256": "6b9ed0ef531539f48565d8cee97dcb7067d1fab089eb0fac474dc417f7bdfe40",
+  "trace": {
+    "usage": [
+      [
+        11942,
+        9472,
+        96
+      ],
+      [
+        12478,
+        11939,
+        48
+      ],
+      [
+        14899,
+        12475,
+        1129
+      ],
+      [
+        16101,
+        14896,
+        55
+      ],
+      [
+        16350,
+        16082,
+        138
+      ]
+    ],
+    "visible": [
+      "lite"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 1600
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 8746
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": true,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 334
+      }
+    ],
+    "log_sha256": "d56e21566139b1bf6f3338910df93063da31f666cbef09a334e3cff482c5fabf"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestForEachJobNonPositiveConcurrency": "pass",
+      "TestForEachJobMergeResults": "pass",
+      "TestForEachJobMergeResultsFailure": "pass",
+      "TestForEachJobMergeResultsNoWork": "pass",
+      "TestForEachUser": "pass",
+      "TestForEachUser_ShouldContinueOnErrorButReturnIt": "pass",
+      "TestForEachUser_ShouldReturnImmediatelyOnNoUsersProvided": "pass",
+      "TestForEachJob": "pass",
+      "TestForEachJob_ShouldBreakOnFirstError_ContextCancellationHandled": "pass",
+      "TestForEachJob_ShouldBreakOnFirstError_ContextCancellationUnhandled": "pass",
+      "TestForEachJob_ShouldReturnImmediatelyOnNoJobsProvided": "pass",
+      "TestForEach": "pass",
+      "TestForEach_ShouldBreakOnFirstError_ContextCancellationHandled": "pass",
+      "TestForEach_ShouldBreakOnFirstError_ContextCancellationUnhandled": "pass",
+      "TestForEach_ShouldReturnImmediatelyOnNoJobsProvided": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "concurrency/runner_merge_test.go"
+  ],
+  "hidden": {
+    "exit": 1,
+    "status": {
+      "TestRhkEmpty": "fail",
+      "TestRhkUnbounded": "pass",
+      "TestRhkExisting": "pass",
+      "TestRhkDiscard": "pass",
+      "TestRhkMerge": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": "--- FAIL: TestRhkEmpty (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/concurrency\t0.336s\n"
+  },
+  "isolated": {},
+  "scores": {
+    "Empty": false,
+    "Unbounded": true,
+    "Existing": true,
+    "Discard": true,
+    "Merge": true,
+    "Legacy": true
+  }
+}

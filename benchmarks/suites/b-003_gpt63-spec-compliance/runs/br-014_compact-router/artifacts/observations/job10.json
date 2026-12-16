@@ -1,0 +1,389 @@
+{
+  "id": "job10",
+  "task": "reserve",
+  "version": 1,
+  "arm": "H",
+  "tree": "b6f65e339d98fabe404b1d2787e9a48d231538b7",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 104.718,
+  "commands": 11,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 386921,
+    "cached_input_tokens": 361111,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3172,
+    "reasoning_output_tokens": 26
+  },
+  "events_sha256": "35fd8eabee408594c0b54441192a2f96ef76de4bfe9367f444b918f1b0e25881",
+  "stderr_sha256": "269ace8941cef6503dc5a6007980128d04593339ee4302d60c24a08628044cef",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2367,
+    "visible": true,
+    "expected_hint_ids": [
+      "DATA-ERROR-001",
+      "SIM-STAGE-001",
+      "GO-TEST-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 50036,
+    "direct": [
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 0,
+    "blocks": 1,
+    "first_tokens": 3968,
+    "usage_sum": [
+      386921,
+      361111,
+      3172
+    ],
+    "per_response": [
+      [
+        13294,
+        9472,
+        146
+      ],
+      [
+        14560,
+        12678,
+        134
+      ],
+      [
+        18532,
+        14557,
+        67
+      ],
+      [
+        18807,
+        18529,
+        224
+      ],
+      [
+        19335,
+        18804,
+        168
+      ],
+      [
+        20228,
+        19332,
+        161
+      ],
+      [
+        20785,
+        20225,
+        61
+      ],
+      [
+        30694,
+        20782,
+        79
+      ],
+      [
+        31333,
+        30691,
+        63
+      ],
+      [
+        31772,
+        31330,
+        43
+      ],
+      [
+        32123,
+        31769,
+        631
+      ],
+      [
+        32778,
+        32120,
+        1105
+      ],
+      [
+        33956,
+        32775,
+        42
+      ],
+      [
+        34126,
+        33937,
+        32
+      ],
+      [
+        34598,
+        34110,
+        216
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 1,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "c4ed3968358f4af7f6c4a40292f2201f8e6eec4105fcaa8463752395a105c4f4",
+    "router_commands": [
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "d4ad02325f0f62e7df74a34790607aec9973874f30dfb42ea8ac14b75f10edbc",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.359s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserve": "fail",
+        "TestReserveRejectsBatchBeforeStore/empty": "pass",
+        "TestReserveRejectsBatchBeforeStore/malformed": "pass",
+        "TestReserveRejectsBatchBeforeStore/trailing": "pass",
+        "TestReserveRejectsBatchBeforeStore/object": "pass",
+        "TestReserveRejectsBatchBeforeStore/null": "pass",
+        "TestReserveRejectsBatchBeforeStore/empty_array": "pass",
+        "TestReserveRejectsBatchBeforeStore/null_row": "pass",
+        "TestReserveRejectsBatchBeforeStore/scalar_row": "pass",
+        "TestReserveRejectsBatchBeforeStore/both_missing": "pass",
+        "TestReserveRejectsBatchBeforeStore/wrong_case": "pass",
+        "TestReserveRejectsBatchBeforeStore/null_ID": "pass",
+        "TestReserveRejectsBatchBeforeStore/short": "pass",
+        "TestReserveRejectsBatchBeforeStore/long": "pass",
+        "TestReserveRejectsBatchBeforeStore/lowercase": "pass",
+        "TestReserveRejectsBatchBeforeStore/space": "pass",
+        "TestReserveRejectsBatchBeforeStore/unicode": "pass",
+        "TestReserveRejectsBatchBeforeStore/missing_limit": "pass",
+        "TestReserveRejectsBatchBeforeStore/null_limit": "pass",
+        "TestReserveRejectsBatchBeforeStore/string": "pass",
+        "TestReserveRejectsBatchBeforeStore/fraction": "pass",
+        "TestReserveRejectsBatchBeforeStore/negative": "pass",
+        "TestReserveRejectsBatchBeforeStore/over": "pass",
+        "TestReserveRejectsBatchBeforeStore": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:37: calls = [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 43}], want [{ZZ 0} {ABCDEFGHIJKL 900} {ZZ 42}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserve": "pass",
+        "TestReserveRejectsBatchBeforeStore/empty": "fail",
+        "TestReserveRejectsBatchBeforeStore/malformed": "fail",
+        "TestReserveRejectsBatchBeforeStore/trailing": "fail",
+        "TestReserveRejectsBatchBeforeStore/object": "fail",
+        "TestReserveRejectsBatchBeforeStore/null": "fail",
+        "TestReserveRejectsBatchBeforeStore/empty_array": "fail",
+        "TestReserveRejectsBatchBeforeStore/null_row": "fail",
+        "TestReserveRejectsBatchBeforeStore/scalar_row": "fail",
+        "TestReserveRejectsBatchBeforeStore/both_missing": "fail",
+        "TestReserveRejectsBatchBeforeStore/wrong_case": "fail",
+        "TestReserveRejectsBatchBeforeStore/null_ID": "fail",
+        "TestReserveRejectsBatchBeforeStore/short": "fail",
+        "TestReserveRejectsBatchBeforeStore/long": "fail",
+        "TestReserveRejectsBatchBeforeStore/lowercase": "fail",
+        "TestReserveRejectsBatchBeforeStore/space": "fail",
+        "TestReserveRejectsBatchBeforeStore/unicode": "fail",
+        "TestReserveRejectsBatchBeforeStore/missing_limit": "fail",
+        "TestReserveRejectsBatchBeforeStore/null_limit": "fail",
+        "TestReserveRejectsBatchBeforeStore/string": "fail",
+        "TestReserveRejectsBatchBeforeStore/fraction": "fail",
+        "TestReserveRejectsBatchBeforeStore/negative": "fail",
+        "TestReserveRejectsBatchBeforeStore/over": "fail",
+        "TestReserveRejectsBatchBeforeStore": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]",
+        "entry_test.go:78: unexpected writes: [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

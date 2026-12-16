@@ -1,0 +1,57 @@
+{
+  "id": "job14",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/rollback",
+        "TestIncludeRelease/system_without_key",
+        "TestIncludeRelease/automatic_without_key",
+        "TestIncludeRelease/all_conditions_met",
+        "TestIncludeRelease"
+      ],
+      "digest": "8d0c391e5ba64bbd467cd722058c739710db14f63827e4c9211b9e0f76580dca"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/system_without_key",
+        "TestIncludeRelease/automatic_without_key",
+        "TestIncludeRelease/missing_rollback_target",
+        "TestIncludeRelease/missing_policy_revision",
+        "TestIncludeRelease/missing_automatic_key",
+        "TestIncludeRelease"
+      ],
+      "digest": "e46b064105f35bff4f954da4d1d11d5b856e84206b76013f16cdda55b52a2645"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/rollback",
+        "TestIncludeRelease/policy",
+        "TestIncludeRelease/system_without_key",
+        "TestIncludeRelease/automatic_without_key",
+        "TestIncludeRelease/all_conditions_met",
+        "TestIncludeRelease"
+      ],
+      "digest": "946f27dbb9fa075689eef0fca14bea3cb4ce21439f29e1b4dcf3c9185126649f"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestIncludeRelease/rollback",
+        "TestIncludeRelease/system_without_key",
+        "TestIncludeRelease/automatic_without_key",
+        "TestIncludeRelease/all_conditions_met",
+        "TestIncludeRelease"
+      ],
+      "digest": "78947fc7d8d224a78156d15e922193e6538333d0cf41a100174a00cbc99c8978"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

@@ -1,0 +1,13 @@
+import ("encoding/json";"regexp";"fmt")
+func ENTRY(ctx context.Context,body []byte,dst Sink) error{
+ var raw []struct{ID string `json:"KEY"`; V *int `json:"VAL"`}
+ if json.Unmarshal(body,&raw)!=nil || len(raw)==0{return ErrInput}
+ var rows []Item
+ for _,x:=range raw{
+ if !regexp.MustCompile("^[A-Z]{2,12}$").MatchString(x.ID){return fmt.Errorf("KEY must be uppercase: %w",ErrInput)}
+ if x.V==nil||*x.V<0||*x.V>MAX{return ErrInput}
+ rows=append(rows,Item{ID:x.ID,FIELD:*x.V})
+ }
+ for _,item:=range rows{if err:=dst.SAVE(ctx,item);err!=nil{return err}}
+ return nil
+}

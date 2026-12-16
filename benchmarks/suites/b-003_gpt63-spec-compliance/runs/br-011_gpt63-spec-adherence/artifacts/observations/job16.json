@@ -1,0 +1,190 @@
+{
+  "id": "job16",
+  "task": "archive",
+  "version": 2,
+  "arm": "H",
+  "tree": "e93e5c19020d92729d322b2eb3abb6be6e62c80f",
+  "code": 0,
+  "setup_s": 0.0013217499945312738,
+  "elapsed": 71.486,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 81033,
+    "cached_input_tokens": 75220,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2618,
+    "reasoning_output_tokens": 131
+  },
+  "events_sha256": "3d29077cc055e9f60fa4341cc2f700be5a6b8c1b955e2345945f04c3e342feb9",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "0bf6d8a21c26f03a40d3794d64d8fff624e37c760c51cbbdf07ea6aca17efdb3"
+  },
+  "patch_sha256": "5a3f2b1e6c06cabf3bed3ef0f0dd995db8021b3879b5985db0613636d9620abd",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.603s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "fail",
+        "TestInvalid/nil_writer": "fail",
+        "TestInvalid/typed_nil_writer": "fail",
+        "TestInvalid/zero_delay": "fail",
+        "TestInvalid/negative_delay": "fail",
+        "TestInvalid/zero_timeout": "fail",
+        "TestInvalid/equal": "fail",
+        "TestInvalid/conflict": "fail",
+        "TestInvalid": "fail",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:82: NewClient = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:105: nil writer followed by valid writer = (&{a {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "fail",
+        "TestSettings/defaults": "fail",
+        "TestSettings/timeout": "fail",
+        "TestSettings/delay": "fail",
+        "TestSettings/timeout_first": "fail",
+        "TestSettings/delay_first": "fail",
+        "TestSettings/last_wins": "fail",
+        "TestSettings": "fail",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_writer": "pass",
+        "TestInvalid/typed_nil_writer": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:20: Archive without writer = (\"\", <nil>)",
+        "client_test.go:20: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)",
+        "client_test.go:58: Archive without writer = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_writer": "pass",
+        "TestInvalid/typed_nil_writer": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:113: Archive = (\"receipt\", <nil>), writer called 1 times"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

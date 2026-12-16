@@ -1,0 +1,122 @@
+{
+  "id": "job09",
+  "task": "lookup",
+  "version": 1,
+  "arm": "A",
+  "tree": "d3837e5e6c159611110ad8bcf459e4fba00ea961",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 56.228,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 50027,
+    "cached_input_tokens": 45474,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2050,
+    "reasoning_output_tokens": 67
+  },
+  "events_sha256": "7b41b4ed760c14a3bcb8c496acef9f8a6a7459beb17711889974a4cd1ba7a25f",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "b751ff8aa0be5f564bc35fa89316ec18b9d88cf3365d9755c20e4d4f1496a75b"
+  },
+  "patch_sha256": "abc07116bc36f9a4c932ca2fa150ef169febe7b7f6eab54faeb63b3fc2ba1776",
+  "hidden": {
+    "exit": 1,
+    "tests": {},
+    "diagnostic": [
+      "./hidden_test.go:29:53: cannot use fn (variable of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does not implement Reader (missing method Lookup",
+      "./hidden_test.go:40:35: cannot use func(got context.Context, id string) (string, error) {…} (value of type func(got context.Context, id string) (string, error)) as Reader value in argument to WithReader: func(got context.Context, id string)",
+      "./hidden_test.go:45:35: cannot use func(context.Context, string) (string, error) {…} (value of type func(context.Context, string) (string, error)) as Reader value in argument to WithReader: func(context.Context, string) (string, error) does"
+    ],
+    "build_failure": true
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.439s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:70: NewClient(\"a\", [<nil>]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d1460]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d1350]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d1330]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d1310]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d12f0]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d12d0]) = (&{a {50 10 <nil>}}, <nil>)",
+        "client_test.go:70: NewClient(\"a\", [0x1022d12b0]) = (&{a {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:18: Lookup without reader = (\"\", <nil>)",
+        "client_test.go:49: Lookup without reader = (\"\", <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:99: Lookup = (\"value\", <nil>), reader = &{calls:1 ctx:0x140000ba280 id: id  err:0x14000090350}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

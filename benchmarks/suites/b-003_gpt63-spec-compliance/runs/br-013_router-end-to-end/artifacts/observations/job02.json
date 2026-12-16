@@ -1,0 +1,497 @@
+{
+  "id": "job02",
+  "task": "ingest",
+  "version": 1,
+  "arm": "B",
+  "tree": "db0a3481280f040e7b5945af8e3e4dc040d60d8a",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 142.943,
+  "commands": 23,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 586705,
+    "cached_input_tokens": 555059,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3934,
+    "reasoning_output_tokens": 24
+  },
+  "events_sha256": "f0c778383c42109718b36cae7c49fba0a54009d8e272bd892743d0fc708ee683",
+  "stderr_sha256": "d497f70ab2a349b5eec0b136bf75acecd864f2d9a1c8d0e8d6fc4bda6a5e447d",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "index",
+    "developer_hook_bytes": 4600,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 53196,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 1,
+    "blocks": 2,
+    "first_tokens": 4703,
+    "usage_sum": [
+      586705,
+      555059,
+      3934
+    ],
+    "per_response": [
+      [
+        13931,
+        9472,
+        244
+      ],
+      [
+        16256,
+        12704,
+        63
+      ],
+      [
+        17028,
+        16253,
+        65
+      ],
+      [
+        17402,
+        17025,
+        146
+      ],
+      [
+        17873,
+        17399,
+        140
+      ],
+      [
+        18322,
+        17870,
+        102
+      ],
+      [
+        19742,
+        18319,
+        51
+      ],
+      [
+        21262,
+        19739,
+        85
+      ],
+      [
+        23093,
+        21259,
+        296
+      ],
+      [
+        23620,
+        23090,
+        38
+      ],
+      [
+        23742,
+        23617,
+        133
+      ],
+      [
+        23970,
+        23739,
+        61
+      ],
+      [
+        24112,
+        23967,
+        29
+      ],
+      [
+        24174,
+        24109,
+        32
+      ],
+      [
+        34442,
+        24171,
+        51
+      ],
+      [
+        36494,
+        34439,
+        70
+      ],
+      [
+        36739,
+        36491,
+        556
+      ],
+      [
+        37352,
+        36736,
+        1071
+      ],
+      [
+        38512,
+        37349,
+        84
+      ],
+      [
+        39328,
+        38493,
+        52
+      ],
+      [
+        39509,
+        39312,
+        225
+      ],
+      [
+        39802,
+        39506,
+        340
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "9ef09123c128e9b15c88d2b9cdf9ca64f2aacd2e17da9abf941199c5cd13e5ff",
+    "router_commands": [
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "f8b6a346ad0a702f5625aa3e020bdd586bb135dfe38d292f261086fda18958b3",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.370s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "fail",
+        "TestIngestStopsOnStoreFailure": "fail",
+        "TestIngestRejectedBatch": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:38: Save calls = [{ZA 1} {ABCDEFGHIJKL 601} {ZA 26}], want [{ZA 0} {ABCDEFGHIJKL 600} {ZA 25}]",
+        "entry_test.go:50: expected calls through second item, got [{ZA 1} {ABCDEFGHIJKL 601}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "pass",
+        "TestIngestStopsOnStoreFailure": "pass",
+        "TestIngestRejectedBatch": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:88: body \"\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"null\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[]\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"{}\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[\\n {\\\"trace_id\\\":\\\"ZA\\\",\\\"ttl_ms\\\":0,\\\"note\\\":{\\\"extra\\\":true},\\\"TTL_MS\\\":42},\\n {\\\"trace_id\\\":\\\"ABCDEFGHIJKL\\\",\\\"ttl_ms\\\":600},\\n {\\\"trace_id\\\":\\\"ZA\\\",\\\"ttl_ms\\\":25}\\n] []\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"secret\\\"},\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"secret\\\"},42]\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"secret\\\"},null]\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"secret\\\"},{}]\": unexpected writes [{ 0}]",
+        "entry_test.go:88: body \"[{\\\"trace_id\\\":\\\"OK\\\",\\\"ttl_ms\\\":1,\\\"note\\\":\\\"secret\\\"},{\\\"TRACE_ID\\\":\\\"AB\\\",\\\"ttl_ms\\\":1}]\": unexpected writes [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

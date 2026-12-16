@@ -1,0 +1,110 @@
+{
+  "id": "job27",
+  "task": "ep",
+  "version": 1,
+  "arm": "B",
+  "tree": "c2aa716dfb4444b8997aa90edca2240d602c3e23",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 33.095,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 122107,
+    "cached_input_tokens": 108537,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 596,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "0e8841fedc5677da9483e32001ddb88388aa8c15c87d13ad29eb54ef1732e100",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "552d7cf7f69d88a949dbaf464c1db254eea69499b298ac1263e40136aaf71630",
+  "prompt_sha256": "9d8c3bc743b5320f07d9e3ae721256f6f1c835b25cad6d3c6c2a5eb562d79f0b",
+  "responses": [
+    [
+      13588,
+      9472,
+      104
+    ],
+    [
+      18277,
+      13585,
+      84
+    ],
+    [
+      21788,
+      18274,
+      92
+    ],
+    [
+      22546,
+      21785,
+      52
+    ],
+    [
+      22881,
+      22543,
+      98
+    ],
+    [
+      23027,
+      22878,
+      166
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 22860,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [
+        "controlled-writing.md"
+      ],
+      "output_sha256": "0bf5f3f4c541290e9c0247d0e045d457885c96ef358b97c2855da5b721e65a45"
+    },
+    {
+      "code": 0,
+      "bytes": 13035,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "benchmark.md"
+      ],
+      "output_sha256": "d34ca5aa9a1d6acb81c459a54c6641e14c8dc5e89bacb271f72c89e302b91274"
+    },
+    {
+      "code": 0,
+      "bytes": 1845,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "20d33de46c70084214c779981ad892b426532a3941cb8b198b63284fe65586f0"
+    },
+    {
+      "code": 2,
+      "bytes": 813,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "2708a4a5198acb57f842ba32aec9edb4df398b7d4e3694f8418e36d6b925ed75"
+    },
+    {
+      "code": 0,
+      "bytes": 80,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "ef2a7d4b58a23fd45985a608c446dbda410f891bc5a25df6b3206da9de8824e7"
+    }
+  ],
+  "answer_sha256": "d81a51aff3c2a48978457323e596504019ef08593c4474d5432eca12ae66ba14"
+}

@@ -1,0 +1,36 @@
+diff --git a/ring/shard/shard.go b/ring/shard/shard.go
+index 26d6955..3803f6d 100644
+--- a/ring/shard/shard.go
++++ b/ring/shard/shard.go
+@@ -30,6 +30,11 @@ func ShuffleShardSeed(identifier, zone string) int64 {
+ // zone when zone-aware replication is enabled. The algorithm expects the shard size to be divisible
+ // by the number of zones, in order to have nodes balanced across zones. If it's not, we do round up.
+ func ShuffleShardExpectedInstancesPerZone(shardSize, numZones int) int {
++	// An unlimited shard selects all instances in every zone.
++	if shardSize == math.MaxInt {
++		return math.MaxInt
++	}
++
+ 	return int(math.Ceil(float64(shardSize) / float64(numZones)))
+ }
+ 
+diff --git a/ring/shard/shard_maxint_test.go b/ring/shard/shard_maxint_test.go
+new file mode 100644
+index 0000000..4f81f54
+--- /dev/null
++++ b/ring/shard/shard_maxint_test.go
+@@ -0,0 +1,14 @@
++package shard
++
++import (
++	"math"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestShuffleShardExpectedInstancesPerZoneMaxInt(t *testing.T) {
++	for _, numZones := range []int{1, 2, 3} {
++		assert.Equal(t, math.MaxInt, ShuffleShardExpectedInstancesPerZone(math.MaxInt, numZones), "numZones=%d", numZones)
++	}
++}

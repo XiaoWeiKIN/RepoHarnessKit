@@ -1,0 +1,6 @@
+# dskit compatibility
+MaxInt means unlimited in every zone. Retry exhaustion yields to cancellation.
+Aggregate errors expose ordered children to Go traversal without losing formatting.
+Job fan-out treats nonpositive limits as unbounded. Failure discards partial results. Empty success returns a non-nil slice.
+Repeatable CSV flags append, ignoring empty calls. YAML replaces, accepts literal lists and emits one CSV scalar.
+Limits updates validate before replacing entries in place. Existing map views stay live. Clones isolate data but retain validation.

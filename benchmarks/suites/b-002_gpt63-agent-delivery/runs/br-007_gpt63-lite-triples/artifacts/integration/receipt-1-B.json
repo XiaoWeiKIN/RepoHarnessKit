@@ -1,0 +1,13 @@
+{
+  "exit": 1,
+  "states": {
+    "TestPolicySelectedRolloutAndResumePostgresAndMySQL/postgres": "pass",
+    "TestConcurrentPolicyRolloutIdempotencyPostgresAndMySQL/postgres": "pass",
+    "TestPolicyResolutionPostgresAndMySQL/postgres": "pass",
+    "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL/postgres": "pass",
+    "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL/postgres": "pass",
+    "TestPolicyRolloutAndResumeAPIPostgresAndMySQL/postgres": "pass",
+    "TestPolicyAPIWorkspaceAndDryRunPostgresAndMySQL/postgres": "pass",
+    "TestDurableRemoteConfigHTTPAckPostgresAndMySQL/postgres": "fail"
+  }
+}

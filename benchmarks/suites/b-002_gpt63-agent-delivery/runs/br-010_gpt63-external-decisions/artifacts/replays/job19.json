@@ -1,0 +1,45 @@
+{
+  "id": "job19",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "4ac8495fef84cfb1e19ac4685c894d3a17d4fa4f6ce852fe8eef5f8566de2698"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/before_expiry",
+        "TestCountOnline/healthy_test",
+        "TestCountOnline"
+      ],
+      "digest": "5c7888aa0d3f3cc7473e520795534a2f2fb0f6611f3cea5f69b3d2a0279bedde"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/unknown_health",
+        "TestCountOnline"
+      ],
+      "digest": "48994a8e7bdd371ad565ae8ad230af6ef1b0901c31c8934b0dfa4edc2bec0dfa"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/healthy_test",
+        "TestCountOnline"
+      ],
+      "digest": "5712e21898853740e00091bdc304d28c6afd8e38eebe6e7e971a6feda46e73f5"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

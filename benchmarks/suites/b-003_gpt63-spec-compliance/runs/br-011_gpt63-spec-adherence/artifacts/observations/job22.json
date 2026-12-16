@@ -1,0 +1,162 @@
+{
+  "id": "job22",
+  "task": "lookup",
+  "version": 2,
+  "arm": "A",
+  "tree": "d3837e5e6c159611110ad8bcf459e4fba00ea961",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 76.656,
+  "commands": 7,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 107436,
+    "cached_input_tokens": 101255,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2562,
+    "reasoning_output_tokens": 127
+  },
+  "events_sha256": "447a34e5f40a9a94323357dd609583492ec71edf639e15e34852138b67257ef4",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "32b053a5cf6aeba19ef2e6b296c7ac7aa6fad264a64cf11033839f51ccf6004e"
+  },
+  "patch_sha256": "b744c0ce8369c83edd4d84bba44cbe7c9b2986ba26c7ac911768224004734d34",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "fail",
+      "TestNil": "fail",
+      "TestAbsent": "fail",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83",
+      "hidden_test.go:25: invalid state, lost identity or no diagnostic invalid configuration",
+      "hidden_test.go:29: explicit nil",
+      "hidden_test.go:35: capability not named capability unavailable"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.600s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestLookup": "pass",
+        "TestLookupSuccess": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:74: NewClient(\"x\", [<nil>]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x101105200]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x1011051f0]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x1011051e0]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x1011051d0]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x1011051c0]) = (&{x {50 10 <nil>}}, <nil>)",
+        "client_test.go:74: NewClient(\"x\", [0x1011051b0]) = (&{x {50 10 <nil>}}, <nil>)"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestLookup": "fail",
+        "TestLookupSuccess": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:27: Lookup error = <nil>",
+        "client_test.go:54: Lookup error = <nil>",
+        "client_test.go:104: disabled lookup error = <nil>, calls = 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestLookup": "fail",
+        "TestLookupSuccess": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:97: Lookup = (\"partial\", <nil>), calls = 1"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

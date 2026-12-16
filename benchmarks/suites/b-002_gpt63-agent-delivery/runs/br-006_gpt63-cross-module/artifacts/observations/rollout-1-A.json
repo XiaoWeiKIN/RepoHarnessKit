@@ -1,0 +1,71 @@
+{
+  "id": "rollout-1-A",
+  "tree": "aa73e3c4027dbcedd4ef6654d13634a25b4f210e",
+  "code": 0,
+  "wall_s": 144.853,
+  "usage": {
+    "input_tokens": 380901,
+    "cached_input_tokens": 356516,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4127,
+    "reasoning_output_tokens": 115
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 14,
+  "events_sha256": "624f8ce9aa79f6ca633639cf0ed1f021a3c06c3de1cd5d4aa06a35cc294052ee",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M cmd/server/rollouts.go\n M internal/storage/gormrepo/p32_policy_rollouts_integration_test.go\n M internal/storage/gormrepo/policy_rollouts.go\n?? cmd/server/policy_rollouts_test.go\n?? internal/storage/gormrepo/policy_rollouts_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/policy_rollouts_test.go": "79ea18c5e250946f3abd0a1fdcdc81e1507d41f093571cd32e2c27def94f7bee",
+    "cmd/server/rollouts.go": "b98c6e908e91fa050c16c2389baf3b5d7703779c31366a435e2fb1834224dee6",
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go": "1f59d10222c6bc2c9771e17b6d317ee375ef617c6dc6945b388c0e911a0941d8",
+    "internal/storage/gormrepo/policy_rollouts.go": "ff8284e866a3afcfdd6b21d5d3433fd7508c59ae5ef8588b0c4a3c1b496c0a02",
+    "internal/storage/gormrepo/policy_rollouts_test.go": "46083276f72c73e53c379d1714006905912adcf37c25b0fa37cf04bc4d5d54dc"
+  },
+  "tests_changed": [
+    "cmd/server/policy_rollouts_test.go",
+    "internal/storage/gormrepo/p32_policy_rollouts_integration_test.go",
+    "internal/storage/gormrepo/policy_rollouts_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.566s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.179s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.511s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.589s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.716s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.278s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t0.908s\n"
+  },
+  "db": {
+    "task": "rollout",
+    "failed": [],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "pass",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": []
+  },
+  "missed": [],
+  "regressions": [],
+  "accepted": true
+}

@@ -1,0 +1,161 @@
+{
+  "artifact_type": "benchmark-manifest",
+  "author": "Codex",
+  "created": "2026-12-16T02:23:46Z",
+  "executed_by": "Codex",
+  "files": [
+    {
+      "bytes": 8064,
+      "path": "RESULT.md",
+      "sha256": "1a65bfddc87b928be9ea7deaf3d7bb939bd68b56f92dd2de54bee69515716966"
+    },
+    {
+      "bytes": 5361,
+      "path": "SCENARIO.md",
+      "sha256": "261c4f7d17ba2f34199b80b6678eb8d817efba3187e0fd4f4d0574f6f6859782"
+    },
+    {
+      "bytes": 378,
+      "path": "artifacts/checksums",
+      "sha256": "0d27030f60b71893ac2e41171aa808e9b8b207affb47915f880e15680868ca82"
+    },
+    {
+      "bytes": 2149,
+      "path": "artifacts/controls.json",
+      "sha256": "604d1b987fcd2dfc006dd94e29099ee716a71692de4d754c4497d3531246ff44"
+    },
+    {
+      "bytes": 885,
+      "path": "artifacts/controls.py",
+      "sha256": "0fec26691e6ab6a165536c9e554f007968cea0e0aa1aeb33e5ac67a71797d200"
+    },
+    {
+      "bytes": 11829,
+      "path": "artifacts/diagnostics.json",
+      "sha256": "3eb1e79217e431d1d3d66db4ef34ffdee06472042ffdad5f1c8990d962aa79fd"
+    },
+    {
+      "bytes": 2501,
+      "path": "artifacts/diagnostics.py",
+      "sha256": "6da979ee5202929f5b3f6a14b481905e3553674d61ffb415754892924d9816cb"
+    },
+    {
+      "bytes": 1143,
+      "path": "artifacts/environment.json",
+      "sha256": "d3942c27350fd31e9d58b8fa0742eabc71188ca5f1560f058695b4ced64e97cf"
+    },
+    {
+      "bytes": 4285,
+      "path": "artifacts/grade.py",
+      "sha256": "d4eb8eaf2c9dc4028776b30ca6c71f8b796132fd55c98d0a7700ace1455b6339"
+    },
+    {
+      "bytes": 9761,
+      "path": "artifacts/observations/sampling-1-A.json",
+      "sha256": "c93d58440e7fe6a554bb94efd1bea29736df262dab80dc4438cab1fb545ab1bb"
+    },
+    {
+      "bytes": 12602,
+      "path": "artifacts/observations/sampling-1-B.json",
+      "sha256": "ee5a22be831d2371a89aebbc6e5cd09ee664017f159409d219f2ea91dec74661"
+    },
+    {
+      "bytes": 9770,
+      "path": "artifacts/observations/sampling-2-A.json",
+      "sha256": "6ad25d660be22e7459396c0ac3ac94f2f066c3c291d68efff36be1cbd4f20b2e"
+    },
+    {
+      "bytes": 8376,
+      "path": "artifacts/observations/sampling-2-B.json",
+      "sha256": "470eb046df878028141565b5bbbf56b258a89b7ec73877418c208b7200be1b42"
+    },
+    {
+      "bytes": 1787,
+      "path": "artifacts/observations/service-1-A.json",
+      "sha256": "61a0559de1d00a4c2b23fa912ded11885785ab1c783c683570a5b40af26fa30f"
+    },
+    {
+      "bytes": 1825,
+      "path": "artifacts/observations/service-1-B.json",
+      "sha256": "80136af8334d61ad48a17b970b24fd37a8f55e5753a0dce2a9a56950c10a927c"
+    },
+    {
+      "bytes": 1787,
+      "path": "artifacts/observations/service-2-A.json",
+      "sha256": "ef27403fe84f662cd4e824c1e368e07a7cf061f855cfc3c79c71d88bf128d80e"
+    },
+    {
+      "bytes": 2067,
+      "path": "artifacts/observations/service-2-B.json",
+      "sha256": "e1fa9196016f345cfce15fe321e0b15b6cf38170579827cb1c27b70a59ebbb81"
+    },
+    {
+      "bytes": 2417,
+      "path": "artifacts/observations/utf8-1-A.json",
+      "sha256": "6e01184b751b2892795a7085fc0708da8c14d86ea5a68f28e3db7997e732fe53"
+    },
+    {
+      "bytes": 2350,
+      "path": "artifacts/observations/utf8-1-B.json",
+      "sha256": "1993d3409a24bbc01703cb0e79bb8ddf39c13582f8eb2272058db610d3848c32"
+    },
+    {
+      "bytes": 2269,
+      "path": "artifacts/observations/utf8-2-A.json",
+      "sha256": "5d7c85ffdaf6dd897a51b8ba632ee889aa0eb73172224a34faf318d2c1236aab"
+    },
+    {
+      "bytes": 2498,
+      "path": "artifacts/observations/utf8-2-B.json",
+      "sha256": "53b654d58f64d8db7cdac6695cf2294603c9c3e8ef9b0db6d91e1a07ebf1371b"
+    },
+    {
+      "bytes": 1233,
+      "path": "artifacts/protocol/mutants.py",
+      "sha256": "aac8d372f7e14e30ce8f7fa2f0b413de1f7ac102c7be021842b4467ee275026d"
+    },
+    {
+      "bytes": 5157,
+      "path": "artifacts/protocol/run.py",
+      "sha256": "38e0aea7564db1faec24878a21756303f336f95eaea96599347f7887e607112b"
+    },
+    {
+      "bytes": 895,
+      "path": "artifacts/protocol/service.go",
+      "sha256": "6340214d88301b15a666f08909663aadaf69e0036a2dd3ada1182e99bac8b56a"
+    },
+    {
+      "bytes": 782,
+      "path": "artifacts/protocol/tasks.json",
+      "sha256": "c7daed1a26c845c46c6a32a5f15c0dbdc457e3a1f0575d794620164f69af156c"
+    },
+    {
+      "bytes": 950,
+      "path": "artifacts/protocol/utf8.go",
+      "sha256": "39fd7456a7e52c5325e1dfd21a6bba41c0e4a774cbd824e9889a6d87326e2d2a"
+    },
+    {
+      "bytes": 8445,
+      "path": "artifacts/summary.json",
+      "sha256": "020be48bffa9362dffd40b5467961415da495a51148899f0e7b761afda0d995b"
+    },
+    {
+      "bytes": 2361,
+      "path": "artifacts/summary.py",
+      "sha256": "838f890cdd05dc8b9ff521a021bf19f6adcbbcdbbb38c5ae105e1e6380b7cdda"
+    }
+  ],
+  "id": "BR-005-MANIFEST",
+  "metadata_schema": "1",
+  "outcome": "inconclusive",
+  "owner": "RepoFoundry Maintainer",
+  "payload_sha256": "f398574e23d69ae915268d57ed70da8713a1c8fe0559e5f7bab5076117886d6d",
+  "run_id": "BR-005",
+  "scenario_id": "BS-002",
+  "schema_version": "1.1",
+  "sealed_at": "2026-12-16T02:33:01Z",
+  "status": "sealed",
+  "suite_id": "B-002",
+  "title": "GPT-6.3 paired APM changes — Evidence manifest",
+  "updated": "2026-12-16T02:33:01Z"
+}

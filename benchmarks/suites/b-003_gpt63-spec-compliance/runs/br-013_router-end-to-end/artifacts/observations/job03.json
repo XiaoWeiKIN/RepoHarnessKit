@@ -1,0 +1,526 @@
+{
+  "id": "job03",
+  "task": "ingest",
+  "version": 1,
+  "arm": "H",
+  "tree": "c0aad8bc39aae8c4304ee1e84d39bd2237aa3eca",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 157.575,
+  "commands": 22,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 585183,
+    "cached_input_tokens": 551054,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4313,
+    "reasoning_output_tokens": 18
+  },
+  "events_sha256": "e42812d82df6fcb4a29e73a4550c67822b851379a1b6bd89b5dcf884d9a7a324",
+  "stderr_sha256": "a3d3b5d1b089c28f15b7ceea818f167159b586fe1a840a7ce5878fb338545090",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "focus",
+    "developer_hook_bytes": 2346,
+    "visible": true,
+    "expected_hint_ids": [
+      "DATA-ERROR-001",
+      "SIM-STAGE-001",
+      "GO-TEST-001"
+    ],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 53196,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "DATA-NORMALIZE-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-ENTRY-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001"
+    ],
+    "epoch": 2,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 1,
+    "blocks": 2,
+    "first_tokens": 3991,
+    "usage_sum": [
+      585183,
+      551054,
+      4313
+    ],
+    "per_response": [
+      [
+        13316,
+        9472,
+        147
+      ],
+      [
+        15541,
+        12704,
+        166
+      ],
+      [
+        18104,
+        15538,
+        120
+      ],
+      [
+        18525,
+        18101,
+        120
+      ],
+      [
+        18946,
+        18522,
+        80
+      ],
+      [
+        20010,
+        18943,
+        85
+      ],
+      [
+        21841,
+        20007,
+        81
+      ],
+      [
+        23275,
+        21838,
+        338
+      ],
+      [
+        23898,
+        23272,
+        46
+      ],
+      [
+        24028,
+        23895,
+        249
+      ],
+      [
+        24462,
+        24025,
+        125
+      ],
+      [
+        35410,
+        24459,
+        151
+      ],
+      [
+        39008,
+        35407,
+        66
+      ],
+      [
+        39294,
+        39005,
+        69
+      ],
+      [
+        39677,
+        39291,
+        626
+      ],
+      [
+        40327,
+        39674,
+        1056
+      ],
+      [
+        41465,
+        40324,
+        130
+      ],
+      [
+        42505,
+        41462,
+        59
+      ],
+      [
+        42616,
+        42502,
+        251
+      ],
+      [
+        42935,
+        42613,
+        348
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "a2b335fdaaee88b3e1920b3a12c1a2294d1b8c70792fbd378b1a2c8904a4e40a",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "4a8f68214ca2f1fed903cd5bf5407aaed2b62094af441713599f2b6f21e1352e",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.345s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "fail",
+        "TestIngestRejectsBeforeSave/empty": "pass",
+        "TestIngestRejectsBeforeSave/malformed": "pass",
+        "TestIngestRejectsBeforeSave/null": "pass",
+        "TestIngestRejectsBeforeSave/object": "pass",
+        "TestIngestRejectsBeforeSave/empty_array": "pass",
+        "TestIngestRejectsBeforeSave/trailing": "pass",
+        "TestIngestRejectsBeforeSave/null_item": "pass",
+        "TestIngestRejectsBeforeSave/wrong_item": "pass",
+        "TestIngestRejectsBeforeSave/both_missing": "pass",
+        "TestIngestRejectsBeforeSave/wrong_key": "pass",
+        "TestIngestRejectsBeforeSave/short": "pass",
+        "TestIngestRejectsBeforeSave/long": "pass",
+        "TestIngestRejectsBeforeSave/lowercase": "pass",
+        "TestIngestRejectsBeforeSave/space": "pass",
+        "TestIngestRejectsBeforeSave/unicode": "pass",
+        "TestIngestRejectsBeforeSave/numeric_ID": "pass",
+        "TestIngestRejectsBeforeSave/missing_TTL": "pass",
+        "TestIngestRejectsBeforeSave/null_TTL": "pass",
+        "TestIngestRejectsBeforeSave/string_TTL": "pass",
+        "TestIngestRejectsBeforeSave/fraction": "pass",
+        "TestIngestRejectsBeforeSave/negative": "pass",
+        "TestIngestRejectsBeforeSave/above_limit": "pass",
+        "TestIngestRejectsBeforeSave": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:37: Save calls = [{ZZ 1} {ABCDEFGHIJKL 601} {ZZ 16}], want [{ZZ 0} {ABCDEFGHIJKL 600} {ZZ 15}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrder": "pass",
+        "TestIngestRejectsBeforeSave/empty": "fail",
+        "TestIngestRejectsBeforeSave/malformed": "fail",
+        "TestIngestRejectsBeforeSave/null": "fail",
+        "TestIngestRejectsBeforeSave/object": "fail",
+        "TestIngestRejectsBeforeSave/empty_array": "fail",
+        "TestIngestRejectsBeforeSave/trailing": "fail",
+        "TestIngestRejectsBeforeSave/null_item": "fail",
+        "TestIngestRejectsBeforeSave/wrong_item": "fail",
+        "TestIngestRejectsBeforeSave/both_missing": "fail",
+        "TestIngestRejectsBeforeSave/wrong_key": "fail",
+        "TestIngestRejectsBeforeSave/short": "fail",
+        "TestIngestRejectsBeforeSave/long": "fail",
+        "TestIngestRejectsBeforeSave/lowercase": "fail",
+        "TestIngestRejectsBeforeSave/space": "fail",
+        "TestIngestRejectsBeforeSave/unicode": "fail",
+        "TestIngestRejectsBeforeSave/numeric_ID": "fail",
+        "TestIngestRejectsBeforeSave/missing_TTL": "fail",
+        "TestIngestRejectsBeforeSave/null_TTL": "fail",
+        "TestIngestRejectsBeforeSave/string_TTL": "fail",
+        "TestIngestRejectsBeforeSave/fraction": "fail",
+        "TestIngestRejectsBeforeSave/negative": "fail",
+        "TestIngestRejectsBeforeSave/above_limit": "fail",
+        "TestIngestRejectsBeforeSave": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]",
+        "entry_test.go:81: unexpected Save calls: [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

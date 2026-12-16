@@ -1,0 +1,119 @@
+{
+  "id": "job01",
+  "task": "shard",
+  "version": 1,
+  "arm": "A",
+  "tree": "6829eaa094c3c575edbbe183b6a11b24347b9cb4",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 29.767,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 57542,
+    "cached_input_tokens": 50479,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 597,
+    "reasoning_output_tokens": 86
+  },
+  "events_sha256": "afc3afe5d666c5bcfd2de2a7cc9d468a17719e64c75470769355305e17aa20d5",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "ring/shard/shard.go",
+    "ring/shard/shard_maxint_test.go"
+  ],
+  "patch_sha256": "daade8e7508d736cfff8dceda46af3855e30f139613816f21025fef432eef1f1",
+  "trace": {
+    "usage": [
+      [
+        11750,
+        9472,
+        82
+      ],
+      [
+        13056,
+        11747,
+        191
+      ],
+      [
+        16210,
+        13053,
+        218
+      ],
+      [
+        16526,
+        16207,
+        106
+      ]
+    ],
+    "visible": [],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3079
+      },
+      {
+        "exit": 1,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 7619
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 106
+      }
+    ],
+    "log_sha256": "56c03f4020372154fad1bb64d1448365935a7e687205ec1a9add9f88d633db2e"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestShuffleShardExpectedInstancesPerZoneMaxInt": "pass",
+      "TestShuffleShardExpectedInstancesPerZone": "pass",
+      "TestShuffleShardExpectedInstances": "pass",
+      "TestYoloBuf": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "ring/shard/shard_maxint_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkUnlimited": "pass",
+      "TestRhkOne": "pass",
+      "TestRhkRound": "pass",
+      "TestRhkZero": "pass",
+      "TestRhkTotal": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Unlimited": true,
+    "One": true,
+    "Round": true,
+    "Zero": true,
+    "Total": true,
+    "Legacy": true
+  }
+}

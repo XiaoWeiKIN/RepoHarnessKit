@@ -1,0 +1,141 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..5f990bc 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"unicode/utf8"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -18,5 +20,39 @@ type Sink interface {
+ 	Store(context.Context, Item) error
+ }
+ 
+-// Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++// Reserve validates the entire message before storing items in order.
++// A store failure leaves earlier writes in place.
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// Match property names exactly and keep confidential input out of errors.
++	var records []map[string]json.RawMessage
++	if !utf8.Valid(body) || json.Unmarshal(body, &records) != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		if json.Unmarshal(record["zone_id"], &id) != nil || len(id) < 2 || len(id) > 12 {
++			return ErrInput
++		}
++		for _, c := range id {
++			if c < 'A' || c > 'Z' {
++				return ErrInput
++			}
++		}
++
++		// JSON null must be distinguished from a valid zero.
++		var limit *int
++		if json.Unmarshal(record["limit_mb"], &limit) != nil || limit == nil || *limit < 0 || *limit > 900 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, LimitMB: *limit}
++	}
++
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..d591409
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,79 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	ctx    context.Context
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Store(ctx context.Context, item Item) error {
++	s.ctx = ctx
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++func TestReserveBatch(t *testing.T) {
++	body := []byte(`[
++		{"zone_id":"ZZ","limit_mb":0,"notes":{"private":[true,null]}},
++		{"limit_mb":900,"zone_id":"ABCDEFGHIJKL","ZONE_ID":"XX"},
++		{"zone_id":"Z\u005a","limit_mb":42}
++	]`)
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 42}}
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	var dst recordingSink
++	if err := Reserve(ctx, body, &dst); err != nil {
++		t.Fatal(err)
++	}
++	if dst.ctx != ctx || !slices.Equal(dst.calls, want) {
++		t.Fatalf("unexpected store calls %v, context forwarded = %t", dst.calls, dst.ctx == ctx)
++	}
++
++	cause := errors.New("unavailable")
++	dst = recordingSink{failAt: 2, err: fmt.Errorf("store: %w", cause)}
++	err := Reserve(ctx, body, &dst)
++	if !errors.Is(err, cause) || errors.Is(err, ErrInput) || !slices.Equal(dst.calls, want[:2]) {
++		t.Fatalf("store failure: calls %v, error %v", dst.calls, err)
++	}
++}
++
++func TestReserveRejectsWholeMessage(t *testing.T) {
++	const valid = `{"zone_id":"AB","limit_mb":1,"notes":"secret"}`
++	check := func(body string) {
++		t.Helper()
++		var dst recordingSink
++		err := Reserve(context.Background(), []byte(body), &dst)
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "secret") || len(dst.calls) != 0 {
++			t.Errorf("body %q: calls %v, error %v", body, dst.calls, err)
++		}
++	}
++	for _, body := range []string{"", "null", "[]", valid, "[" + valid, "[" + valid + "] []", "[" + valid + ",]"} {
++		check(body)
++	}
++	for _, bad := range []string{
++		"null", "[]", "false", "{}", `{"zone_id":"AB"}`, `{"limit_mb":0}`,
++		`{"ZONE_ID":"AB","limit_mb":0}`, `{"zone_id":"AB","LIMIT_MB":0}`,
++		`{"zone_id":"AB","limit_mb":1,"notes":"` + "\xff" + `"}`,
++	} {
++		check("[" + valid + "," + bad + "]")
++	}
++	for _, id := range []string{`""`, `"A"`, `"ABCDEFGHIJKLM"`, `"Ab"`, `"A1"`, `"AB "`, `"ÉA"`, "null", "42"} {
++		check("[" + valid + `,{"zone_id":` + id + `,"limit_mb":1}]`)
++	}
++	for _, limit := range []string{"null", "-1", "901", "1.5", "1e2", "true", `"secret"`, "9999999999999999999999"} {
++		check("[" + valid + `,{"zone_id":"AB","limit_mb":` + limit + `}]`)
++	}
++}

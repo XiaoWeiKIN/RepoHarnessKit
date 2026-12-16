@@ -1,0 +1,51 @@
+{
+  "id": "job06",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/timed_out",
+        "TestPageOperator/unsupported",
+        "TestPageOperator"
+      ],
+      "digest": "e242fa69f57e547bf963d391f912e38d0d6439649619ca3efa6e14d000ab6574"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/unsupported",
+        "TestPageOperator"
+      ],
+      "digest": "c0ab1e647bae5e627b49a5fa6ae67e51db507a2cb1f2c508b31c19bc9125d520"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/timed_out",
+        "TestPageOperator"
+      ],
+      "digest": "a60d422d800f6e829e0cb5e0e62dde25ba0ba3e048a7ed8f9c72fc38d1638655"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/timed_out",
+        "TestPageOperator/unsupported",
+        "TestPageOperator/waiting_at_threshold",
+        "TestPageOperator/waiting_above_threshold",
+        "TestPageOperator"
+      ],
+      "digest": "28c51af97bd65895aaa0cee97674ae505abbfeb64c12b6c1d66f8c1b790e8b6e"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

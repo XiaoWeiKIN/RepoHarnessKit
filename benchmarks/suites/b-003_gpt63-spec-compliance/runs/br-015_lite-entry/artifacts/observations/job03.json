@@ -1,0 +1,95 @@
+{
+  "id": "job03",
+  "task": "timeline",
+  "version": 1,
+  "arm": "H",
+  "tree": "8d1aed8ad223a1a5bb98329b0e00ad2a0793deb2",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 49.496,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 66097,
+    "cached_input_tokens": 60774,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1287,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "daac685abcdabff01cb85082e6255413c5c0c36c55971182bdc004334201f419",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "visible": true,
+    "first_tokens": 2454,
+    "usage_sum": [
+      66097,
+      60774,
+      1287
+    ],
+    "per_response": [
+      [
+        11848,
+        9472,
+        78
+      ],
+      [
+        12339,
+        11845,
+        41
+      ],
+      [
+        12521,
+        12336,
+        1025
+      ],
+      [
+        14606,
+        12518,
+        53
+      ],
+      [
+        14783,
+        14603,
+        90
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "38ed0c416135a1adf0d679409c1c2491af41b05de18ae1d9f0911b1fa76d97f3",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "338f313293f07f9683afc1c99f3ae79b513ac5f00024f8972136860b17e66765"
+}

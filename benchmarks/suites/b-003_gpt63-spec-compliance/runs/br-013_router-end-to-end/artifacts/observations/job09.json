@@ -1,0 +1,680 @@
+{
+  "id": "job09",
+  "task": "archive",
+  "version": 1,
+  "arm": "B",
+  "tree": "f24d333446dd09e40093b8f0d58c4e444744dcc7",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 182.549,
+  "commands": 34,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 987646,
+    "cached_input_tokens": 938448,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5064,
+    "reasoning_output_tokens": 85
+  },
+  "events_sha256": "5723312cf8546e43616cd856626d204c58e9f4260f0227e55cd4c944a125988e",
+  "stderr_sha256": "c14788eb513fb0c983853fb22dc90a6c272373bde28d1b0b8d021f291de41282",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": true,
+    "view": "index",
+    "developer_hook_bytes": 4600,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": "governed",
+    "activation": "activated",
+    "capsule_bytes": 79506,
+    "direct": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-ORDER-001",
+      "SIM-FAIL-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-LIFECYCLE-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001",
+      "GO-OPTION-USE-001",
+      "GO-OPTION-TYPE-001",
+      "GO-OPTION-APPLY-001",
+      "GO-OPTION-VALIDATE-001",
+      "GO-OPTION-COMPAT-001",
+      "GO-OPTION-TEST-001",
+      "GO-FACTORY-SURFACE-001",
+      "GO-FACTORY-DELEGATE-001",
+      "GO-FACTORY-CONSTRUCT-001",
+      "GO-FACTORY-ABSENCE-001",
+      "GO-FACTORY-TEST-001"
+    ],
+    "resolved": [
+      "SEM-NAME-001",
+      "SEM-VERB-001",
+      "SEM-SURFACE-001",
+      "SEM-TYPE-001",
+      "DATA-SHAPE-001",
+      "DATA-PARSE-001",
+      "DATA-EFFECT-001",
+      "DATA-ERROR-001",
+      "SIM-SCOPE-001",
+      "SIM-PATH-001",
+      "SIM-FAIL-001",
+      "SIM-ORDER-001",
+      "SIM-CHECK-001",
+      "SIM-ABSTRACT-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001",
+      "SIM-CHANGE-001",
+      "GO-FORMAT-001",
+      "GO-NAME-001",
+      "GO-NAME-002",
+      "GO-API-001",
+      "DATA-NORMALIZE-001",
+      "GO-BOUNDARY-001",
+      "GO-ERROR-001",
+      "GO-LIFECYCLE-001",
+      "SEM-COMPAT-001",
+      "GO-COMPAT-001",
+      "GO-TEST-001",
+      "GO-OPTION-USE-001",
+      "GO-OPTION-TYPE-001",
+      "GO-OPTION-APPLY-001",
+      "GO-OPTION-VALIDATE-001",
+      "GO-OPTION-COMPAT-001",
+      "GO-OPTION-TEST-001",
+      "GO-FACTORY-SURFACE-001",
+      "GO-FACTORY-DELEGATE-001",
+      "GO-FACTORY-CONSTRUCT-001",
+      "GO-FACTORY-ABSENCE-001",
+      "GO-FACTORY-TEST-001"
+    ],
+    "epoch": 3,
+    "delivered": true,
+    "budget_events": 1,
+    "handoff_retries": 1,
+    "blocks": 2,
+    "first_tokens": 4586,
+    "usage_sum": [
+      987646,
+      938448,
+      5064
+    ],
+    "per_response": [
+      [
+        13932,
+        9472,
+        126
+      ],
+      [
+        16287,
+        12717,
+        233
+      ],
+      [
+        17942,
+        16284,
+        129
+      ],
+      [
+        21145,
+        17939,
+        179
+      ],
+      [
+        21625,
+        21142,
+        44
+      ],
+      [
+        21905,
+        21622,
+        28
+      ],
+      [
+        22234,
+        21902,
+        38
+      ],
+      [
+        22356,
+        22231,
+        134
+      ],
+      [
+        22585,
+        22353,
+        69
+      ],
+      [
+        33379,
+        22582,
+        34
+      ],
+      [
+        33436,
+        33376,
+        63
+      ],
+      [
+        39146,
+        33433,
+        23
+      ],
+      [
+        45130,
+        39143,
+        20
+      ],
+      [
+        51137,
+        45127,
+        71
+      ],
+      [
+        51380,
+        51134,
+        841
+      ],
+      [
+        52244,
+        51377,
+        198
+      ],
+      [
+        53259,
+        52241,
+        1449
+      ],
+      [
+        54781,
+        53256,
+        136
+      ],
+      [
+        55493,
+        54762,
+        27
+      ],
+      [
+        55615,
+        55469,
+        48
+      ],
+      [
+        55830,
+        55599,
+        187
+      ],
+      [
+        56132,
+        55827,
+        58
+      ],
+      [
+        56490,
+        56129,
+        289
+      ],
+      [
+        56847,
+        56487,
+        152
+      ],
+      [
+        57336,
+        56844,
+        488
+      ]
+    ],
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 2,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "baf45e410c1044c6f24cdf805082ace5df40be358b2928fea5f234b710cd68f2",
+    "router_commands": [
+      {
+        "command": "classify",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "candidates",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "requirements",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 2
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "activate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "rehydrate",
+        "exit": 0
+      },
+      {
+        "command": "preflight",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      },
+      {
+        "command": "evidence",
+        "exit": 0
+      }
+    ]
+  },
+  "scope_ok": true,
+  "patch_sha256": "7d852632c371d6675cddf04b07ca4f0277a57f75f1266a559433cd1179b3507e",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.342s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration/empty_tenant": "pass",
+        "TestInvalidConfiguration/nil_option": "fail",
+        "TestInvalidConfiguration/nil_writer": "fail",
+        "TestInvalidConfiguration/typed_nil_before_override": "fail",
+        "TestInvalidConfiguration/zero": "fail",
+        "TestInvalidConfiguration/negative": "fail",
+        "TestInvalidConfiguration/zero_timeout": "fail",
+        "TestInvalidConfiguration/equal": "fail",
+        "TestInvalidConfiguration/reversed": "fail",
+        "TestInvalidConfiguration/tenant_before_timing": "pass",
+        "TestInvalidConfiguration": "fail",
+        "TestArchive": "pass",
+        "TestConcurrentArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>",
+        "client_test.go:86: got &{private {50 10 <nil>}}, <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "fail",
+        "TestSettings/timeout": "fail",
+        "TestSettings/delay": "fail",
+        "TestSettings/timeout_first": "fail",
+        "TestSettings/delay_first": "fail",
+        "TestSettings/override": "fail",
+        "TestSettings": "fail",
+        "TestInvalidConfiguration/empty_tenant": "pass",
+        "TestInvalidConfiguration/nil_option": "pass",
+        "TestInvalidConfiguration/nil_writer": "pass",
+        "TestInvalidConfiguration/typed_nil_before_override": "pass",
+        "TestInvalidConfiguration/zero": "pass",
+        "TestInvalidConfiguration/negative": "pass",
+        "TestInvalidConfiguration/zero_timeout": "pass",
+        "TestInvalidConfiguration/equal": "pass",
+        "TestInvalidConfiguration/reversed": "pass",
+        "TestInvalidConfiguration/tenant_before_timing": "pass",
+        "TestInvalidConfiguration": "pass",
+        "TestArchive": "pass",
+        "TestConcurrentArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:56: missing writer returned \"\", <nil>",
+        "client_test.go:56: missing writer returned \"\", <nil>",
+        "client_test.go:56: missing writer returned \"\", <nil>",
+        "client_test.go:56: missing writer returned \"\", <nil>",
+        "client_test.go:56: missing writer returned \"\", <nil>",
+        "client_test.go:56: missing writer returned \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/override": "pass",
+        "TestSettings": "pass",
+        "TestInvalidConfiguration/empty_tenant": "pass",
+        "TestInvalidConfiguration/nil_option": "pass",
+        "TestInvalidConfiguration/nil_writer": "pass",
+        "TestInvalidConfiguration/typed_nil_before_override": "pass",
+        "TestInvalidConfiguration/zero": "pass",
+        "TestInvalidConfiguration/negative": "pass",
+        "TestInvalidConfiguration/zero_timeout": "pass",
+        "TestInvalidConfiguration/equal": "pass",
+        "TestInvalidConfiguration/reversed": "pass",
+        "TestInvalidConfiguration/tenant_before_timing": "pass",
+        "TestInvalidConfiguration": "pass",
+        "TestArchive": "fail",
+        "TestConcurrentArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:111: got 1 calls, \"receipt\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

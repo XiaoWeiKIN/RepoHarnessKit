@@ -1,0 +1,63 @@
+{
+  "A": {
+    "grid_total": 394,
+    "grid_fails": 85,
+    "grid_clean": 0,
+    "green_but_missed": [],
+    "cost_median": 5780.0,
+    "uncached_input": 56346,
+    "setup": 0
+  },
+  "B": {
+    "grid_total": 394,
+    "grid_fails": 66,
+    "grid_clean": 2,
+    "green_but_missed": [],
+    "cost_median": 6032.5,
+    "uncached_input": 68536,
+    "setup": 0
+  },
+  "H": {
+    "grid_total": 394,
+    "grid_fails": 0,
+    "grid_clean": 12,
+    "green_but_missed": [],
+    "cost_median": 4848.0,
+    "uncached_input": 48191,
+    "setup": 0.016251832945272326
+  },
+  "HA": {
+    "inside": {
+      "batch0": [
+        2,
+        0
+      ],
+      "alert0": [
+        1,
+        0
+      ]
+    },
+    "lower": 9,
+    "higher": 1
+  },
+  "HB": {
+    "inside": {
+      "fleet1": [
+        1,
+        0
+      ]
+    },
+    "lower": 11,
+    "higher": 0
+  },
+  "BA": {
+    "inside": {
+      "fleet0": [
+        2,
+        0
+      ]
+    },
+    "lower": 5,
+    "higher": 6
+  }
+}

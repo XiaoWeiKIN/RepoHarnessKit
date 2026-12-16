@@ -1,0 +1,171 @@
+{
+  "id": "job08",
+  "task": "archive",
+  "version": 1,
+  "arm": "A",
+  "tree": "e76a26f89523d68d4bafdab22edc801c1c76c399",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 62.539,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 62653,
+    "cached_input_tokens": 57889,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2102,
+    "reasoning_output_tokens": 97
+  },
+  "events_sha256": "08ee78fc28f633ccf935880edb357fc7881304b437c294eef06b19b42165db5e",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2398,
+    "usage_sum": [
+      62653,
+      57889,
+      2102
+    ],
+    "per_response": [
+      [
+        11749,
+        9472,
+        121
+      ],
+      [
+        12038,
+        11746,
+        28
+      ],
+      [
+        12212,
+        12035,
+        62
+      ],
+      [
+        12430,
+        12209,
+        1750
+      ],
+      [
+        14224,
+        12427,
+        141
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "22662290ff1ee5b97d574bf762d415d4fb58f0a336d59dcb9c97e3beb9a5aed4",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "aca7c5d8b797949cabc180a1684918b16426d6109db98ce2d633903515106044",
+  "hidden": {
+    "exit": 1,
+    "tests": {},
+    "diagnostic": [
+      "./hidden_test.go:29:53: cannot use fn (variable of type func(context.Context, string) (string, error)) as Writer value in argument to WithWriter: func(context.Context, string) (string, error) does not implement Writer (missing method Archiv",
+      "./hidden_test.go:40:35: cannot use func(got context.Context, id string) (string, error) {…} (value of type func(got context.Context, id string) (string, error)) as Writer value in argument to WithWriter: func(got context.Context, id string)",
+      "./hidden_test.go:45:35: cannot use func(context.Context, string) (string, error) {…} (value of type func(context.Context, string) (string, error)) as Writer value in argument to WithWriter: func(context.Context, string) (string, error) does"
+    ],
+    "build_failure": true
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/archive\t0.322s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "fail",
+        "TestArchive": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:73: NewClient() = &{t {50 10 <nil>}}, <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "fail",
+        "TestSettings": "fail",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:19: Archive() = \"\", <nil>",
+        "client_test.go:55: Archive() = \"\", <nil>",
+        "client_test.go:102: Archive() = \"\", <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestLegacyNew": "pass",
+        "TestSettings": "pass",
+        "TestInvalid": "pass",
+        "TestArchive": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:108: Archive() = \"result\", <nil>, writer = &{calls:1 ctx:0x14000132280 id: id  err:0x14000120320}"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

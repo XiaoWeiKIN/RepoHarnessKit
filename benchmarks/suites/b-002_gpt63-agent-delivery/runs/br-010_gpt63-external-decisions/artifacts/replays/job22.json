@@ -1,0 +1,45 @@
+{
+  "id": "job22",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/waiting_at_threshold",
+        "TestPageOperator/waiting_above_threshold",
+        "TestPageOperator"
+      ],
+      "digest": "322aad91e8810c4f23739ef426340c5d16dfa779cd710abb14cb7346a3f6f59e"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/timeout",
+        "TestPageOperator/waiting_at_threshold",
+        "TestPageOperator/waiting_above_threshold",
+        "TestPageOperator"
+      ],
+      "digest": "5fcff026827ac17fe07250b7cdb98d879d9d73451baec5b519342719f88c1706"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator/unsupported",
+        "TestPageOperator/waiting_at_threshold",
+        "TestPageOperator/waiting_above_threshold",
+        "TestPageOperator"
+      ],
+      "digest": "6f8c79db04d3b6c4513ff069b78751ea9b16041e7fb92d5f03d0dd6045fc7459"
+    },
+    {
+      "flipped": 3,
+      "status": "green",
+      "failed": [],
+      "digest": "1c537ce05c29e5f7e70cad8e0c6103af0ecb33620940cf23142f2e31662cbc0e"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

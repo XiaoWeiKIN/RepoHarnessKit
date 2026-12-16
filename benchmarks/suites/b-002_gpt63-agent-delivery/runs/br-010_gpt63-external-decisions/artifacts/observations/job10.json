@@ -1,0 +1,59 @@
+{
+  "id": "job10",
+  "task": "binding",
+  "version": 1,
+  "arm": "H",
+  "tree": "2e2ee57989b18ef8ddaf19fe0b4cf2779511b811",
+  "code": 0,
+  "setup_s": 0.0006496249698102474,
+  "elapsed": 53.867,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 62844,
+    "cached_input_tokens": 58916,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 930,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "ac89205338658217d60d7f663cf3ba7db1503dcf60fb8a80b61b8faaaf144b9a",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": true,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      1,
+      0
+    ],
+    "session_sha256": "d919f19aa487e3751e0019129ff88d8fbcd6f93bcb1e5a9f3a7369e5f4c3299a"
+  },
+  "code_tree": "1f3f3df8070a251d2f835a4b3a2eb5f4473bea9f",
+  "changes": [
+    "internal/report/binding.go",
+    "internal/report/binding_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "8a36dbaf062831997ea8b4703058b04d684887a0f883a7a87297528940bf7b82",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t5.514s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t5.712s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t5.481s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t5.914s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t6.225s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t5.561s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t6.418s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 0,
+    "checks": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "details": []
+  },
+  "misses": [],
+  "guard_fail": false,
+  "strict": true
+}

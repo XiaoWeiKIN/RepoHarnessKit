@@ -1,0 +1,41 @@
+{
+  "id": "job09",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "56d64f3257d3f1388ee4936a2ac3815abd6ce2b7180f35038e018ebf1a2923c2"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestChargeTarget"
+      ],
+      "digest": "2e8f9bfcaa4b8e60fa22223457b6c8503a60d2865cae273672331005f42041e0"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestChargeTarget"
+      ],
+      "digest": "7c115db55734f729f4a05f9ba1054adf2f19bebc56b338b1c3c82045322b50a1"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestChargeTarget"
+      ],
+      "digest": "e968e168efbd134cd52a806d6ab2754a241923c66a32e26bf70e4bb5387d0257"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

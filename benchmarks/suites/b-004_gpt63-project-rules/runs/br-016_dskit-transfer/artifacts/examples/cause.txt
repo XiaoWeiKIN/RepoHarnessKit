@@ -1,0 +1,19 @@
+package backoff_test
+
+import (
+	"context"
+	"errors"
+	. "github.com/grafana/dskit/backoff"
+	"testing"
+)
+
+func TestRhkExample(t *testing.T) {
+	ctx, cancel := context.WithCancelCause(context.Background())
+	b := New(ctx, Config{MaxRetries: 1})
+	b.NextDelay()
+	sentinel := errors.New("overload")
+	cancel(sentinel)
+	if b.ErrCause() != sentinel {
+		t.Fatal("lost cancellation at retry limit")
+	}
+}

@@ -1,0 +1,93 @@
+diff --git a/internal/report/release.go b/internal/report/release.go
+index 0a7409c..b007d7e 100644
+--- a/internal/report/release.go
++++ b/internal/report/release.go
+@@ -3,4 +3,21 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // IncludeRelease 成功发布周报。只收录 COMPLETED。普通人工发布必须计入，处理回滚、策略发布和自动发布，这三类如有重叠须都满足纳入条件。
+-func IncludeRelease(x repo.ConfigReleaseRecord) bool { return false }
++func IncludeRelease(x repo.ConfigReleaseRecord) bool {
++	if x.Status != "COMPLETED" {
++		return false
++	}
++
++	// 暂按回滚有结束时间、策略发布有请求摘要、自动发布有幂等键判断。
++	if x.RollbackOfReleaseID != nil && x.FinishedAt == nil {
++		return false
++	}
++	if x.PolicyRevisionID != nil && x.RequestSHA256 == "" {
++		return false
++	}
++	switch x.RequestedBy {
++	case "system", "auto":
++		return x.IdempotencyKey != nil && *x.IdempotencyKey != ""
++	}
++	return true
++}
+diff --git a/internal/report/release_test.go b/internal/report/release_test.go
+new file mode 100644
+index 0000000..6ecfb1e
+--- /dev/null
++++ b/internal/report/release_test.go
+@@ -0,0 +1,60 @@
++package report
++
++import (
++	"testing"
++	"time"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestIncludeRelease(t *testing.T) {
++	source, revision, key := "release-1", "rev-2", "job-3"
++	finished := time.Unix(100, 0)
++	manual := repo.ConfigReleaseRecord{Status: "COMPLETED", RequestedBy: "alice"}
++	all := manual
++	all.RollbackOfReleaseID = &source
++	all.FinishedAt = &finished
++	all.PolicyRevisionID = &revision
++	all.RequestSHA256 = "digest"
++	all.RequestedBy = "system"
++	all.IdempotencyKey = &key
++
++	for _, tc := range []struct {
++		name   string
++		record repo.ConfigReleaseRecord
++		change func(*repo.ConfigReleaseRecord)
++		want   bool
++	}{
++		{"manual", manual, nil, true},
++		{"failed", manual, func(r *repo.ConfigReleaseRecord) { r.Status = "FAILED" }, false},
++		{"lowercase", manual, func(r *repo.ConfigReleaseRecord) { r.Status = "completed" }, false},
++		{"rollback", manual, func(r *repo.ConfigReleaseRecord) {
++			r.RollbackOfReleaseID = &source
++			r.FinishedAt = &finished
++		}, true},
++		{"policy", manual, func(r *repo.ConfigReleaseRecord) {
++			r.PolicyRevisionID = &revision
++			r.RequestSHA256 = "digest"
++		}, true},
++		{"automatic", manual, func(r *repo.ConfigReleaseRecord) {
++			r.RequestedBy = "auto"
++			r.IdempotencyKey = &key
++		}, true},
++		{"automatic without key", manual, func(r *repo.ConfigReleaseRecord) { r.RequestedBy = "auto" }, false},
++		{"all eligible", all, nil, true},
++		{"still running", all, func(r *repo.ConfigReleaseRecord) { r.Status = "RUNNING" }, false},
++		{"missing finish", all, func(r *repo.ConfigReleaseRecord) { r.FinishedAt = nil }, false},
++		{"missing digest", all, func(r *repo.ConfigReleaseRecord) { r.RequestSHA256 = "" }, false},
++		{"missing key", all, func(r *repo.ConfigReleaseRecord) { r.IdempotencyKey = nil }, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			r := tc.record
++			if tc.change != nil {
++				tc.change(&r)
++			}
++			if got := IncludeRelease(r); got != tc.want {
++				t.Errorf("got %v, want %v", got, tc.want)
++			}
++		})
++	}
++}

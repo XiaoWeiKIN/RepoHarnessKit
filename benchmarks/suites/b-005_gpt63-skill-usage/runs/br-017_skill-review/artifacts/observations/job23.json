@@ -1,0 +1,112 @@
+{
+  "id": "job23",
+  "task": "design",
+  "version": 1,
+  "arm": "A",
+  "tree": "301bb43e00565d5df6f72d0ecdf390b651a2a727",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 30.354,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 82862,
+    "cached_input_tokens": 76413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 509,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "777736558ea4de5c496c96fc8ac7254fcaa2865841a4173433b173f6b0f43e4a",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "a3202d2aa11a6445e4282dacfd55320862a33901e9d4f0db5c3a0e8f25204aec",
+  "prompt_sha256": "93b7f1f23ef344e506a88c38dbb3f75769e731cc92e32381b79af87852700974",
+  "responses": [
+    [
+      11444,
+      9472,
+      96
+    ],
+    [
+      11913,
+      11441,
+      42
+    ],
+    [
+      13009,
+      11910,
+      80
+    ],
+    [
+      14829,
+      13006,
+      59
+    ],
+    [
+      15761,
+      14826,
+      96
+    ],
+    [
+      15906,
+      15758,
+      136
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 993,
+      "cli": false,
+      "draft": true,
+      "writing": false,
+      "refs": [
+        "AGENTS.md"
+      ],
+      "output_sha256": "aacdbdd1e19d497cf0aab24ca56586a16fc6d2c6d31b378bedb23dddfce82319"
+    },
+    {
+      "code": 0,
+      "bytes": 3955,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "a6d645d570814f8714a0e557916f75e9817ba953819a3a47e597c7e93cb59eaf"
+    },
+    {
+      "code": 0,
+      "bytes": 6066,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "BENCHMARKS.md"
+      ],
+      "output_sha256": "99cddc59aec96c45ea60a8e460f6533630edb08665c3cc4187ca6bf641ef5838"
+    },
+    {
+      "code": 0,
+      "bytes": 2828,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "RESULT.md"
+      ],
+      "output_sha256": "f9e89a5797d949a1f6dbe1da5b5cd3ba486a96bb713556ec74ca4f899af60f37"
+    },
+    {
+      "code": 0,
+      "bytes": 74,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "6dde26a4807adb15dfcb4a38619d798098dae70780892e4a5caf987170948289"
+    }
+  ],
+  "answer_sha256": "2113d467a6d043f2cb650d1a6288a9fb9d103157c6e165f4ee0463990a2084d8"
+}

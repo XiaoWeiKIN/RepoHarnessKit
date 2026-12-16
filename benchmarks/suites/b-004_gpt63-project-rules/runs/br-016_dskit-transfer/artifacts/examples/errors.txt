@@ -1,0 +1,17 @@
+package multierror_test
+
+import (
+	"errors"
+	. "github.com/grafana/dskit/multierror"
+	"reflect"
+	"testing"
+)
+
+func TestRhkExample(t *testing.T) {
+	x := errors.New("a")
+	y := errors.New("b")
+	u, ok := New(x, y).Err().(interface{ Unwrap() []error })
+	if !ok || !reflect.DeepEqual(u.Unwrap(), []error{x, y}) {
+		t.Fatal("ordered children unavailable")
+	}
+}

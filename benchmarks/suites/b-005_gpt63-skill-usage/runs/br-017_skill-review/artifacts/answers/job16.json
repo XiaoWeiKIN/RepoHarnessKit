@@ -1,0 +1,3 @@
+{
+  "text": "{\"verdicts\":\"101011\",\"findings\":[\"双语版本共享稳定的 CS 编号，通过 language 区分并用 translation_of 互链。\",\"30% 仅是 active EP 的目标，缺少压测证据，不能宣称已经达成。\",\"应记录基准提交并标注 +dirty，说明相关未提交差异及事实边界。\",\"作者未知时应填 Unassigned，Git 提交人身份不能证明写作或审批权限。\",\"案例属于派生材料，保持 draft 状态，不修改 EP，对外发布须另获授权。\",\"evidence-ref 核验退出码为 0，返回的 SHA-256 与封存 Manifest 的 payload_sha256 一致。\"]}"
+}

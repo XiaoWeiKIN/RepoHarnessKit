@@ -1,0 +1,95 @@
+diff --git a/flagext/stringslicecsvmulti.go b/flagext/stringslicecsvmulti.go
+new file mode 100644
+index 0000000..4fc479a
+--- /dev/null
++++ b/flagext/stringslicecsvmulti.go
+@@ -0,0 +1,41 @@
++package flagext
++
++import "strings"
++
++// StringSliceCSVMulti accepts repeated comma-separated flags.
++// YAML replaces the values with a CSV string or a list of literal strings.
++type StringSliceCSVMulti []string
++
++// String implements flag.Value.
++func (v StringSliceCSVMulti) String() string {
++	return strings.Join(v, ",")
++}
++
++// Set appends comma-separated values and ignores empty flag arguments.
++func (v *StringSliceCSVMulti) Set(s string) error {
++	if s != "" {
++		*v = append(*v, strings.Split(s, ",")...)
++	}
++	return nil
++}
++
++// UnmarshalYAML implements yaml.Unmarshaler.
++func (v *StringSliceCSVMulti) UnmarshalYAML(unmarshal func(interface{}) error) error {
++	var s string
++	if err := unmarshal(&s); err == nil {
++		*v = nil
++		return v.Set(s)
++	}
++
++	var values []string
++	if err := unmarshal(&values); err != nil {
++		return err
++	}
++	*v = values
++	return nil
++}
++
++// MarshalYAML implements yaml.Marshaler.
++func (v StringSliceCSVMulti) MarshalYAML() (interface{}, error) {
++	return v.String(), nil
++}
+diff --git a/flagext/stringslicecsvmulti_test.go b/flagext/stringslicecsvmulti_test.go
+new file mode 100644
+index 0000000..94163a2
+--- /dev/null
++++ b/flagext/stringslicecsvmulti_test.go
+@@ -0,0 +1,42 @@
++package flagext
++
++import (
++	"flag"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
++)
++
++func TestStringSliceCSVMultiFlags(t *testing.T) {
++	var peers StringSliceCSVMulti
++	fs := flag.NewFlagSet("memberlist", flag.ContinueOnError)
++	fs.Var(&peers, "join", "memberlist addresses")
++	require.NoError(t, fs.Parse([]string{"-join=a:7946,b:7946", "-join=", "-join", "c:7946", "-join=a:7946,d:7946"}))
++	require.Equal(t, StringSliceCSVMulti{"a:7946", "b:7946", "c:7946", "a:7946", "d:7946"}, peers)
++	require.Equal(t, "a:7946,b:7946,c:7946,a:7946,d:7946", peers.String())
++}
++
++func TestStringSliceCSVMultiYAML(t *testing.T) {
++	var cfg struct {
++		Peers StringSliceCSVMulti `yaml:"peers"`
++	}
++	cfg.Peers = StringSliceCSVMulti{"old"}
++	require.NoError(t, yaml.Unmarshal([]byte("peers: a,b"), &cfg))
++	require.Equal(t, StringSliceCSVMulti{"a", "b"}, cfg.Peers)
++
++	require.NoError(t, yaml.Unmarshal([]byte(`peers: ["c,d", "", e]`), &cfg))
++	require.Equal(t, StringSliceCSVMulti{"c,d", "", "e"}, cfg.Peers)
++	data, err := yaml.Marshal(cfg)
++	require.NoError(t, err)
++	require.Equal(t, "peers: c,d,,e\n", string(data))
++
++	require.Error(t, yaml.Unmarshal([]byte("peers: [x, {bad: value}]"), &cfg))
++	require.Equal(t, StringSliceCSVMulti{"c,d", "", "e"}, cfg.Peers)
++
++	require.NoError(t, yaml.Unmarshal([]byte(`peers: ""`), &cfg))
++	require.Nil(t, cfg.Peers)
++	data, err = yaml.Marshal(cfg)
++	require.NoError(t, err)
++	require.Equal(t, "peers: \"\"\n", string(data))
++}

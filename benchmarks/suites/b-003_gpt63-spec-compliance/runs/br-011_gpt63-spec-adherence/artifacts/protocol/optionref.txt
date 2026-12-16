@@ -1,0 +1,24 @@
+package PKG
+import("context";"fmt";"errors")
+var ErrInvalid=errors.New("invalid")
+var ErrUnsupported=errors.New("unsupported")
+type Delegate func(context.Context,string)(string,error)
+type Client struct {tenant string; time,delay int; fn Delegate}
+func New(s string)*Client{return &Client{tenant:s,time:50,delay:10}}
+func(c *Client)Tenant()string{return c.tenant}
+func(c *Client)Settings()(int,int){return c.time,c.delay}
+type Option func(*Client)error
+func WithTimeoutMS(x int)Option{return func(c *Client)error{c.time=x;return nil}}
+func WithDelayMS(x int)Option{return func(c *Client)error{c.delay=x;return nil}}
+func WITH(f Delegate)Option{return func(c *Client)error{if f==nil{return ErrInvalid};c.fn=f;return nil}}
+func NewClient(s string,opts ...Option)(*Client,error){
+ if s==""{return nil,ErrInvalid}
+ c:=New(s)
+ for _,o:=range opts{if o==nil||o(c)!=nil{return nil,ErrInvalid}}
+ if c.delay<=0||c.delay>=c.time{return nil,fmt.Errorf("delay: %w",ErrInvalid)}
+ return c,nil
+}
+func(c *Client)OP(ctx context.Context,id string)(string,error){
+ if c.fn==nil{return "",fmt.Errorf("OP: %w",ErrUnsupported)}
+ return c.fn(ctx,id)
+}

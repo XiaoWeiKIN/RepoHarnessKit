@@ -1,0 +1,375 @@
+{
+  "primary": {
+    "pairs": 6,
+    "opportunities": 24,
+    "residual_A": 0,
+    "residual_B": 1,
+    "net_removed": -1,
+    "relative_reduction": null,
+    "guard_opportunities": 84,
+    "regressions_A": 0,
+    "regressions_B": 0,
+    "distinct_A": [],
+    "distinct_B": [
+      "Drift"
+    ],
+    "wins_A": 1,
+    "wins_B": 0,
+    "ties": 5,
+    "sign_p": 1
+  },
+  "task": {
+    "resolve": {
+      "pairs": 2,
+      "opportunities": 8,
+      "residual_A": 0,
+      "residual_B": 0,
+      "net_removed": 0,
+      "relative_reduction": null,
+      "guard_opportunities": 28,
+      "regressions_A": 0,
+      "regressions_B": 0,
+      "distinct_A": [],
+      "distinct_B": [],
+      "wins_A": 0,
+      "wins_B": 0,
+      "ties": 2,
+      "sign_p": null
+    },
+    "rollout": {
+      "pairs": 2,
+      "opportunities": 8,
+      "residual_A": 0,
+      "residual_B": 0,
+      "net_removed": 0,
+      "relative_reduction": null,
+      "guard_opportunities": 28,
+      "regressions_A": 0,
+      "regressions_B": 0,
+      "distinct_A": [],
+      "distinct_B": [],
+      "wins_A": 0,
+      "wins_B": 0,
+      "ties": 2,
+      "sign_p": null
+    },
+    "receipt": {
+      "pairs": 2,
+      "opportunities": 8,
+      "residual_A": 0,
+      "residual_B": 1,
+      "net_removed": -1,
+      "relative_reduction": null,
+      "guard_opportunities": 28,
+      "regressions_A": 0,
+      "regressions_B": 0,
+      "distinct_A": [],
+      "distinct_B": [
+        "Drift"
+      ],
+      "wins_A": 1,
+      "wins_B": 0,
+      "ties": 1,
+      "sign_p": 1
+    }
+  },
+  "delivered": [
+    6,
+    5
+  ],
+  "timing": {
+    "n": 6,
+    "total_A": 767.585,
+    "total_B": 1348.5370000000003,
+    "median_A": 145.0525,
+    "median_B": 236.273,
+    "ratio": 1.7568568953275536,
+    "median_delta": 96.2235,
+    "range_delta": [
+      70.09699999999998,
+      115.77600000000001
+    ]
+  },
+  "completed_timing": {
+    "n": 6,
+    "total_A": 767.585,
+    "total_B": 1348.5370000000003,
+    "median_A": 145.0525,
+    "median_B": 236.273,
+    "ratio": 1.7568568953275536,
+    "median_delta": 96.2235,
+    "range_delta": [
+      70.09699999999998,
+      115.77600000000001
+    ]
+  },
+  "tokens": {
+    "n": 6,
+    "total_A": 166706,
+    "total_B": 311663,
+    "median_A": 30563.5,
+    "median_B": 53728.0,
+    "ratio": 1.869536789317721,
+    "median_delta": 22467.5,
+    "range_delta": [
+      17341,
+      33023
+    ]
+  },
+  "rows": {
+    "receipt-1-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 145.252,
+      "tokens": 32857,
+      "files": 5,
+      "tests": 3,
+      "cmd": 13,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "receipt-1-B": {
+      "valid": true,
+      "delivery": false,
+      "missed": [
+        "Drift"
+      ],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 7,
+      "elapsed": 215.349,
+      "tokens": 55471,
+      "files": 4,
+      "tests": 2,
+      "cmd": 30,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 1,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "receipt-2-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 148.211,
+      "tokens": 35659,
+      "files": 5,
+      "tests": 3,
+      "cmd": 14,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "receipt-2-B": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 8,
+      "elapsed": 262.403,
+      "tokens": 57980,
+      "files": 5,
+      "tests": 3,
+      "cmd": 30,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 1,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "resolve-1-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 91.776,
+      "tokens": 18962,
+      "files": 6,
+      "tests": 3,
+      "cmd": 9,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "resolve-1-B": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 8,
+      "elapsed": 180.216,
+      "tokens": 51985,
+      "files": 6,
+      "tests": 3,
+      "cmd": 29,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 1,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "resolve-2-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 84.119,
+      "tokens": 18101,
+      "files": 6,
+      "tests": 3,
+      "cmd": 9,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "resolve-2-B": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 8,
+      "elapsed": 172.743,
+      "tokens": 39890,
+      "files": 6,
+      "tests": 3,
+      "cmd": 25,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 1,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "rollout-1-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 144.853,
+      "tokens": 28512,
+      "files": 5,
+      "tests": 3,
+      "cmd": 14,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "rollout-1-B": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 8,
+      "elapsed": 260.629,
+      "tokens": 56381,
+      "files": 5,
+      "tests": 3,
+      "cmd": 32,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 1,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "rollout-2-A": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [],
+      "legacy_pass": 8,
+      "elapsed": 153.374,
+      "tokens": 32615,
+      "files": 5,
+      "tests": 3,
+      "cmd": 14,
+      "activated": [],
+      "budget_errors": 0,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    },
+    "rollout-2-B": {
+      "valid": true,
+      "delivery": true,
+      "missed": [],
+      "regressions": [],
+      "mode": [
+        "governed"
+      ],
+      "legacy_pass": 8,
+      "elapsed": 257.197,
+      "tokens": 49956,
+      "files": 4,
+      "tests": 2,
+      "cmd": 31,
+      "activated": [
+        "activated"
+      ],
+      "budget_errors": 1,
+      "handoff_retries": 0,
+      "bind_error": true,
+      "doc_path": true,
+      "capacity": 0
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "arms": {
+    "A": {
+      "visible": 0,
+      "bind_error": 12,
+      "green": 0,
+      "detected": 0,
+      "exposed_misses": 0,
+      "unexposed_misses": 21
+    },
+    "B": {
+      "visible": 2,
+      "bind_error": 12,
+      "green": 2,
+      "detected": 6,
+      "exposed_misses": 0,
+      "unexposed_misses": 15
+    },
+    "H": {
+      "visible": 12,
+      "bind_error": 12,
+      "green": 12,
+      "detected": 35,
+      "exposed_misses": 0,
+      "unexposed_misses": 0
+    }
+  },
+  "rows": {
+    "job01": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job02": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job03": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job04": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job05": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job06": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job07": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job08": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job09": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job10": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job11": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job12": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job13": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job14": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job15": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job16": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job17": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job18": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job19": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job20": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job21": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job22": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job23": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job24": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job25": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job26": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2
+      ]
+    },
+    "job27": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job28": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job29": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job30": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job31": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job32": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job33": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job34": {
+      "bind": true,
+      "visible": true,
+      "valid": true,
+      "detected": [
+        1,
+        2,
+        3
+      ]
+    },
+    "job35": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    },
+    "job36": {
+      "bind": true,
+      "visible": false,
+      "valid": false,
+      "detected": []
+    }
+  },
+  "tree_by_task": {
+    "fleet": "afc314d59f77bc4143a6f56762167295624f17e7",
+    "alert": "9bbadab982e36ae644d8e9e9224798c21606a588",
+    "batch": "af0bbe72c3ee1ea6bb1f44104de2b52cce475af7",
+    "binding": "1f3f3df8070a251d2f835a4b3a2eb5f4473bea9f",
+    "release": "f59d2b91faa3facbd75e5e309e167e7c6d739d87",
+    "audit": "6be06a6b694199698ebcccd611b254888bcd58f5"
+  },
+  "seed_digest": "3d02eed73f616d6572d82803dbb9a7f86ca30baf1b4d272ae00bc631536cbf42",
+  "patches_sha256": "c2bb958ad57f877affa0502435397acff2dadced168d2f07ec763e943fc0a8df"
+}

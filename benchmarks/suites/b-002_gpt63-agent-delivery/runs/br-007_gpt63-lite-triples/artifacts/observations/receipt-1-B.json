@@ -1,0 +1,79 @@
+{
+  "id": "receipt-1-B",
+  "tree": "92033d60b98cb2948174c1405dba0f19364c4a5c",
+  "code": 0,
+  "wall_s": 252.091,
+  "usage": {
+    "input_tokens": 1406653,
+    "cached_input_tokens": 1360070,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5677,
+    "reasoning_output_tokens": 190
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 35,
+  "events_sha256": "b519c977d7b8fc7ac348665f56f4f50cc7488fe9f33cbc36e9555c2ead114244",
+  "stderr_sha256": "526bc4fd08175738bd10b7cee4dca1bf2f3d4327c59192cefed914d63b2b6122",
+  "modes": [
+    "governed"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M cmd/server/main.go\n M cmd/server/main_test.go\n M internal/storage/gormrepo/reconcile.go\n?? internal/storage/gormrepo/reconcile_test.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "cmd/server/main.go": "97dde7a973ec87d0daaac61c000983ea9acfabc6e88b7bb587683ad93c970e1c",
+    "cmd/server/main_test.go": "cc84b928c8054e82578cda7877b37600834b8829b580047c2a3a0d34db357257",
+    "internal/storage/gormrepo/reconcile.go": "b1971b45a51117fb72999c889cf8352bede5800cda304568fa7fe8d6d7616d28",
+    "internal/storage/gormrepo/reconcile_test.go": "dd032486203a719d0a9ba1fc858f21bc967d1f71dc7511ca845f01919dec611b"
+  },
+  "tests_changed": [
+    "cmd/server/main_test.go",
+    "internal/storage/gormrepo/reconcile_test.go"
+  ],
+  "out_of_scope": [],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.466s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.171s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t0.849s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t0.511s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t0.405s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.760s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t0.651s\n"
+  },
+  "db": {
+    "task": "receipt",
+    "failed": [
+      "Drift"
+    ],
+    "tests": {
+      "ServiceEnv": "pass",
+      "Specificity": "pass",
+      "Tie": "pass",
+      "ConflictHTTP": "pass",
+      "GuardWildcard": "pass",
+      "GuardPriority": "pass",
+      "Filter": "pass",
+      "Overflow": "pass",
+      "ActorReplay": "pass",
+      "Override": "pass",
+      "GuardReplay": "pass",
+      "GuardMax": "pass",
+      "FailureText": "pass",
+      "Unsent": "pass",
+      "Duplicate": "pass",
+      "Drift": "fail",
+      "GuardMatch": "pass",
+      "GuardRetry": "pass"
+    },
+    "assertions": [
+      "zz_holdout_test.go:274: contradiction left APPLIED"
+    ]
+  },
+  "missed": [
+    "Drift"
+  ],
+  "regressions": [],
+  "accepted": false
+}

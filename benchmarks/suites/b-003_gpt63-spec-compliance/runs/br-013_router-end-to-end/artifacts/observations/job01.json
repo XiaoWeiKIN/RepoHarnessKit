@@ -1,0 +1,176 @@
+{
+  "id": "job01",
+  "task": "ingest",
+  "version": 1,
+  "arm": "A",
+  "tree": "49fef11b742933f74e40bd7127475a5adfa568e8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 53.892,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75687,
+    "cached_input_tokens": 71298,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1506,
+    "reasoning_output_tokens": 39
+  },
+  "events_sha256": "d40665336f5002148c6a1b885c7beca4c63534ccb1e314800b5a5626f8d63677",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2363,
+    "usage_sum": [
+      75687,
+      71298,
+      1506
+    ],
+    "per_response": [
+      [
+        11753,
+        9472,
+        82
+      ],
+      [
+        12046,
+        11750,
+        30
+      ],
+      [
+        12306,
+        12043,
+        441
+      ],
+      [
+        12821,
+        12303,
+        40
+      ],
+      [
+        12944,
+        12802,
+        794
+      ],
+      [
+        13817,
+        12928,
+        119
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "ffba2398c47330fd10ab5025bf52de95da3a8f74169872af592a17956a9a2613",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "71170af5931baa02891479baefa3dd7e950a8cc0f96893baab34844689766571",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.350s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndStoreFailure": "fail",
+        "TestIngestRejectsBeforeSaving": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:35: calls [{ZZ 1} {ABCDEFGHIJKL 601} {ZZ 43}], error <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndStoreFailure": "pass",
+        "TestIngestRejectsBeforeSaving": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:66: case 0: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 1: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 2: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 3: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 4: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 5: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 6: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 7: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 8: calls [{ 0}], error invalid request",
+        "entry_test.go:66: case 9: calls [{ 0}], error invalid request"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

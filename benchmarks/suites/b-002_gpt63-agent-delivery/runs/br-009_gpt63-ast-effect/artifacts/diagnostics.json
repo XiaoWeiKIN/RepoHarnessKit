@@ -1,0 +1,588 @@
+{
+  "branches-1-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        70.644,
+        0
+      ],
+      [
+        109.57,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "branches-1-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        42.547,
+        0
+      ],
+      [
+        80.501,
+        0
+      ],
+      [
+        108.757,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "branches-1-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": false,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        62.853,
+        0
+      ],
+      [
+        82.922,
+        0
+      ],
+      [
+        88.879,
+        1
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "branches-2-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        9.715,
+        0
+      ],
+      [
+        48.253,
+        1
+      ],
+      [
+        56.489,
+        0
+      ],
+      [
+        80.994,
+        1
+      ],
+      [
+        92.329,
+        0
+      ],
+      [
+        113.093,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "branches-2-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        44.337,
+        1
+      ],
+      [
+        65.634,
+        0
+      ],
+      [
+        85.236,
+        0
+      ],
+      [
+        92.657,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "branches-2-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        45.761,
+        0
+      ],
+      [
+        75.285,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-1-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": 19.278,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        20.634,
+        1
+      ],
+      [
+        27.786,
+        0
+      ],
+      [
+        33.567,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-1-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": 14.865,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        16.145,
+        1
+      ],
+      [
+        23.954,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-1-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": false,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        18.625,
+        1
+      ],
+      [
+        29.664,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-2-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": 18.354,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        19.615,
+        1
+      ],
+      [
+        28.827,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-2-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": 15.201,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        16.389,
+        1
+      ],
+      [
+        23.474,
+        0
+      ],
+      [
+        30.477,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "fold-2-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": false,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": 15.307,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        16.925,
+        1
+      ],
+      [
+        23.037,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-1-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        12.248,
+        0
+      ],
+      [
+        49.923,
+        1
+      ],
+      [
+        78.307,
+        0
+      ],
+      [
+        82.394,
+        0
+      ],
+      [
+        109.182,
+        0
+      ],
+      [
+        138.927,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-1-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        41.81,
+        1
+      ],
+      [
+        75.786,
+        0
+      ],
+      [
+        121.519,
+        0
+      ],
+      [
+        140.253,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-1-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        66.21,
+        0
+      ],
+      [
+        83.768,
+        0
+      ],
+      [
+        120.698,
+        0
+      ],
+      [
+        127.279,
+        0
+      ],
+      [
+        151.621,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-2-A": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        60.295,
+        0
+      ],
+      [
+        81.763,
+        0
+      ],
+      [
+        108.689,
+        0
+      ],
+      [
+        126.942,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-2-C": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        61.575,
+        1
+      ],
+      [
+        86.981,
+        0
+      ],
+      [
+        110.394,
+        0
+      ],
+      [
+        133.59,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  },
+  "format-2-D": {
+    "sandbox_bind_failure": false,
+    "doc_path_in_command": true,
+    "workflow_mention": false,
+    "budget_failure": false,
+    "capacity_events": 0,
+    "capsule_bytes": null,
+    "capsule_budget": null,
+    "budget_error_count": 0,
+    "first_file_change_s": null,
+    "router_commands": [],
+    "go_test_commands": [
+      [
+        48.385,
+        1
+      ],
+      [
+        78.722,
+        0
+      ],
+      [
+        115.09,
+        0
+      ],
+      [
+        141.243,
+        0
+      ]
+    ],
+    "handoff_retries": 0,
+    "pretool_blocks": 0,
+    "direct": [],
+    "resolved": [],
+    "edits_after_handoff_retry": 0
+  }
+}

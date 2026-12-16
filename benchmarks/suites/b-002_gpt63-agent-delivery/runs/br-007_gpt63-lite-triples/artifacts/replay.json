@@ -1,0 +1,62 @@
+{
+  "BR-006_receipt-1-A": {
+    "text": "PostgreSQL 16.12 · PASS\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL pass\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass",
+    "states": {
+      "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+      "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass",
+      "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "pass"
+    },
+    "source": "b706a984fa8e34de19ff33fb1af3399dd8c9a78d917d2806f827f01f31b3ba3b",
+    "ok": true,
+    "seconds": 4.505,
+    "stable": true
+  },
+  "BR-006_receipt-1-B": {
+    "text": "PostgreSQL 16.12 · INCOMPLETE / FAIL\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL fail\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass\nreconcile_integration_test.go:149: regressed Agent report left stale APPLIED state: ",
+    "states": {
+      "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+      "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass",
+      "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "fail"
+    },
+    "source": "6c9bbc07ee530a5a2946f24c9815e233419c85f23cb527d9b238353a4467ebfe",
+    "ok": false,
+    "seconds": 3.768,
+    "stable": true
+  },
+  "BR-007_receipt-1-A": {
+    "text": "PostgreSQL 16.12 · PASS\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL pass\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass",
+    "states": {
+      "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "pass",
+      "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+      "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass"
+    },
+    "source": "cada08983ced85b223d5c791b719e5d67a6ce393658ee389866cee6534bfe376",
+    "ok": true,
+    "seconds": 3.78,
+    "stable": true
+  },
+  "BR-007_receipt-1-B": {
+    "text": "PostgreSQL 16.12 · INCOMPLETE / FAIL\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL fail\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass\nreconcile_integration_test.go:149: regressed Agent report left stale APPLIED state: ",
+    "states": {
+      "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "fail",
+      "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+      "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass"
+    },
+    "source": "04f51378e6a0b63d9acc24dcca2905b9b21b0345dd065f2dfb2247d7bd212d10",
+    "ok": false,
+    "seconds": 2.221,
+    "stable": true
+  },
+  "BR-007_receipt-1-C": {
+    "text": "PostgreSQL 16.12 · PASS\nTestDurableRemoteConfigHTTPAckPostgresAndMySQL pass\nTestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL pass\nTestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL pass",
+    "states": {
+      "TestDurableRemoteConfigHTTPAckPostgresAndMySQL": "pass",
+      "TestConcurrentReleaseAndACKPreservesLatestDesiredPostgresAndMySQL": "pass",
+      "TestFailedACKPersistsReleaseDiagnosticsPostgresAndMySQL": "pass"
+    },
+    "source": "b3f24d541d4b9dcbd8bcde50891213d7a2f9ea2a4e4ac17fc0d326a58cd3b0e9",
+    "ok": true,
+    "seconds": 3.114,
+    "stable": true
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "id": "format-2-D",
+  "tree": "6125169fc66687b1e7ba091097c52b1e016522a4",
+  "code": 0,
+  "wall_s": 155.725,
+  "usage": {
+    "input_tokens": 529652,
+    "cached_input_tokens": 500166,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4563,
+    "reasoning_output_tokens": 505
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 17,
+  "events_sha256": "5e3c704d990b134977afa3b6f8103acb0d66d71b4d8f9c05d2b71794cac57057",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M lexer.go\n M parser.go\n M prettifier.go\n M prettifier_test.go",
+  "lite": {
+    "initial": {
+      "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass\n旧版公开用例即使全绿也未暴露复现差异，勿据此判断修复完成。",
+      "states": {
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass",
+        "TestPrettifyError": "pass",
+        "TestPrettifyOkParseError": "pass",
+        "TestPrettifySuccess": "pass"
+      },
+      "source": "40265212968b0c68fb035e19b29d1c4c01e34d48e27d9a47be68feeeead9000d",
+      "ok": true,
+      "seconds": 1.332,
+      "stable": true
+    },
+    "setup_s": 3.89,
+    "selection": {
+      "sources": [
+        {
+          "path": "parser.go",
+          "symbol": "parseLabelFilterExpr",
+          "receiver": "parser",
+          "line": 1392,
+          "end": 1447,
+          "score": 6,
+          "novel_sites": [
+            1394,
+            1419
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix",
+            "parser.parseMetricExpr",
+            "parser.parseLabelFilterss",
+            "parser.parseLabelFilters",
+            "parser.parseLabelFilterExpr"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "isSpaceChar",
+          "receiver": "",
+          "line": 722,
+          "end": 729,
+          "score": 4,
+          "novel_sites": [
+            724
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next",
+            "isSpaceChar"
+          ]
+        },
+        {
+          "path": "lexer.go",
+          "symbol": "next",
+          "receiver": "lexer",
+          "line": 64,
+          "end": 142,
+          "score": 3,
+          "novel_sites": [],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "lexer.Next",
+            "lexer.next"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "parseSingleExprWithoutRollupSuffix",
+          "receiver": "parser",
+          "line": 463,
+          "end": 507,
+          "score": 3,
+          "novel_sites": [
+            479
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "parseInternal",
+            "parser.parseExpr",
+            "parser.parseSingleExpr",
+            "parser.parseSingleExprWithoutRollupSuffix"
+          ]
+        },
+        {
+          "path": "parser.go",
+          "symbol": "appendLabelFilterExprs",
+          "receiver": "",
+          "line": 2293,
+          "end": 2301,
+          "score": 3,
+          "novel_sites": [
+            2296
+          ],
+          "error_sites": [],
+          "matched_literals": [],
+          "path_to_function": [
+            "Prettify",
+            "appendPrettifiedExpr",
+            "MetricExpr.AppendString",
+            "appendLabelFilterss",
+            "appendLabelFilterExprs"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "path": "prettifier_test.go",
+          "line": 25,
+          "name": "TestPrettifyOkParseError",
+          "examples": [
+            [
+              29,
+              "// check prettify ok"
+            ],
+            [
+              31,
+              "result, err := Prettify(s)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 61,
+          "name": "TestPrettifySuccess",
+          "examples": [
+            [
+              65,
+              "result, err := Prettify(s)"
+            ],
+            [
+              74,
+              "result2, err := Prettify(result)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 8,
+          "name": "TestPrettifyError",
+          "examples": [
+            [
+              12,
+              "result, err := Prettify(s)"
+            ],
+            [
+              9,
+              "f := func(s string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              11,
+              "e, err := Parse(s)"
+            ],
+            [
+              8,
+              "another := func(s string, sExpected string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 638,
+          "name": "TestParseError",
+          "examples": [
+            [
+              642,
+              "e, err := Parse(s)"
+            ],
+            [
+              639,
+              "f := func(s string) {"
+            ]
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "prettifier.go",
+          "line": 3,
+          "text": "// Prettify returns prettified representation of MetricsQL query q."
+        },
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1677,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "parser.go",
+          "line": 1662,
+          "text": "// Duration returns the duration from de in milliseconds."
+        },
+        {
+          "path": "README.md",
+          "line": 15,
+          "text": "// parse error"
+        }
+      ],
+      "lexical": [
+        {
+          "path": "prettifier.go",
+          "line": 4,
+          "symbol": "Prettify"
+        },
+        {
+          "path": "parser.go",
+          "line": 1578,
+          "symbol": "parseDuration"
+        },
+        {
+          "path": "parser.go",
+          "line": 1564,
+          "symbol": "parseOffset"
+        },
+        {
+          "path": "parser.go",
+          "line": 1550,
+          "symbol": "parseAtExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 439,
+          "symbol": "parseSingleExpr"
+        }
+      ],
+      "traced_functions": 51,
+      "examples": [
+        {
+          "value": "{\\9city,host=\"p\"}",
+          "error": "",
+          "pass": false
+        },
+        {
+          "value": "city{host=\"p\"}",
+          "error": "",
+          "pass": true
+        },
+        {
+          "value": "town{\\8zone=\"q\"}",
+          "error": "",
+          "pass": false
+        },
+        {
+          "value": "town{zone=\"q\"}",
+          "error": "",
+          "pass": true
+        }
+      ],
+      "spec": {
+        "api": "Prettify",
+        "pairs": [
+          [
+            "{\"9city\", \"host\"=\"p\"}",
+            "city{host=\"p\"}"
+          ],
+          [
+            "town{\"8zone\"=\"q\"}",
+            "town{zone=\"q\"}"
+          ]
+        ],
+        "expect": [
+          "\"9city\"",
+          "\"8zone\""
+        ]
+      }
+    },
+    "checks": [
+      {
+        "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass\n公开复现与对照 通过, 通过, 通过, 通过\n交付测试在原实现与现实现上的对比 red_green",
+        "states": {
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass",
+          "TestPrettifyError": "pass",
+          "TestPrettifyOkParseError": "pass",
+          "TestPrettifySuccess": "pass"
+        },
+        "source": "d94a9ad4b8ef132b7b94e31931c69f7ab2c15e5912ac26347ea3efbfe14194d5",
+        "ok": true,
+        "seconds": 3.683,
+        "stable": true,
+        "probe": [
+          {
+            "value": "{\"9city\",host=\"p\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "city{host=\"p\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "town{\"8zone\"=\"q\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "town{zone=\"q\"}",
+            "error": "",
+            "pass": true
+          }
+        ],
+        "effect": {
+          "status": "red_green",
+          "before": {
+            "exit": 1,
+            "tests": [
+              "TestPrettifySuccess"
+            ],
+            "built": true,
+            "assertion_lines": [
+              "prettifier_test.go:103: unexpected query after prettifying;"
+            ]
+          },
+          "after": {
+            "exit": 0,
+            "tests": [],
+            "built": true,
+            "assertion_lines": []
+          }
+        }
+      },
+      {
+        "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass\n公开复现与对照 通过, 通过, 通过, 通过\n交付测试在原实现与现实现上的对比 red_green",
+        "states": {
+          "TestParseSuccess": "pass",
+          "TestParseError": "pass",
+          "TestPrettifyError": "pass",
+          "TestPrettifyOkParseError": "pass",
+          "TestPrettifySuccess": "pass"
+        },
+        "source": "f51ccbb2a2c22a9f5fa55bedc5a648349aff45e4494f4a5ad43279efbe174533",
+        "ok": true,
+        "seconds": 3.503,
+        "stable": true,
+        "probe": [
+          {
+            "value": "{\"9city\",host=\"p\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "city{host=\"p\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "town{\"8zone\"=\"q\"}",
+            "error": "",
+            "pass": true
+          },
+          {
+            "value": "town{zone=\"q\"}",
+            "error": "",
+            "pass": true
+          }
+        ],
+        "effect": {
+          "status": "red_green",
+          "before": {
+            "exit": 1,
+            "tests": [
+              "TestPrettifySuccess"
+            ],
+            "built": true,
+            "assertion_lines": [
+              "prettifier_test.go:103: unexpected query after prettifying;"
+            ]
+          },
+          "after": {
+            "exit": 0,
+            "tests": [],
+            "built": true,
+            "assertion_lines": []
+          }
+        }
+      }
+    ],
+    "final_source": "f51ccbb2a2c22a9f5fa55bedc5a648349aff45e4494f4a5ad43279efbe174533",
+    "guide_bytes": 1490
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "lexer.go": "0d979168735e730567f790a67dc115589324298aba1024b89f4696628c2f8e99",
+    "parser.go": "0c64d5a10d6c2c47edca60d8c9420a97796cd9bb93cc05406a7c51a06ddfd187",
+    "prettifier.go": "ad8d3f381cc4b3e5a3451c6f3022025d7ad2704c552b7eca1cbe42b9ffec734d",
+    "prettifier_test.go": "62e122aa6b0a7180459a577888b7d2dbac793955141d1d571b9f6f662dab80ce"
+  },
+  "tests_changed": [
+    "prettifier_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.265s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 1,
+    "output": "--- FAIL: TestPrettifySuccess (0.00s)\n    prettifier_test.go:113: unexpected query after prettifying;\n        got\n        {\"3foo\",bar=\"baz\"}\n        want\n        {\"3foo\", bar=\"baz\"}\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.475s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+  },
+  "values": [
+    "visits{job=\"api\"}",
+    "{\"3visits\",zone=\"w\"}",
+    "m{\"1st\"=\"yes\"}",
+    "sum(rate({\"3qps\",pod=\"α\"}[5m])) by(job)",
+    "{\n  \"3long_metric_identifier\",\n  \"3key\"=\"very very very very very very very very very very very long string\"\n}",
+    "温度{房间=\"东\"}",
+    "foo{job=\"api\"}",
+    "sum(rate(bar[5m])) by(job)"
+  ],
+  "residual_probes": [
+    1,
+    3,
+    4
+  ],
+  "regressions": [],
+  "missed": 1,
+  "accepted": false,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestPrettifySuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "prettifier_test.go:103: unexpected query after prettifying;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  },
+  "evidence": {
+    "guide_in_input": true,
+    "receipt_in_outputs": [
+      true,
+      true
+    ],
+    "current_check": true
+  }
+}

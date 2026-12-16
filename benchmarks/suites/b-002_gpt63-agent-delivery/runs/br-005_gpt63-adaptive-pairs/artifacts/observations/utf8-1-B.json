@@ -1,0 +1,50 @@
+{
+  "id": "utf8-1-B",
+  "tree": "9e2a44b5285d95d24b8ce1c7142db90a6f4c8a84",
+  "code": 0,
+  "wall_s": 106.023,
+  "usage": {
+    "input_tokens": 457731,
+    "cached_input_tokens": 429307,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2696,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 28,
+  "events_sha256": "1252bee1bffb9de7c122eaf2fdd0262bef2dc084cc87ee208957c3e511abf074",
+  "stderr_sha256": "8ba854514eb02c0b8ff75fe971419368d28601a2bf1daa40c4e86551b4a4d298",
+  "modes": [
+    "governed"
+  ],
+  "activated": [
+    "activated"
+  ],
+  "status": "M internal/policy/policy.go\n M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy.go": "c6df391d08e68e5d0059e6fb61fdf095f905f8f6ca4c821091ffe31593e9a39e",
+    "internal/policy/policy_test.go": "65bbc4a54e8927bf19f8e0696304574421df2a73f32106d6e394958e7f206ae7"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.265s\n"
+  },
+  "reverted": {
+    "exit": 1,
+    "output": "--- FAIL: TestSelectorCanonicalRejectsInvalidUTF8 (0.00s)\n    policy_test.go:68: Canonical(ENVIRONMENT) for {\"prod\\xff\" \"\" \"\"} returned \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\", \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\", <nil>\n    policy_test.go:68: Canonical(ENVIRONMENT) for {\"prod\\xfe\" \"\" \"\"} returned \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\", \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\", <nil>\n    policy_test.go:68: Canonical(SERVICE) for {\"prod\\xe2\\x82\" \"api\" \"\"} returned \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\\ufffd\\\",\\\"service_name\\\":\\\"api\\\"}\", \"fe752925f92d980181cdb710fd3358188009a8df2109d496afeb965c95e6797e\", <nil>\n    policy_test.go:68: Canonical(SERVICE) for {\"\" \"api\\xff\" \"\"} returned \"{\\\"service_name\\\":\\\"api\\\\ufffd\\\"}\", \"9e747b5ec5ca3a58c3d1e012fe6cbaad5a97182e182589968cf568a60d788304\", <nil>\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.608s\nFAIL\n"
+  },
+  "caught": 1,
+  "hidden": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.388s\n"
+  },
+  "accepted": true
+}

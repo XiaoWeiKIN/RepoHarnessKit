@@ -1,0 +1,165 @@
+{
+  "id": "job01",
+  "task": "ingest",
+  "version": 1,
+  "arm": "H",
+  "tree": "82e637f344b7e77950d0d6b354d356c6387c8309",
+  "code": 0,
+  "setup_s": 0.0008696247823536396,
+  "elapsed": 50.72,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 62877,
+    "cached_input_tokens": 58489,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1617,
+    "reasoning_output_tokens": 45
+  },
+  "events_sha256": "a333426aaaf7ae9bee850f5eab0bd8b6c0705a28458220efce5046a867e937a0",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "8ada6bb44fddda69a27405f3ae0bb1700eb97e6d2dfd767f030061f7df8a08bd"
+  },
+  "patch_sha256": "5779e9c130239939b1ddbe46cfd1b2a6bfae23064b4d7754652e35e713ef139d",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "pass",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.349s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestWrites/success": "fail",
+        "TestIngestWrites/stop_on_failure": "fail",
+        "TestIngestWrites": "fail",
+        "TestIngestInvalid/empty": "pass",
+        "TestIngestInvalid/null": "pass",
+        "TestIngestInvalid/object": "pass",
+        "TestIngestInvalid/empty_array": "pass",
+        "TestIngestInvalid/syntax": "pass",
+        "TestIngestInvalid/trailing": "pass",
+        "TestIngestInvalid/nonobject": "pass",
+        "TestIngestInvalid/null_item": "pass",
+        "TestIngestInvalid/missing_ID": "pass",
+        "TestIngestInvalid/short": "pass",
+        "TestIngestInvalid/long": "pass",
+        "TestIngestInvalid/lowercase": "pass",
+        "TestIngestInvalid/unicode": "pass",
+        "TestIngestInvalid/wrong_type": "pass",
+        "TestIngestInvalid/missing_TTL": "pass",
+        "TestIngestInvalid/null_TTL": "pass",
+        "TestIngestInvalid/negative": "pass",
+        "TestIngestInvalid/large": "pass",
+        "TestIngestInvalid/fraction": "pass",
+        "TestIngestInvalid/string": "pass",
+        "TestIngestInvalid": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:39: calls = [{AB 1} {ABCDEFGHIJKL 601} {AB 43}], error = <nil>",
+        "entry_test.go:39: calls = [{AB 1} {ABCDEFGHIJKL 601}], error = store unavailable"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestWrites/success": "pass",
+        "TestIngestWrites/stop_on_failure": "pass",
+        "TestIngestWrites": "pass",
+        "TestIngestInvalid/empty": "fail",
+        "TestIngestInvalid/null": "fail",
+        "TestIngestInvalid/object": "fail",
+        "TestIngestInvalid/empty_array": "fail",
+        "TestIngestInvalid/syntax": "fail",
+        "TestIngestInvalid/trailing": "fail",
+        "TestIngestInvalid/nonobject": "fail",
+        "TestIngestInvalid/null_item": "fail",
+        "TestIngestInvalid/missing_ID": "fail",
+        "TestIngestInvalid/short": "fail",
+        "TestIngestInvalid/long": "fail",
+        "TestIngestInvalid/lowercase": "fail",
+        "TestIngestInvalid/unicode": "fail",
+        "TestIngestInvalid/wrong_type": "fail",
+        "TestIngestInvalid/missing_TTL": "fail",
+        "TestIngestInvalid/null_TTL": "fail",
+        "TestIngestInvalid/negative": "fail",
+        "TestIngestInvalid/large": "fail",
+        "TestIngestInvalid/fraction": "fail",
+        "TestIngestInvalid/string": "fail",
+        "TestIngestInvalid": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage",
+        "entry_test.go:72: invalid batch reached storage"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

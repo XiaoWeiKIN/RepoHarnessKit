@@ -1,0 +1,68 @@
+{
+  "archive": {
+    "added": [],
+    "dropped": [
+      "SIM-ORDER-001",
+      "SIM-PATH-001",
+      "SIM-READ-001",
+      "SIM-STAGE-001"
+    ],
+    "dropped_in_rubric": [
+      "SIM-READ-001"
+    ],
+    "gains": [],
+    "losses": []
+  },
+  "ingest": {
+    "added": [],
+    "dropped": [
+      "GO-NAME-002",
+      "SIM-PATH-001"
+    ],
+    "dropped_in_rubric": [
+      "SIM-PATH-001"
+    ],
+    "gains": [],
+    "losses": []
+  },
+  "lookup": {
+    "added": [],
+    "dropped": [
+      "SIM-PATH-001",
+      "SIM-READ-001"
+    ],
+    "dropped_in_rubric": [
+      "SIM-READ-001"
+    ],
+    "gains": [],
+    "losses": []
+  },
+  "reserve": {
+    "added": [],
+    "dropped": [
+      "GO-NAME-002",
+      "SIM-PATH-001"
+    ],
+    "dropped_in_rubric": [
+      "SIM-PATH-001"
+    ],
+    "gains": [],
+    "losses": []
+  },
+  "summary": {
+    "added": [],
+    "dropped": [],
+    "dropped_in_rubric": [],
+    "gains": [],
+    "losses": []
+  },
+  "timeline": {
+    "added": [],
+    "dropped": [
+      "SEM-TYPE-001"
+    ],
+    "dropped_in_rubric": [],
+    "gains": [],
+    "losses": []
+  }
+}

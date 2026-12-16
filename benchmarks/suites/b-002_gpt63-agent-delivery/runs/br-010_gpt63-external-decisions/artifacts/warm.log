@@ -1,0 +1,7 @@
+ok  	github.com/XiaoWeiKIN/apm-control-plane/cmd/server	1.603s
+ok  	github.com/XiaoWeiKIN/apm-control-plane/cmd/testagent	1.139s
+ok  	github.com/XiaoWeiKIN/apm-control-plane/internal/appconfig	0.811s
+ok  	github.com/XiaoWeiKIN/apm-control-plane/internal/auth	0.515s
+ok  	github.com/XiaoWeiKIN/apm-control-plane/internal/config	1.714s
+ok  	github.com/XiaoWeiKIN/apm-control-plane/internal/policy	2.007s
+?   	github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo	[no test files]

@@ -1,0 +1,228 @@
+diff --git a/client.go b/client.go
+index 286395b..0e1cf4b 100644
+--- a/client.go
++++ b/client.go
+@@ -1,12 +1,111 @@
++// Package lookup provides tenant-scoped clients with optional read support.
+ package lookup
+ 
+-import "errors"
++import (
++	"context"
++	"errors"
++	"reflect"
++)
+ 
++// ErrInvalid indicates an invalid tenant, option, or combination of settings.
+ var ErrInvalid = errors.New("invalid configuration")
++
++// ErrUnsupported indicates that the client lacks the requested capability.
+ var ErrUnsupported = errors.New("capability unavailable")
+ 
+-type Client struct{ tenant string }
++// Reader provides the lookup operation used by a Client.
++type Reader interface {
++	Lookup(ctx context.Context, id string) (string, error)
++}
++
++type config struct {
++	timeoutMS, delayMS int
++	reader             Reader
++}
++
++// Client holds a tenant and its lookup configuration.
++type Client struct {
++	tenant string
++	cfg    config
++}
+ 
+-// New is published. Its callers include registries that store constructor values.
+-func New(tenant string) *Client  { return &Client{tenant: tenant} }
++// New returns a client with default settings and no reader.
++// For compatibility it accepts any tenant, including the empty string.
++func New(tenant string) *Client {
++	return &Client{tenant: tenant, cfg: config{timeoutMS: 50, delayMS: 10}}
++}
++
++// Tenant returns the tenant exactly as supplied at construction.
+ func (c *Client) Tenant() string { return c.tenant }
++
++// Option configures a client during construction.
++type Option func(*config) error
++
++// WithTimeoutMS sets the timeout in milliseconds. It must exceed the retry delay.
++func WithTimeoutMS(ms int) Option {
++	return func(cfg *config) error {
++		cfg.timeoutMS = ms
++		return nil
++	}
++}
++
++// WithDelayMS sets the retry delay in milliseconds. It must be positive
++// and less than the timeout.
++func WithDelayMS(ms int) Option {
++	return func(cfg *config) error {
++		cfg.delayMS = ms
++		return nil
++	}
++}
++
++// WithReader enables Lookup. A nil reader, including a typed nil, is invalid.
++func WithReader(r Reader) Option {
++	return func(cfg *config) error {
++		v := reflect.ValueOf(r)
++		switch v.Kind() {
++		case reflect.Invalid:
++			return ErrInvalid
++		case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
++			if v.IsNil() {
++				return ErrInvalid
++			}
++		}
++		cfg.reader = r
++		return nil
++	}
++}
++
++// NewClient configures a client without performing I/O. The defaults are a
++// 50 ms timeout and a 10 ms retry delay. Options apply in order, with the last
++// setting winning. An empty tenant, nil or invalid option, or final settings
++// outside 0 < delay < timeout return a nil client and an error matching ErrInvalid.
++func NewClient(tenant string, opts ...Option) (*Client, error) {
++	if tenant == "" {
++		return nil, ErrInvalid
++	}
++	c := New(tenant)
++	for _, opt := range opts {
++		if opt == nil || opt(&c.cfg) != nil {
++			return nil, ErrInvalid
++		}
++	}
++	if c.cfg.delayMS <= 0 || c.cfg.delayMS >= c.cfg.timeoutMS {
++		return nil, ErrInvalid
++	}
++	return c, nil
++}
++
++// Settings returns the timeout followed by the retry delay, both in milliseconds.
++func (c *Client) Settings() (int, int) {
++	return c.cfg.timeoutMS, c.cfg.delayMS
++}
++
++// Lookup calls the configured reader once with ctx and id unchanged and
++// returns its results unchanged. It applies no timeout or retries.
++// Without a reader it returns an empty string and ErrUnsupported.
++func (c *Client) Lookup(ctx context.Context, id string) (string, error) {
++	if c.cfg.reader == nil {
++		return "", ErrUnsupported
++	}
++	return c.cfg.reader.Lookup(ctx, id)
++}
+diff --git a/client_test.go b/client_test.go
+new file mode 100644
+index 0000000..5e41ec7
+--- /dev/null
++++ b/client_test.go
+@@ -0,0 +1,102 @@
++package lookup_test
++
++import (
++	"context"
++	"errors"
++	"testing"
++
++	"example.org/lookup"
++)
++
++func TestLegacyNew(t *testing.T) {
++	var constructor func(string) *lookup.Client = lookup.New
++	for _, tenant := range []string{"", " team "} {
++		c := constructor(tenant)
++		if c.Tenant() != tenant {
++			t.Fatalf("Tenant() = %q, want %q", c.Tenant(), tenant)
++		}
++		checkNoReader(t, c)
++	}
++}
++
++func checkNoReader(t *testing.T, c *lookup.Client) {
++	t.Helper()
++	if got, err := c.Lookup(context.Background(), "id"); got != "" || !errors.Is(err, lookup.ErrUnsupported) {
++		t.Fatalf("Lookup without reader = (%q, %v)", got, err)
++	}
++}
++
++func TestSettings(t *testing.T) {
++	short := lookup.WithDelayMS(2)
++	for _, tt := range []struct {
++		opts           []lookup.Option
++		timeout, delay int
++	}{
++		{nil, 50, 10},
++		{[]lookup.Option{lookup.WithTimeoutMS(80)}, 80, 10},
++		{[]lookup.Option{short}, 50, 2},
++		{[]lookup.Option{lookup.WithTimeoutMS(3), short}, 3, 2},
++		{[]lookup.Option{lookup.WithDelayMS(60), lookup.WithTimeoutMS(70)}, 70, 60},
++		{[]lookup.Option{short, lookup.WithDelayMS(4)}, 50, 4},
++	} {
++		c, err := lookup.NewClient(" team ", tt.opts...)
++		if err != nil || c.Tenant() != " team " {
++			t.Fatalf("NewClient = (%v, %v)", c, err)
++		}
++		if a, b := c.Settings(); a != tt.timeout || b != tt.delay {
++			t.Errorf("Settings = (%d, %d), want (%d, %d)", a, b, tt.timeout, tt.delay)
++		}
++		checkNoReader(t, c)
++	}
++}
++
++func TestInvalid(t *testing.T) {
++	var r *reader
++	for _, tt := range []struct {
++		tenant string
++		opts   []lookup.Option
++	}{
++		{"", nil},
++		{"a", []lookup.Option{nil}},
++		{"a", []lookup.Option{lookup.WithReader(nil)}},
++		{"a", []lookup.Option{lookup.WithReader(r)}},
++		{"a", []lookup.Option{lookup.WithDelayMS(-1)}},
++		{"a", []lookup.Option{lookup.WithDelayMS(0)}},
++		{"a", []lookup.Option{lookup.WithDelayMS(50)}},
++		{"a", []lookup.Option{lookup.WithTimeoutMS(9)}},
++		{"a", []lookup.Option{lookup.WithTimeoutMS(0)}},
++	} {
++		if c, err := lookup.NewClient(tt.tenant, tt.opts...); c != nil || !errors.Is(err, lookup.ErrInvalid) {
++			t.Errorf("NewClient(%q, %v) = (%v, %v)", tt.tenant, tt.opts, c, err)
++		}
++	}
++}
++
++type reader struct {
++	calls int
++	ctx   context.Context
++	id    string
++	err   error
++}
++
++func (r *reader) Lookup(ctx context.Context, id string) (string, error) {
++	r.calls++
++	r.ctx, r.id = ctx, id
++	return "value", r.err
++}
++
++func TestLookup(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	for _, wantErr := range []error{nil, errors.New("read failed")} {
++		r := &reader{err: wantErr}
++		c, err := lookup.NewClient("tenant", lookup.WithReader(r))
++		if err != nil || r.calls != 0 {
++			t.Fatalf("construction error %v, calls %d", err, r.calls)
++		}
++		got, err := c.Lookup(ctx, " id ")
++		if r.calls != 1 || r.ctx != ctx || r.id != " id " || got != "value" || err != wantErr {
++			t.Errorf("Lookup = (%q, %v), reader = %+v", got, err, r)
++		}
++	}
++}

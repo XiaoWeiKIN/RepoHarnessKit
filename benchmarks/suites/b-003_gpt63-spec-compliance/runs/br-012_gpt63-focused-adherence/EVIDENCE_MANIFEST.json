@@ -1,0 +1,371 @@
+{
+  "artifact_type": "benchmark-manifest",
+  "author": "Codex",
+  "created": "2026-12-16T06:16:40Z",
+  "executed_by": "Codex",
+  "files": [
+    {
+      "bytes": 12988,
+      "path": "RESULT.md",
+      "sha256": "e54913393b0154ecf5294b11aa508c7e9759f1dce07e23540ad1dbb8c53022ab"
+    },
+    {
+      "bytes": 7611,
+      "path": "SCENARIO.md",
+      "sha256": "00088a0b8906aadaa7e08890ff83f53b78ecfd85b6dbbaa7494ca7573ccacde3"
+    },
+    {
+      "bytes": 1627,
+      "path": "artifacts/adapt.py",
+      "sha256": "5c1ad049c84ab79fb34494f3d20627df3afbb145eee9b4c0244463d65cc4d82d"
+    },
+    {
+      "bytes": 624,
+      "path": "artifacts/adapters.json",
+      "sha256": "e8163978d920dfaef893f72633746ef8fc024598277afa6080ec6031c116c2c0"
+    },
+    {
+      "bytes": 5493,
+      "path": "artifacts/analyze.py",
+      "sha256": "d09514289e521125cefe1f0dce8ce52a15fc6480697b0ae77b600fd6ab7df4f6"
+    },
+    {
+      "bytes": 2140,
+      "path": "artifacts/audit.py",
+      "sha256": "f6ff54516bfe263e9c66760b6e1a988e93ced7c6ba05b3a2d669fc9e8c7fe29b"
+    },
+    {
+      "bytes": 1036,
+      "path": "artifacts/checksums",
+      "sha256": "c07ebf8da38e4621dc5279917bbec9820b9d6732559da4682fefb45c61660a53"
+    },
+    {
+      "bytes": 2539,
+      "path": "artifacts/controls.json",
+      "sha256": "888eafb9ded3dbe9988049cefe8fb5c1212623305eaeaf31193088ccd8c6503e"
+    },
+    {
+      "bytes": 411,
+      "path": "artifacts/environment.json",
+      "sha256": "7c57b7d44fe498f819b10e295da67f910e740d87e7f29e7fc21ef7bea6eaec85"
+    },
+    {
+      "bytes": 8309,
+      "path": "artifacts/grade.py",
+      "sha256": "db0cc8dc37f98e666ab6f297973b7d3123e2b27b5a4600c02b767c308e69047e"
+    },
+    {
+      "bytes": 1286,
+      "path": "artifacts/guides.json",
+      "sha256": "800ef24408a3ca3f62d7c4fba962b80e082b76ddf873f59924f813a5afee0c22"
+    },
+    {
+      "bytes": 625,
+      "path": "artifacts/jobs.json",
+      "sha256": "6bb7879a709409774992c00d5048bf24d4c370f3439b55eff7345fccc6770b50"
+    },
+    {
+      "bytes": 194,
+      "path": "artifacts/key.json",
+      "sha256": "89b91a29619f2990ef976cd61093e6dd0b74f5a6e51336aadd8610eb07988d71"
+    },
+    {
+      "bytes": 5174,
+      "path": "artifacts/observations/job01.json",
+      "sha256": "494466892c343dba9da7d3601eede3abdb26e3d210343f190384d12a3fe30cdd"
+    },
+    {
+      "bytes": 3100,
+      "path": "artifacts/observations/job02.json",
+      "sha256": "1b4e8cead98b078e257c3006dbd6d88afa125d2b07c81720750fdd3be6d7f2ca"
+    },
+    {
+      "bytes": 4169,
+      "path": "artifacts/observations/job03.json",
+      "sha256": "93e078a50aff61ab9cc7377c4d90943e53f108ad916e60617356033440b7afc9"
+    },
+    {
+      "bytes": 5601,
+      "path": "artifacts/observations/job04.json",
+      "sha256": "8a73da5564d418213facb4aa6820ab8b594a31f05e0cccd838e4b4d571561e75"
+    },
+    {
+      "bytes": 1381,
+      "path": "artifacts/observations/job05.json",
+      "sha256": "b3377b9df3df80820d2bb947c0e9efea5c66ca0d4ce5fac3b75e36eb0aef327d"
+    },
+    {
+      "bytes": 1137,
+      "path": "artifacts/observations/job06.json",
+      "sha256": "a0214529192ffad94b46dcd7d197df6555332a4af86e31af2c6f4913c5a9f711"
+    },
+    {
+      "bytes": 3919,
+      "path": "artifacts/observations/job07.json",
+      "sha256": "046375141bc9a222d3266df92dc6fc9f2b6a5f5f189e3ed96bcb2220b7e0d803"
+    },
+    {
+      "bytes": 3785,
+      "path": "artifacts/observations/job08.json",
+      "sha256": "43c8c4989875b07083ebe8aec65d002679e3da0b37d914577b75f244c402a03a"
+    },
+    {
+      "bytes": 5039,
+      "path": "artifacts/observations/job09.json",
+      "sha256": "d3aeed11f072661fbb5f6228787512cf6867f84dbd0a81bf99dd3bdf652fd863"
+    },
+    {
+      "bytes": 4361,
+      "path": "artifacts/observations/job10.json",
+      "sha256": "8a5ebf183e66ed5ad8782f7a93e4ab019c7b16a8456d2c56c478d62964a68331"
+    },
+    {
+      "bytes": 1135,
+      "path": "artifacts/observations/job11.json",
+      "sha256": "3280eeb06ed14c0d495d45b290fbb2c44f49e612e8ae6c1b7366f35f8a2d10b7"
+    },
+    {
+      "bytes": 1380,
+      "path": "artifacts/observations/job12.json",
+      "sha256": "7ea1dc98903c67e309c8a2618c49388c837c70f0dbe1c01564534346ddbfbe9c"
+    },
+    {
+      "bytes": 4795,
+      "path": "artifacts/patches/job01.diff",
+      "sha256": "5779e9c130239939b1ddbe46cfd1b2a6bfae23064b4d7754652e35e713ef139d"
+    },
+    {
+      "bytes": 4082,
+      "path": "artifacts/patches/job02.diff",
+      "sha256": "e892e4d4e22463ab0a7b3882001daa2b221791f465a9c1014040448d7f31c148"
+    },
+    {
+      "bytes": 7009,
+      "path": "artifacts/patches/job03.diff",
+      "sha256": "6a876722edab248b0c7403028c5d9d0a134e14d9dd7306b555a1d87ff4677699"
+    },
+    {
+      "bytes": 6933,
+      "path": "artifacts/patches/job04.diff",
+      "sha256": "14ed36760eac954863b7111fcc455b241c7ab8a0a3afe43c62f75819c07e30ea"
+    },
+    {
+      "bytes": 2741,
+      "path": "artifacts/patches/job05.diff",
+      "sha256": "3f184821ee0ac2d23652691f5a53fc6ff32dbe0d50034b0b025277bf07de080d"
+    },
+    {
+      "bytes": 2877,
+      "path": "artifacts/patches/job06.diff",
+      "sha256": "4ae75a494aa7df30cd680b9e03a6a18f5cd41654d1923155110d013eea3c434c"
+    },
+    {
+      "bytes": 4210,
+      "path": "artifacts/patches/job07.diff",
+      "sha256": "64952896e3940d85b41385d896cbfe1a1313bc2f311298d3b1fb5569b51337c2"
+    },
+    {
+      "bytes": 4824,
+      "path": "artifacts/patches/job08.diff",
+      "sha256": "09fb6a9a979f2f5f1236ee946a189c34ef06121538cd4a163fd62636edac7b6f"
+    },
+    {
+      "bytes": 6833,
+      "path": "artifacts/patches/job09.diff",
+      "sha256": "f321af5fbb645dfeb9200499c4f26f5843a45a7e337b8c0681f99e546128ee96"
+    },
+    {
+      "bytes": 6807,
+      "path": "artifacts/patches/job10.diff",
+      "sha256": "763e812503d18c97c79157b167c4ba99acbb62419b14ddcebf11d9be33af427f"
+    },
+    {
+      "bytes": 2839,
+      "path": "artifacts/patches/job11.diff",
+      "sha256": "f0ff9ec8ae7d9db974b3b2a415c896120c0924c03340709be7b318ade04b3432"
+    },
+    {
+      "bytes": 2569,
+      "path": "artifacts/patches/job12.diff",
+      "sha256": "c19bffe4cdc2edf941dac1464d2d08152dbe2afedcf198a4ff711143716dbc8b"
+    },
+    {
+      "bytes": 2383,
+      "path": "artifacts/prompts.json",
+      "sha256": "c97330741198c425d48c159d29d86b9a0752dba9871c8c05cec39c5fa56f8915"
+    },
+    {
+      "bytes": 2661,
+      "path": "artifacts/protocol/boundary.txt",
+      "sha256": "cf880e4187abc3ace33bb9e1505b28e37f0c6e26347a06ad3e52daae53ba18d3"
+    },
+    {
+      "bytes": 566,
+      "path": "artifacts/protocol/boundaryref.txt",
+      "sha256": "95331906a3834e5ec77b8d1f62975d11eeda0f366ee25bfb532343b446cb16ce"
+    },
+    {
+      "bytes": 5352,
+      "path": "artifacts/protocol/cases.py",
+      "sha256": "deda8e6fa634f81684ec856a998c6409d388bd1dea36a7b88a45c62df12b0e08"
+    },
+    {
+      "bytes": 19358,
+      "path": "artifacts/protocol/catalog.json",
+      "sha256": "d7e8bce9b8951b205f87235893d09a95f846cb0e0f68b0ea4bf46497a77b90b6"
+    },
+    {
+      "bytes": 869,
+      "path": "artifacts/protocol/catalog.py",
+      "sha256": "d644bdce80cba978bf7485e507b2f36914ac72d52a7db329254d147e22b34923"
+    },
+    {
+      "bytes": 9200,
+      "path": "artifacts/protocol/checks.json",
+      "sha256": "059140c0073babd1f9ad1745aefc848fbf544a84a27dadf9e3c46ca2d300c35c"
+    },
+    {
+      "bytes": 1862,
+      "path": "artifacts/protocol/control.py",
+      "sha256": "16fef239381f9cf248e1f7ec9f14bca4df31e20031555c40510049d2fee0620e"
+    },
+    {
+      "bytes": 2927,
+      "path": "artifacts/protocol/option.txt",
+      "sha256": "ac3df5aed98e5decfbb4436296dbe2b150889c0dd7eeb103c3bc301d9ed67f90"
+    },
+    {
+      "bytes": 1130,
+      "path": "artifacts/protocol/optionref.txt",
+      "sha256": "fef38481d4fa86474843aab478efb13e2c1f194208068b7bdcb257a0343faed6"
+    },
+    {
+      "bytes": 626,
+      "path": "artifacts/protocol/probes.py",
+      "sha256": "327cdfd01c1d9769f4e393495a7d47fc7db19e7f2d76444ec38e8e737b259af3"
+    },
+    {
+      "bytes": 6377,
+      "path": "artifacts/protocol/rules.py",
+      "sha256": "123bbf3657941045735b2a6f210f7a85b6268c163fc46aa67454eeef5a5d9afd"
+    },
+    {
+      "bytes": 4028,
+      "path": "artifacts/protocol/run.py",
+      "sha256": "038449e4917545b5d3a8c478be4bf2dab4fd2ef4a1e5dedc02c10ec9329376ac"
+    },
+    {
+      "bytes": 699,
+      "path": "artifacts/review_input.py",
+      "sha256": "8ec995a151f9e71ad683a1a42a916837b246a8c8190e1b6f6da0ed1c2b9627be"
+    },
+    {
+      "bytes": 1370,
+      "path": "artifacts/reviews.tsv",
+      "sha256": "674101311173d1b74d4726ebdb5661288e6692e7c8cc8a10790d93aeaacb9758"
+    },
+    {
+      "bytes": 859,
+      "path": "artifacts/run.log",
+      "sha256": "ffcc63dd47d7b40adc748c9562bca5bec740ef075cb3ae889002ec700937acf6"
+    },
+    {
+      "bytes": 387,
+      "path": "artifacts/seeds/archive/client.go",
+      "sha256": "2ac16b71131b28cdc474e397800e9d0dc3aa74fe5e45ce8a82cdcfc7f5f7206e"
+    },
+    {
+      "bytes": 657,
+      "path": "artifacts/seeds/archive/contract.md",
+      "sha256": "b3c4ccd2588188f34d52d460c940946843390d02826690e84bc6222c7d110fe5"
+    },
+    {
+      "bytes": 38,
+      "path": "artifacts/seeds/archive/go.mod",
+      "sha256": "f19f6fa3012ce882ddb5259a2ad57e19688efd3d4699c508de413eefcf44330d"
+    },
+    {
+      "bytes": 471,
+      "path": "artifacts/seeds/ingest/entry.go",
+      "sha256": "fb0a3ff201657b44fb11662f4d8fa9f3cd25afccd37c0e0d4603087a7d545a46"
+    },
+    {
+      "bytes": 37,
+      "path": "artifacts/seeds/ingest/go.mod",
+      "sha256": "a4f1bdd8a33e2cb3f4a4e446a48d6727952a4609cd4a8b4232a283b87d18019b"
+    },
+    {
+      "bytes": 428,
+      "path": "artifacts/seeds/ingest/wire.md",
+      "sha256": "8236e04c0dcdfbcb06f7aa435a0fc8b3b9db01c0276be5854ecf42da8fc6c18e"
+    },
+    {
+      "bytes": 386,
+      "path": "artifacts/seeds/lookup/client.go",
+      "sha256": "3be775f68e49755eceaeefd678d97190d42bd7aaf73cfe4fbbc8efd22418a8af"
+    },
+    {
+      "bytes": 656,
+      "path": "artifacts/seeds/lookup/contract.md",
+      "sha256": "52bd87fdcc178228838cec0e41c12deb26c70352137a5a17117259c984347fc1"
+    },
+    {
+      "bytes": 37,
+      "path": "artifacts/seeds/lookup/go.mod",
+      "sha256": "98287fedb1bec061beb739a535289dbd6927679842dff277524fb2cfecd2c6e7"
+    },
+    {
+      "bytes": 471,
+      "path": "artifacts/seeds/reserve/entry.go",
+      "sha256": "cc99917bd2d83740d17b182f02f6cab8f60f541783d77ba020961a73298b1853"
+    },
+    {
+      "bytes": 38,
+      "path": "artifacts/seeds/reserve/go.mod",
+      "sha256": "aaae35dce6fd68317e50d4dcade9e62f880d28c535ab3b211c1dc568b8a0f986"
+    },
+    {
+      "bytes": 429,
+      "path": "artifacts/seeds/reserve/wire.md",
+      "sha256": "a1903a7074bcdbd6e3329d0eb48213b31120c7144dbda9e52acaffc9060af245"
+    },
+    {
+      "bytes": 1005,
+      "path": "artifacts/seeds/summary/notes.md",
+      "sha256": "cf02ece411ac2b113a4cf116db5bc46fc03be921a85de53b212eab54328f801d"
+    },
+    {
+      "bytes": 1004,
+      "path": "artifacts/seeds/timeline/notes.md",
+      "sha256": "3d61a36e9bbe604cd76e27f9f4c087f59a47acbe067f7c92e3b81f849fe8bc60"
+    },
+    {
+      "bytes": 60354,
+      "path": "artifacts/summary.json",
+      "sha256": "ef1bdbd98ccbd631b275cfe33d3915b9b24e18a868edce6c707a186c709b3257"
+    },
+    {
+      "bytes": 63,
+      "path": "artifacts/warm.log",
+      "sha256": "c8125156e4128f2e8f5dc9512b901210a8b4f41d7e4fa5bb30f51308143903ca"
+    },
+    {
+      "bytes": 109,
+      "path": "artifacts/warm/warm_test.go",
+      "sha256": "c1cdbac4be6d4247b278dc905570560608119bbedc490ebf728cd8bb16c6087b"
+    }
+  ],
+  "id": "BR-012-MANIFEST",
+  "metadata_schema": "1",
+  "outcome": "passed",
+  "owner": "RepoHarnessKit Maintainer",
+  "payload_sha256": "31e10c05d9750678b21e11deb2a97149004de922311258ae0d93d26cde9a14ba",
+  "run_id": "BR-012",
+  "scenario_id": "BS-009",
+  "schema_version": "1.1",
+  "sealed_at": "2026-12-16T06:22:17Z",
+  "status": "sealed",
+  "suite_id": "B-003",
+  "title": "GPT-6.3 focused rule reminders with a separate native control — Evidence manifest",
+  "updated": "2026-12-16T06:22:17Z"
+}

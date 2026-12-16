@@ -1,0 +1,32 @@
+{
+  "reference": {
+    "historical": "pass",
+    "modern": "fail",
+    "flagValue": "pass",
+    "flagPointer": "pass"
+  },
+  "job05": {
+    "historical": "fail",
+    "modern": "pass",
+    "flagValue": "build failure",
+    "flagPointer": "pass"
+  },
+  "job06": {
+    "historical": "fail",
+    "modern": "pass",
+    "flagValue": "build failure",
+    "flagPointer": "pass"
+  },
+  "job07": {
+    "historical": "fail",
+    "modern": "pass",
+    "flagValue": "build failure",
+    "flagPointer": "pass"
+  },
+  "job08": {
+    "historical": "fail",
+    "modern": "pass",
+    "flagValue": "build failure",
+    "flagPointer": "pass"
+  }
+}

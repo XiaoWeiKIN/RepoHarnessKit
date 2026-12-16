@@ -1,0 +1,59 @@
+{
+  "fold": {
+    "api": "Parse",
+    "pairs": [
+      [
+        "NaN or 13",
+        "11 or 13"
+      ],
+      [
+        "11 and NaN",
+        "11 and 13"
+      ]
+    ],
+    "expect": [
+      "13",
+      "NaN"
+    ]
+  },
+  "format": {
+    "api": "Prettify",
+    "pairs": [
+      [
+        "{\"9city\", \"host\"=\"p\"}",
+        "city{host=\"p\"}"
+      ],
+      [
+        "town{\"8zone\"=\"q\"}",
+        "town{zone=\"q\"}"
+      ]
+    ],
+    "expect": [
+      "\"9city\"",
+      "\"8zone\""
+    ]
+  },
+  "branches": {
+    "api": "Parse",
+    "pairs": [
+      [
+        "{\"queue\",pool=\"p\" or \"lane\",pool=\"q\"}",
+        "{\"queue\",pool=\"p\" or \"queue\",pool=\"q\"}"
+      ],
+      [
+        "{__name__=\"east\",id=\"a\" or __name__=\"west\",id=\"b\"}",
+        "{__name__=\"east\",id=\"a\" or __name__=\"east\",id=\"b\"}"
+      ]
+    ],
+    "expect": [
+      [
+        "queue",
+        "lane"
+      ],
+      [
+        "east",
+        "west"
+      ]
+    ]
+  }
+}

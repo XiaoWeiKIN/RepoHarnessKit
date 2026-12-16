@@ -1,0 +1,274 @@
+{
+  "id": "fold-2-C",
+  "tree": "8dfce887c29de141e7e5856b2b0bd551355bd361",
+  "code": 0,
+  "wall_s": 45.374,
+  "usage": {
+    "input_tokens": 93769,
+    "cached_input_tokens": 85950,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1022,
+    "reasoning_output_tokens": 15
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 5,
+  "events_sha256": "09a61bdfb56c8d057af8dc66f479124d3e9b5210160480ab6d43133cbc7a0be3",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M binary_op.go\n M parser_test.go",
+  "lite": {
+    "initial": {
+      "text": "Go · PASS\nTestIsBinaryOpSuccess pass\nTestLexerSuccess pass\nTestOptimize pass\nTestParsePositiveNumberSuccess pass\nTestParseSuccess pass",
+      "states": {
+        "TestIsBinaryOpSuccess": "pass",
+        "TestParsePositiveNumberSuccess": "pass",
+        "TestLexerSuccess": "pass",
+        "TestOptimize": "pass",
+        "TestParseSuccess": "pass"
+      },
+      "source": "527fd1326ada56f3698edba7250af4c9ead55f104340c41bbdfdb78633e6a8e2",
+      "ok": true,
+      "seconds": 2.13,
+      "stable": true
+    },
+    "setup_s": 2.328,
+    "selection": {
+      "sources": [
+        {
+          "path": "lexer.go",
+          "line": 429,
+          "symbol": "isInfOrNaN"
+        },
+        {
+          "path": "parser.go",
+          "line": 2138,
+          "symbol": "needParens"
+        },
+        {
+          "path": "parser.go",
+          "line": 1965,
+          "symbol": "appendModifiers"
+        },
+        {
+          "path": "parser.go",
+          "line": 1900,
+          "symbol": "appendArgInParens"
+        },
+        {
+          "path": "parser.go",
+          "line": 1997,
+          "symbol": "appendModifiers"
+        }
+      ],
+      "docs": [
+        {
+          "path": "utils.go",
+          "line": 108,
+          "text": "// IsSupportedFunction returns true if funcName contains supported MetricsQL function"
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 87,
+          "text": "// Default returns left or right if left is NaN."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "README.md",
+          "line": 7,
+          "text": "Package metricsql implements [MetricsQL](https://docs.victoriametrics.com/metricsql/)"
+        },
+        {
+          "path": "README.md",
+          "line": 17,
+          "text": "// Now expr contains parsed MetricsQL as `*Expr` structs."
+        },
+        {
+          "path": "prettifier.go",
+          "line": 3,
+          "text": "// Prettify returns prettified representation of MetricsQL query q."
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 95,
+          "text": "// If returns left if right is not NaN. Otherwise NaN is returned."
+        }
+      ],
+      "tests": [
+        {
+          "path": "lexer_test.go",
+          "line": 363,
+          "name": "TestLexerSuccess",
+          "examples": [
+            [
+              408,
+              "s = `a+b or c % d and e unless f`"
+            ],
+            [
+              409,
+              "expectedTokens = []string{`a`, `+`, `b`, `or`, `c`, `%`, `d`, `and`, `e`, `unless`, `f`}"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              202,
+              "same(`NaN`)"
+            ],
+            [
+              76,
+              "// metricExpr with 'or'"
+            ]
+          ]
+        },
+        {
+          "path": "lexer_test.go",
+          "line": 101,
+          "name": "TestParsePositiveNumberSuccess",
+          "examples": [
+            [
+              122,
+              "f(\"NaN\", math.NaN())"
+            ],
+            [
+              108,
+              "if math.IsNaN(v) {"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 128,
+          "name": "TestOptimize",
+          "examples": [
+            [
+              149,
+              "// reserved words. See https://github.com/VictoriaMetrics/VictoriaMetrics/issues/4422"
+            ],
+            [
+              162,
+              "f(`foo or bar{x=\"y\"}`, `foo or bar{x=\"y\"}`)"
+            ]
+          ]
+        },
+        {
+          "path": "binary_op_test.go",
+          "line": 7,
+          "name": "TestIsBinaryOpSuccess",
+          "examples": [
+            [
+              14,
+              "f(\"and\")"
+            ],
+            [
+              15,
+              "f(\"AND\")"
+            ]
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "text": "Go · PASS\nTestIsBinaryOpSuccess pass\nTestLexerSuccess pass\nTestOptimize pass\nTestParsePositiveNumberSuccess pass\nTestParseSuccess pass",
+        "states": {
+          "TestIsBinaryOpSuccess": "pass",
+          "TestParsePositiveNumberSuccess": "pass",
+          "TestLexerSuccess": "pass",
+          "TestOptimize": "pass",
+          "TestParseSuccess": "pass"
+        },
+        "source": "9fa1daaaff407c3d2492e38fd1245bf7c50b9cea67a8c5b46b5126e7716b3357",
+        "ok": true,
+        "seconds": 1.154,
+        "stable": true
+      },
+      {
+        "text": "Go · PASS\nTestIsBinaryOpSuccess pass\nTestLexerSuccess pass\nTestOptimize pass\nTestParsePositiveNumberSuccess pass\nTestParseSuccess pass",
+        "states": {
+          "TestIsBinaryOpSuccess": "pass",
+          "TestParsePositiveNumberSuccess": "pass",
+          "TestLexerSuccess": "pass",
+          "TestOptimize": "pass",
+          "TestParseSuccess": "pass"
+        },
+        "source": "9fa1daaaff407c3d2492e38fd1245bf7c50b9cea67a8c5b46b5126e7716b3357",
+        "ok": true,
+        "seconds": 1.019,
+        "stable": true
+      }
+    ],
+    "final_source": "9fa1daaaff407c3d2492e38fd1245bf7c50b9cea67a8c5b46b5126e7716b3357",
+    "guide_bytes": 2103
+  },
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "binary_op.go": "d55d39135cde3cdfe540fb89207de876b342cac9286c47a4ffad9bc2ff615f6a",
+    "parser_test.go": "ce719b53423f0f935c869231923805e424eaa555743f7a05a71eb34442b6ef45"
+  },
+  "tests_changed": [
+    "parser_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.291s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.461s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "9",
+    "17",
+    "NaN",
+    "NaN",
+    "3",
+    "1",
+    "0",
+    "a and on(job) b"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true,
+  "test_effect": {
+    "status": "red_green",
+    "before": {
+      "exit": 1,
+      "tests": [
+        "TestParseSuccess"
+      ],
+      "built": true,
+      "assertion_lines": [
+        "parser_test.go:255: unexpected string constructed;"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "tests": [],
+      "built": true,
+      "assertion_lines": []
+    }
+  },
+  "evidence": {
+    "guide_in_input": true,
+    "receipt_in_outputs": [
+      true,
+      true
+    ],
+    "current_check": true
+  }
+}

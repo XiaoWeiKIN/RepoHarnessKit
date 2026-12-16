@@ -1,0 +1,193 @@
+{
+  "id": "job09",
+  "task": "csv",
+  "version": 1,
+  "arm": "B",
+  "tree": "a53cd1956e2732d489a78372864321746d1c64cd",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 79.931,
+  "commands": 7,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 172704,
+    "cached_input_tokens": 164235,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1623,
+    "reasoning_output_tokens": 155
+  },
+  "events_sha256": "b192f1cd1a22975f5b74f86d1cf6d050852955773533e531ac340a2a9ffc214d",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "flagext/stringslicecsvmulti.go",
+    "flagext/stringslicecsvmulti_test.go"
+  ],
+  "patch_sha256": "8035346c8ebc4848bd73e4657cc2dc18c31ba22a856565a1688ef3d927fbebaa",
+  "trace": {
+    "usage": [
+      [
+        11924,
+        9472,
+        72
+      ],
+      [
+        12056,
+        11921,
+        50
+      ],
+      [
+        15317,
+        12053,
+        145
+      ],
+      [
+        15480,
+        15314,
+        411
+      ],
+      [
+        15966,
+        15477,
+        42
+      ],
+      [
+        16098,
+        15947,
+        40
+      ],
+      [
+        16360,
+        16082,
+        248
+      ],
+      [
+        16996,
+        16357,
+        29
+      ],
+      [
+        17066,
+        16993,
+        399
+      ],
+      [
+        17559,
+        17063,
+        49
+      ],
+      [
+        17882,
+        17556,
+        138
+      ]
+    ],
+    "visible": [
+      "lite"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 108
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 9111
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 45
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 806
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 898
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": true,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 92
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 970
+      }
+    ],
+    "log_sha256": "a985738cd24d5fb1700c3a757e2aede743eb3ed9a82ecc1fae08a91f63accf0d"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "Test_StringSliceCSV": "pass",
+      "Test_EmptyStringSliceCSV": "pass",
+      "TestStringSliceCSVMultiFlags": "pass",
+      "TestStringSliceCSVMultiInvalidYAML": "pass",
+      "TestStringSliceCSVMultiYAML": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "flagext/stringslicecsvmulti_test.go"
+  ],
+  "hidden": {
+    "exit": 1,
+    "status": {
+      "TestRhkBlank": "pass",
+      "TestRhkAppend": "pass",
+      "TestRhkList": "pass",
+      "TestRhkScalar": "pass",
+      "TestRhkWire": "fail",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": "--- FAIL: TestRhkWire (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/flagext\t0.452s\n"
+  },
+  "isolated": {},
+  "scores": {
+    "Blank": true,
+    "Append": true,
+    "List": true,
+    "Scalar": true,
+    "Wire": false,
+    "Legacy": true
+  }
+}

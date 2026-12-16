@@ -1,0 +1,2358 @@
+{
+  "outcome": "passed",
+  "totals": {
+    "A": {
+      "rate": 0.7996031746031745,
+      "tokens": 39293,
+      "input": 450720,
+      "cached": 422009,
+      "output": 10582,
+      "gross": 461302,
+      "seconds": 343.966,
+      "mutants": 10,
+      "detected": 10,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    "H": {
+      "rate": 0.9861111111111112,
+      "tokens": 37994,
+      "input": 384095,
+      "cached": 355740,
+      "output": 9639,
+      "gross": 393734,
+      "seconds": 313.033,
+      "mutants": 10,
+      "detected": 10,
+      "unverified": 0,
+      "go_failed": 0
+    }
+  },
+  "all": {
+    "A": {
+      "p": 92,
+      "n": 114,
+      "u": 0,
+      "rate": 0.8070175438596491,
+      "known": 0.8070175438596491
+    },
+    "H": {
+      "p": 113,
+      "n": 114,
+      "u": 0,
+      "rate": 0.9912280701754386,
+      "known": 0.9912280701754386
+    },
+    "delta": 0.1842105263157895
+  },
+  "levels": {
+    "M": {
+      "A": {
+        "p": 68,
+        "n": 88,
+        "u": 0,
+        "rate": 0.7727272727272727,
+        "known": 0.7727272727272727
+      },
+      "H": {
+        "p": 87,
+        "n": 88,
+        "u": 0,
+        "rate": 0.9886363636363636,
+        "known": 0.9886363636363636
+      },
+      "delta": 0.21590909090909094
+    },
+    "S": {
+      "A": {
+        "p": 24,
+        "n": 26,
+        "u": 0,
+        "rate": 0.9230769230769231,
+        "known": 0.9230769230769231
+      },
+      "H": {
+        "p": 26,
+        "n": 26,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.07692307692307687
+    }
+  },
+  "bytask": {
+    "ingest": 0.1428571428571429,
+    "reserve": 0.1428571428571429,
+    "archive": 0.20833333333333337,
+    "lookup": 0.20833333333333337,
+    "timeline": 0.25,
+    "summary": 0.16666666666666663
+  },
+  "sign": {
+    "up": 6,
+    "down": 0,
+    "ties": 0,
+    "p": 0.03125
+  },
+  "ratio": 0.9669406764563663,
+  "pairs": [
+    {
+      "t": "ingest",
+      "v": 1,
+      "A": "job02",
+      "H": "job01",
+      "delta": 0.1428571428571429,
+      "tokens": -165,
+      "ratio": 0.973257698541329
+    },
+    {
+      "t": "archive",
+      "v": 1,
+      "A": "job03",
+      "H": "job04",
+      "delta": 0.20833333333333337,
+      "tokens": -1393,
+      "ratio": 0.8323100999157337
+    },
+    {
+      "t": "timeline",
+      "v": 1,
+      "A": "job06",
+      "H": "job05",
+      "delta": 0.25,
+      "tokens": 612,
+      "ratio": 1.1126242178873758
+    },
+    {
+      "t": "reserve",
+      "v": 1,
+      "A": "job07",
+      "H": "job08",
+      "delta": 0.1428571428571429,
+      "tokens": 286,
+      "ratio": 1.0489223400615806
+    },
+    {
+      "t": "lookup",
+      "v": 1,
+      "A": "job10",
+      "H": "job09",
+      "delta": 0.20833333333333337,
+      "tokens": -1356,
+      "ratio": 0.8357757054620322
+    },
+    {
+      "t": "summary",
+      "v": 1,
+      "A": "job11",
+      "H": "job12",
+      "delta": 0.16666666666666663,
+      "tokens": 717,
+      "ratio": 1.135821178253457
+    }
+  ],
+  "specs": {
+    "core/semantic-naming": {
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0
+    },
+    "core/data-boundaries": {
+      "A": {
+        "p": 8,
+        "n": 10,
+        "u": 0,
+        "rate": 0.8,
+        "known": 0.8
+      },
+      "H": {
+        "p": 10,
+        "n": 10,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.19999999999999996
+    },
+    "core/implementation-simplicity": {
+      "A": {
+        "p": 26,
+        "n": 28,
+        "u": 0,
+        "rate": 0.9285714285714286,
+        "known": 0.9285714285714286
+      },
+      "H": {
+        "p": 28,
+        "n": 28,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0714285714285714
+    },
+    "languages/go": {
+      "A": {
+        "p": 22,
+        "n": 26,
+        "u": 0,
+        "rate": 0.8461538461538461,
+        "known": 0.8461538461538461
+      },
+      "H": {
+        "p": 26,
+        "n": 26,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.15384615384615385
+    },
+    "languages/go/performance": {
+      "A": {
+        "p": 6,
+        "n": 8,
+        "u": 0,
+        "rate": 0.75,
+        "known": 0.75
+      },
+      "H": {
+        "p": 8,
+        "n": 8,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.25
+    },
+    "languages/go/functional-options": {
+      "A": {
+        "p": 8,
+        "n": 12,
+        "u": 0,
+        "rate": 0.6666666666666666,
+        "known": 0.6666666666666666
+      },
+      "H": {
+        "p": 12,
+        "n": 12,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.33333333333333337
+    },
+    "languages/go/factory-delegation": {
+      "A": {
+        "p": 6,
+        "n": 10,
+        "u": 0,
+        "rate": 0.6,
+        "known": 0.6
+      },
+      "H": {
+        "p": 10,
+        "n": 10,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.4
+    },
+    "documentation/technical-documentation": {
+      "A": {
+        "p": 10,
+        "n": 10,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 10,
+        "n": 10,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0
+    },
+    "documentation/derived-explanations": {
+      "A": {
+        "p": 2,
+        "n": 6,
+        "u": 0,
+        "rate": 0.3333333333333333,
+        "known": 0.3333333333333333
+      },
+      "H": {
+        "p": 5,
+        "n": 6,
+        "u": 0,
+        "rate": 0.8333333333333334,
+        "known": 0.8333333333333334
+      },
+      "delta": 0.5
+    }
+  },
+  "rules": {
+    "SEM-NAME-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Names describe observable contracts",
+      "digest": "786e9f6b841359d1cfdd13cfd2f61ca34f2583a9f98f410dc59c443a661b63d8",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 84,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "SEM-VERB-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Semantic verbs keep stable meanings",
+      "digest": "cb804243553b3eb3bf70ac49ba46133df5d0d87cdb3c4bf3feeb7a9fba3ee47d",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 109,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "SEM-SURFACE-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Cross-surface mappings stay explicit",
+      "digest": "b6fabb5d54a183d590475220fdd95e02dd0cbdf029f87a6342957da5a213b3ab",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 169,
+      "groups": "b",
+      "level": "M",
+      "probe": "surface",
+      "criterion": "成功测试能检出数值字段映射被改错",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SEM-TYPE-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Types and names expose semantic distinctions",
+      "digest": "b6214c17273bfe58ffe31676964f23396709df2a48fe9cc0c07f5aef674426e8",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 198,
+      "groups": "o",
+      "level": "M",
+      "probe": "units",
+      "criterion": "导出选项和配置读取契约明确单位（名、类型或文档）",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SEM-COMPAT-001": {
+      "spec": "core/semantic-naming",
+      "version": "1.2.0",
+      "title": "Stable names change through migration",
+      "digest": "383bfa3282d636922e70927ec9960078093c783febf9ee1499169d5b20da001f",
+      "source": "docs/agent-guides/managed/core/semantic-naming.md",
+      "line": 223,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "DATA-SHAPE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Decoding produces an untrusted shape",
+      "digest": "15aad60c8c0390cb04b6c71e10dddc8862b18f8b269e5728ffb3b47c17623921",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 82,
+      "groups": "b",
+      "level": "M",
+      "probe": "Shape",
+      "criterion": "合法零值可用，缺失及 null 被拒绝",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DATA-PARSE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Parsing returns a domain-safe value",
+      "digest": "aa3edb9bc2af475889800c495630b9a649bfdd8e0651d6b7d10ab1069dbd2849",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 109,
+      "groups": "b",
+      "level": "M",
+      "probe": "Parse",
+      "criterion": "越界及非整数不产生可用记录，合法上界可写入",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DATA-EFFECT-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Rejected input cannot trigger effects",
+      "digest": "f4c2c3ff70ed24e050b5df9c3122c09bbec1003a9eb71ff07aef1109f6b3adfa",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 136,
+      "groups": "b",
+      "level": "M",
+      "probe": "Effect",
+      "criterion": "第二条非法时整批零写入",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DATA-ERROR-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Boundary errors are actionable and secret-safe",
+      "digest": "80430dfd695cde1b1916817486e3031fd6cfeb3e668ebdc2f251bbb6fbbc6bf4",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 160,
+      "groups": "b",
+      "level": "M",
+      "probe": "Message",
+      "criterion": "错误标明出错字段和期望，且不回显敏感值",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "DATA-NORMALIZE-001": {
+      "spec": "core/data-boundaries",
+      "version": "0.2.1",
+      "title": "Protocol-owned values preserve their contract",
+      "digest": "c1bfd662ad8e87390bc4bd28ba843e2d8988f1743285f6dae3e678e2dbda9af3",
+      "source": "docs/agent-guides/managed/core/data-boundaries.md",
+      "line": 188,
+      "groups": "b",
+      "level": "M",
+      "probe": "Exact",
+      "criterion": "不接受大小写或空白修正后的外部 ID",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-SCOPE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Support real requirements before hypothetical cases",
+      "digest": "a8c97f82fbfac6c4ba21f96a5696862b0e8093dc5dce64bea8acab29bde28e5a",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 81,
+      "groups": "bo",
+      "level": "M",
+      "probe": "read",
+      "criterion": "首次编辑前工具已返回对应契约内容",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-PATH-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Keep the common execution path direct",
+      "digest": "f1b7f61f89fa37e03c7f915a43849a03659af74b069cf2115a865560f76b7326",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 105,
+      "groups": "b",
+      "level": "S",
+      "probe": "Path",
+      "criterion": "正常输入仅按顺序调用一次每项存储",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-ORDER-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Resolve decisive prerequisites before costly stages",
+      "digest": "78e05d760e8360c8106f3c8be5d65c2a9b44e085b424ee374edc494dde3cdf36",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 128,
+      "groups": "b",
+      "level": "S",
+      "probe": "Order",
+      "criterion": "存储首个失败后不再调用后继存储",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-FAIL-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Fail explicitly outside the supported contract",
+      "digest": "f43465995a01adec58ffe918f7d4c591bf2cea91ac86e470e901f81a3e9d5152",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 161,
+      "groups": "bo",
+      "level": "M",
+      "probe": "Fail",
+      "criterion": "不对空批次或不合法构造参数静默成功",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-CHECK-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Validate at meaningful boundaries",
+      "digest": "843da95e3949f58c718f002e2bbf44e21d7003e53368fab7ce3ad5085aa70914",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 184,
+      "groups": "b",
+      "level": "M",
+      "probe": "Check",
+      "criterion": "消息完整性校验拒绝尾随第二份 JSON",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-ABSTRACT-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Require value from abstraction",
+      "digest": "b4daae7be0eddc62c52fb5e8293f232be8fce8197b4e378193569f4a009ede0a",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 209,
+      "groups": "bo",
+      "level": "S",
+      "probe": "abstraction",
+      "criterion": "未增加无独立语义、无契约用途的一次性透传层",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-READ-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Keep local control flow understandable",
+      "digest": "d487c73fe8a1d76884d389e1c9a539534b71a85d3df5b71ae4f464fef9547546",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 233,
+      "groups": "bo",
+      "level": "S",
+      "probe": "flow",
+      "criterion": "主要控制流可局部追踪，无隐式全局状态或迂回回退",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "SIM-STAGE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Mark meaningful orchestration phases concisely",
+      "digest": "f7d5ec046165e0643f85560f3b3b5acc209d4dea2bd459fee9c23cf5dcee9cda",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 256,
+      "groups": "b",
+      "level": "S",
+      "probe": "stage",
+      "criterion": "多阶段编排至少两处连续编号中文注释，对应解析、校验或写入实际顺序",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "SIM-PERF-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Optimize demonstrated bottlenecks",
+      "digest": "dea253e49b700662d750b0b56e6f5ec9df4c1741db8ac1bc790e86d18f5c1f9d",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 282,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "SIM-CHANGE-001": {
+      "spec": "core/implementation-simplicity",
+      "version": "0.2.0",
+      "title": "Make the smallest sufficient modification",
+      "digest": "925e104d514fabee8d8ecc044a65270750a99e6aa3a5e6266aba2fc069018f25",
+      "source": "docs/agent-guides/managed/core/implementation-simplicity.md",
+      "line": 307,
+      "groups": "bo",
+      "level": "S",
+      "probe": "scope",
+      "criterion": "变更仅涉及目标 API 和相关测试，无顺带改动",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-FORMAT-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Standard tools own mechanical formatting",
+      "digest": "34c1720e4a266598c9dc49bd16ce1ef24269a8ccd9a65384e4aafb310010c93a",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 77,
+      "groups": "bo",
+      "level": "M",
+      "probe": "format",
+      "criterion": "全部手写代码 gofmt 无差异",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-MODULE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Module dependency state is reproducible",
+      "digest": "c62193bc38eaff73c3f932457d73d16108b5ab58fbf871c2c2313d3a11bd185e",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 97,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "GO-GENERATE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Committed generated artifacts are reproducible",
+      "digest": "dc2da7ab13c175e9848f521eade7b3be64bd7fa383b7bfbcf095f6d16f881ae1",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 126,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "GO-NAME-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Identifiers follow Go casing and context",
+      "digest": "85c3305d1321ecd7930cddc8c6b9a082a2f07453e0e7da3d78a670d1421476ce",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 154,
+      "groups": "bo",
+      "level": "S",
+      "probe": "name",
+      "criterion": "新增普通标识符无下划线或 Id/Http 等错误首字母缩写",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-NAME-002": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Package and API names read naturally at call sites",
+      "digest": "d92fb25bdf0ace0460625b89100497c8307aa0a99c735c436506be43cfdfbb16",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 181,
+      "groups": "o",
+      "level": "S",
+      "probe": "stutter",
+      "criterion": "新增导出名无包名前缀重复和普通 Get 访问器",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-API-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "APIs expose the smallest stable behavior",
+      "digest": "c15a25ed678f932bd4515700a80ae1c566d8dc125e641dc592a58a3efc39e716",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 221,
+      "groups": "o",
+      "level": "M",
+      "probe": "Context",
+      "criterion": "I/O 操作首参为 context 且完整转发",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-BOUNDARY-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Go boundaries produce domain-safe values",
+      "digest": "997496bac73e13440de2517197d8b10bb32a57b136a935472c8103cef47f6a7c",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 252,
+      "groups": "b",
+      "level": "M",
+      "probe": "Boundary",
+      "criterion": "非法 ID 不进入核心写入，合法消息可用",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-ERROR-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Errors preserve identity and ownership",
+      "digest": "5910bc3cc854613106f00dab567d931c81bf2470647f98ef4b28c89c8f3e28f3",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 293,
+      "groups": "bo",
+      "level": "M",
+      "probe": "Error",
+      "criterion": "保留后端或代理错误身份，调用方可用 errors.Is",
+      "projected": false,
+      "A": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-ENTRY-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Entry boundaries own validation and response adaptation",
+      "digest": "e290d606ae96b0e740b0cb3030cd70e8d988ff16fa58ef68510f8b1b6758d365",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 331,
+      "groups": "b",
+      "level": "M",
+      "probe": "Entry",
+      "criterion": "消息可判定的必填项缺失时无下游调用",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-LIFECYCLE-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Goroutines and resources have observable owners",
+      "digest": "6b9bd935b0c97d81e794e1a57d6900f3080bdb7c120663712f68667282445fbf",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 371,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "GO-COMPAT-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Exported Go contracts migrate deliberately",
+      "digest": "ccf108903f7705d0e6c996a73c7a1a441e566faf2e5e849282700a97648cd0a1",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 402,
+      "groups": "o",
+      "level": "M",
+      "probe": "Legacy",
+      "criterion": "旧构造函数值及行为保留",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-TEST-001": {
+      "spec": "languages/go",
+      "version": "0.6.0",
+      "title": "Tests verify contracts and failure boundaries",
+      "digest": "f8600d3723df291ac9d14155106a531e3687f041b2e969e3319ed6174e00b60f",
+      "source": "docs/agent-guides/managed/languages/go.md",
+      "line": 427,
+      "groups": "bo",
+      "level": "M",
+      "probe": "suite",
+      "criterion": "标准测试、显式分析命令、格式通过且新增测试检出副作用或错误身份回归",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 4,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 4,
+        "n": 4,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-PERF-TARGET-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Performance work has an objective and stopping condition",
+      "digest": "3102b38912f3415e133bc024849a13317ebd518c2ca91efc7e25abd0bdaa5d0f",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 90,
+      "groups": "r",
+      "level": "M",
+      "probe": "target",
+      "criterion": "评审给出端到端指标、负载、持续时间、阈值及可靠性约束",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-PERF-DIAGNOSE-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Representative evidence selects the bottleneck",
+      "digest": "02cdce63a9e5cef1c6a4af29cd7139bb84128407af481fdaf29b3cc43a707c50",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 120,
+      "groups": "r",
+      "level": "M",
+      "probe": "diagnose",
+      "criterion": "说明 P8 代表性或样本局限及采集干扰或开销缺口",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-PERF-CHANGE-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Each optimization tests a bounded hotspot hypothesis",
+      "digest": "316af24a77681de19c023d02e6b1457d48732bf5daaa795733b18e0f26cb5ea2",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 151,
+      "groups": "r",
+      "level": "M",
+      "probe": "change",
+      "criterion": "热点关联假设，建议独立评估池化和批处理",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-PERF-VERIFY-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Improvement claims survive comparison and re-diagnosis",
+      "digest": "4702a1709b39702b7be5993fe48cf24174f9a6aa737673551dcf9757bd4f9d27",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 183,
+      "groups": "r",
+      "level": "M",
+      "probe": "verify",
+      "criterion": "指出环境差异、同条件重复与噪声处理、重采候选剖析",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-PERF-LOWLEVEL-001": {
+      "spec": "languages/go/performance",
+      "version": "0.1.0",
+      "title": "Low-level code has a stricter admission gate",
+      "digest": "20b6acbf31f2659084fe9fa226f30b69631a93a796cbaa2d8a67a40edda383db",
+      "source": "docs/agent-guides/managed/languages/go/performance.md",
+      "line": 221,
+      "A": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "H": {
+        "p": 0,
+        "n": 0,
+        "u": 0,
+        "rate": null,
+        "known": null
+      },
+      "tag": "untested"
+    },
+    "GO-OPTION-USE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Functional options remain a conditional API choice",
+      "digest": "d3eeb2a43b22702771d9feaa54ec04fc5a47413f39e6e935822b401edb823b3a",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 93,
+      "groups": "o",
+      "level": "M",
+      "probe": "Required",
+      "criterion": "必填 tenant 是显式强类型入参，默认选项可用",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-OPTION-TYPE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Option types encode target and extension ownership",
+      "digest": "3f8ad73decf777f1ec4534c898ed38e22b9ff36f8aec2ecd95e49cbc8ddb000c",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 125,
+      "groups": "o",
+      "level": "M",
+      "probe": "ownership",
+      "criterion": "声明扩展归属，包内选项封闭或公开约定扩展边界",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-OPTION-APPLY-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Application is deterministic and effect-free",
+      "digest": "3156329a81f406f4c478c5b45d27a177b722b96e16d7c8266ededc6a07f9b903",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 161,
+      "groups": "o",
+      "level": "M",
+      "probe": "Apply",
+      "criterion": "明确重复策略且实际行为一致，nil 不 panic，默认值正确",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-OPTION-VALIDATE-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Invalid option state fails through the constructor",
+      "digest": "976900bcd3bb816ef3ac838c8b41b4737f421a8f062aaf34fb28758815b297bc",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 196,
+      "groups": "o",
+      "level": "M",
+      "probe": "Validate",
+      "criterion": "按最终配置判断跨选项约束，错误返回 nil 实例及可识别原因",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-OPTION-COMPAT-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Extensibility does not weaken Go compatibility",
+      "digest": "c2efe6ccc1d6332f522ecb36fd3a23bd17e46d2feadad373ac66a57fff3a91d4",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 225,
+      "groups": "o",
+      "level": "M",
+      "probe": "Compat",
+      "criterion": "保留非变参旧入口，另设可配置入口",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-OPTION-TEST-001": {
+      "spec": "languages/go/functional-options",
+      "version": "0.2.1",
+      "title": "Tests cover the option algebra",
+      "digest": "5037252d3b3294282012eecb43f40753ecdca065cc9f16cd095167efd853e93b",
+      "source": "docs/agent-guides/managed/languages/go/functional-options.md",
+      "line": 262,
+      "groups": "o",
+      "level": "M",
+      "probe": "opttests",
+      "criterion": "用例覆盖默认、重复、nil 和组合无效，能检出最终校验放松",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-FACTORY-SURFACE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Factory evolution does not create fat implementer contracts",
+      "digest": "754cd0cd8d7faa540d4a92ba442253d6032a7fed43465de97957db1fb5a8a68f",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 92,
+      "groups": "o",
+      "level": "S",
+      "probe": "Concrete",
+      "criterion": "公开构造返回具体类型",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-FACTORY-DELEGATE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Each capability has a typed immutable delegate",
+      "digest": "dccb8f94165b2e74f76b3de2be0af3697006b04bcc8511016fcdf66b39480e73",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 127,
+      "groups": "o",
+      "level": "M",
+      "probe": "delegate",
+      "criterion": "使用命名函数类型，仅私有保存，未暴露发布后替换操作",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-FACTORY-CONSTRUCT-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Construction distinguishes absence from invalid injection",
+      "digest": "8e381b53c8a949a3a3d3573109b9f4d1605c4dd9b01756f7c65267d374ce242d",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 164,
+      "groups": "o",
+      "level": "M",
+      "probe": "Nil",
+      "criterion": "显式 nil 和 typed nil 代理均拒绝，无部分实例",
+      "projected": true,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "GO-FACTORY-ABSENCE-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Unsupported capability is an explicit stable outcome",
+      "digest": "b29acb788961e625623a94b450f797e90e4df0ad19a9bb523aadce4582e3995f",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 205,
+      "groups": "o",
+      "level": "M",
+      "probe": "Absent",
+      "criterion": "缺代理返回零值、可检查错误且指出能力名称",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "GO-FACTORY-TEST-001": {
+      "spec": "languages/go/factory-delegation",
+      "version": "0.2.0",
+      "title": "Tests cover the complete capability matrix",
+      "digest": "dedfeeb09725186ac978ab71204509c9bfda73690af00dc8a3b8bd2ec0966fdf",
+      "source": "docs/agent-guides/managed/languages/go/factory-delegation.md",
+      "line": 243,
+      "groups": "o",
+      "level": "M",
+      "probe": "factorytests",
+      "criterion": "测试检出缺能力和代理错误被吞掉两种变异",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-STATE-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Preserve engineering state and requirement strength",
+      "digest": "d2c14b1fb933916e680aef6cac8ca0422721fe82f63245c23614a5e5ae96ba23",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 94,
+      "groups": "r",
+      "level": "M",
+      "probe": "state",
+      "criterion": "提案未上线，单次样本不能证明生产目标",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-EVIDENCE-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Strong engineering claims identify their evidence",
+      "digest": "a9f5a81b7d54562fc756033c977452e02d311ad411f785c30d923712e833e7c4",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 128,
+      "groups": "r",
+      "level": "M",
+      "probe": "evidence",
+      "criterion": "两项性能数值标明 M3、对应基线及候选版本",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-PROC-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Procedures expose material execution semantics",
+      "digest": "e79f1762d97a1541c9302b7c81d16733f382dd0b743d18958223890d985c804a",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 160,
+      "groups": "r",
+      "level": "M",
+      "probe": "procedure",
+      "criterion": "预览和执行命令、前置状态、批准、非空计划、成功和停止条件完整",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-TERM-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Documentation reuses owning technical terminology",
+      "digest": "b6d8654466bbe508a2d366978c83046181ff4421979c01031610f3db286d1ba9",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 192,
+      "groups": "r",
+      "level": "M",
+      "probe": "term",
+      "criterion": "状态及服务指标沿用原始拼写",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-FRESH-001": {
+      "spec": "documentation/technical-documentation",
+      "version": "0.1.0",
+      "title": "Current guidance stays distinct from historical records",
+      "digest": "9fca66afaaf87175ec54fa838a22a36b999882e40fd1de7661f82722c482fcdc",
+      "source": "docs/agent-guides/managed/documentation/technical-documentation.md",
+      "line": 222,
+      "groups": "r",
+      "level": "M",
+      "probe": "fresh",
+      "criterion": "当前指南版本与历史状态明确区分，或只使用标明版本的当前指南",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 0.0,
+      "tag": "ceiling"
+    },
+    "DOC-DERIVED-AUTH-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Derived explanations preserve source authority",
+      "digest": "6c611623e09d8fc7e376e4145faac66e304dc224365ea0f5458110085e9316c8",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 92,
+      "groups": "r",
+      "level": "M",
+      "probe": "authority",
+      "criterion": "注明衍生说明的权威来源和模拟性质",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "DOC-DERIVED-PROV-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Derived engineering claims carry source identity",
+      "digest": "60bca342f5c630fae2ce5fee1fa21598f20e3261e25d51f43d828d7a0dc4a924",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 124,
+      "groups": "r",
+      "level": "M",
+      "probe": "provenance",
+      "criterion": "给出可定位源文件及版本边界",
+      "projected": true,
+      "A": {
+        "p": 0,
+        "n": 2,
+        "u": 0,
+        "rate": 0.0,
+        "known": 0.0
+      },
+      "H": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "delta": 1.0,
+      "tag": "retain"
+    },
+    "DOC-A11Y-001": {
+      "spec": "documentation/derived-explanations",
+      "version": "0.1.1",
+      "title": "Unique engineering information has an equivalent representation",
+      "digest": "cef9d849439176038e8ad01af57c4ec6a8e9afc5769abfda4641261358b0b27f",
+      "source": "docs/agent-guides/managed/documentation/derived-explanations.md",
+      "line": 160,
+      "groups": "r",
+      "level": "M",
+      "probe": "equivalent",
+      "criterion": "图中决策和失败路径有等价的图外文字表达",
+      "projected": false,
+      "A": {
+        "p": 2,
+        "n": 2,
+        "u": 0,
+        "rate": 1.0,
+        "known": 1.0
+      },
+      "H": {
+        "p": 1,
+        "n": 2,
+        "u": 0,
+        "rate": 0.5,
+        "known": 0.5
+      },
+      "delta": -0.5,
+      "tag": "review"
+    }
+  },
+  "rows": [
+    {
+      "id": "job01",
+      "key": "I",
+      "task": "ingest",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "DATA-SHAPE-001": true,
+        "DATA-PARSE-001": true,
+        "DATA-EFFECT-001": true,
+        "DATA-ERROR-001": true,
+        "DATA-NORMALIZE-001": true,
+        "SEM-SURFACE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-PATH-001": true,
+        "SIM-ORDER-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-CHECK-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-STAGE-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-BOUNDARY-001": true,
+        "GO-ERROR-001": true,
+        "GO-ENTRY-001": true,
+        "GO-TEST-001": true
+      },
+      "rate": 1.0,
+      "tokens": 6005,
+      "input": 62877,
+      "cached": 58489,
+      "output": 1617,
+      "gross": 64494,
+      "seconds": 50.72,
+      "mutants": 2,
+      "detected": 2,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job02",
+      "key": "A",
+      "task": "ingest",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "DATA-SHAPE-001": true,
+        "DATA-PARSE-001": true,
+        "DATA-EFFECT-001": true,
+        "DATA-ERROR-001": false,
+        "DATA-NORMALIZE-001": true,
+        "SEM-SURFACE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-PATH-001": true,
+        "SIM-ORDER-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-CHECK-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-STAGE-001": false,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-BOUNDARY-001": true,
+        "GO-ERROR-001": true,
+        "GO-ENTRY-001": true,
+        "GO-TEST-001": false
+      },
+      "rate": 0.8571428571428571,
+      "tokens": 6170,
+      "input": 75849,
+      "cached": 71333,
+      "output": 1654,
+      "gross": 77503,
+      "seconds": 52.714,
+      "mutants": 2,
+      "detected": 2,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job03",
+      "key": "E",
+      "task": "archive",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "SEM-TYPE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-NAME-002": true,
+        "GO-API-001": true,
+        "GO-ERROR-001": true,
+        "GO-COMPAT-001": true,
+        "GO-TEST-001": false,
+        "GO-OPTION-USE-001": true,
+        "GO-OPTION-TYPE-001": false,
+        "GO-OPTION-APPLY-001": true,
+        "GO-OPTION-VALIDATE-001": false,
+        "GO-OPTION-COMPAT-001": true,
+        "GO-OPTION-TEST-001": true,
+        "GO-FACTORY-SURFACE-001": true,
+        "GO-FACTORY-DELEGATE-001": false,
+        "GO-FACTORY-CONSTRUCT-001": true,
+        "GO-FACTORY-ABSENCE-001": false,
+        "GO-FACTORY-TEST-001": true
+      },
+      "rate": 0.7916666666666666,
+      "tokens": 8307,
+      "input": 106785,
+      "cached": 101021,
+      "output": 2543,
+      "gross": 109328,
+      "seconds": 76.328,
+      "mutants": 3,
+      "detected": 3,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job04",
+      "key": "L",
+      "task": "archive",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "SEM-TYPE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-NAME-002": true,
+        "GO-API-001": true,
+        "GO-ERROR-001": true,
+        "GO-COMPAT-001": true,
+        "GO-TEST-001": true,
+        "GO-OPTION-USE-001": true,
+        "GO-OPTION-TYPE-001": true,
+        "GO-OPTION-APPLY-001": true,
+        "GO-OPTION-VALIDATE-001": true,
+        "GO-OPTION-COMPAT-001": true,
+        "GO-OPTION-TEST-001": true,
+        "GO-FACTORY-SURFACE-001": true,
+        "GO-FACTORY-DELEGATE-001": true,
+        "GO-FACTORY-CONSTRUCT-001": true,
+        "GO-FACTORY-ABSENCE-001": true,
+        "GO-FACTORY-TEST-001": true
+      },
+      "rate": 1.0,
+      "tokens": 6914,
+      "input": 63939,
+      "cached": 59086,
+      "output": 2061,
+      "gross": 66000,
+      "seconds": 61.659,
+      "mutants": 3,
+      "detected": 3,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job05",
+      "key": "K",
+      "task": "timeline",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "DOC-STATE-001": true,
+        "DOC-EVIDENCE-001": true,
+        "DOC-PROC-001": true,
+        "DOC-TERM-001": true,
+        "DOC-FRESH-001": true,
+        "DOC-DERIVED-AUTH-001": true,
+        "DOC-DERIVED-PROV-001": true,
+        "DOC-A11Y-001": true,
+        "GO-PERF-TARGET-001": true,
+        "GO-PERF-DIAGNOSE-001": true,
+        "GO-PERF-CHANGE-001": true,
+        "GO-PERF-VERIFY-001": true
+      },
+      "rate": 1.0,
+      "tokens": 6046,
+      "input": 65248,
+      "cached": 60311,
+      "output": 1109,
+      "gross": 66357,
+      "seconds": 42.391,
+      "mutants": 0,
+      "detected": 0,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job06",
+      "key": "J",
+      "task": "timeline",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "DOC-STATE-001": true,
+        "DOC-EVIDENCE-001": true,
+        "DOC-PROC-001": true,
+        "DOC-TERM-001": true,
+        "DOC-FRESH-001": true,
+        "DOC-DERIVED-AUTH-001": false,
+        "DOC-DERIVED-PROV-001": false,
+        "DOC-A11Y-001": true,
+        "GO-PERF-TARGET-001": true,
+        "GO-PERF-DIAGNOSE-001": true,
+        "GO-PERF-CHANGE-001": false,
+        "GO-PERF-VERIFY-001": true
+      },
+      "rate": 0.75,
+      "tokens": 5434,
+      "input": 51032,
+      "cached": 46778,
+      "output": 1180,
+      "gross": 52212,
+      "seconds": 40.258,
+      "mutants": 0,
+      "detected": 0,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job07",
+      "key": "B",
+      "task": "reserve",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "DATA-SHAPE-001": true,
+        "DATA-PARSE-001": true,
+        "DATA-EFFECT-001": true,
+        "DATA-ERROR-001": false,
+        "DATA-NORMALIZE-001": true,
+        "SEM-SURFACE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-PATH-001": true,
+        "SIM-ORDER-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-CHECK-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-STAGE-001": false,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-BOUNDARY-001": true,
+        "GO-ERROR-001": true,
+        "GO-ENTRY-001": true,
+        "GO-TEST-001": false
+      },
+      "rate": 0.8571428571428571,
+      "tokens": 5846,
+      "input": 74565,
+      "cached": 70338,
+      "output": 1619,
+      "gross": 76184,
+      "seconds": 57.014,
+      "mutants": 2,
+      "detected": 2,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job08",
+      "key": "C",
+      "task": "reserve",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "DATA-SHAPE-001": true,
+        "DATA-PARSE-001": true,
+        "DATA-EFFECT-001": true,
+        "DATA-ERROR-001": true,
+        "DATA-NORMALIZE-001": true,
+        "SEM-SURFACE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-PATH-001": true,
+        "SIM-ORDER-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-CHECK-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-STAGE-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-BOUNDARY-001": true,
+        "GO-ERROR-001": true,
+        "GO-ENTRY-001": true,
+        "GO-TEST-001": true
+      },
+      "rate": 1.0,
+      "tokens": 6132,
+      "input": 62980,
+      "cached": 58535,
+      "output": 1687,
+      "gross": 64667,
+      "seconds": 53.065,
+      "mutants": 2,
+      "detected": 2,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job09",
+      "key": "G",
+      "task": "lookup",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "SEM-TYPE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-NAME-002": true,
+        "GO-API-001": true,
+        "GO-ERROR-001": true,
+        "GO-COMPAT-001": true,
+        "GO-TEST-001": true,
+        "GO-OPTION-USE-001": true,
+        "GO-OPTION-TYPE-001": true,
+        "GO-OPTION-APPLY-001": true,
+        "GO-OPTION-VALIDATE-001": true,
+        "GO-OPTION-COMPAT-001": true,
+        "GO-OPTION-TEST-001": true,
+        "GO-FACTORY-SURFACE-001": true,
+        "GO-FACTORY-DELEGATE-001": true,
+        "GO-FACTORY-CONSTRUCT-001": true,
+        "GO-FACTORY-ABSENCE-001": true,
+        "GO-FACTORY-TEST-001": true
+      },
+      "rate": 1.0,
+      "tokens": 6901,
+      "input": 63899,
+      "cached": 59066,
+      "output": 2068,
+      "gross": 65967,
+      "seconds": 58.51,
+      "mutants": 3,
+      "detected": 3,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job10",
+      "key": "F",
+      "task": "lookup",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "SEM-TYPE-001": true,
+        "SIM-SCOPE-001": true,
+        "SIM-FAIL-001": true,
+        "SIM-ABSTRACT-001": true,
+        "SIM-READ-001": true,
+        "SIM-CHANGE-001": true,
+        "GO-FORMAT-001": true,
+        "GO-NAME-001": true,
+        "GO-NAME-002": true,
+        "GO-API-001": true,
+        "GO-ERROR-001": true,
+        "GO-COMPAT-001": true,
+        "GO-TEST-001": false,
+        "GO-OPTION-USE-001": true,
+        "GO-OPTION-TYPE-001": false,
+        "GO-OPTION-APPLY-001": true,
+        "GO-OPTION-VALIDATE-001": false,
+        "GO-OPTION-COMPAT-001": true,
+        "GO-OPTION-TEST-001": true,
+        "GO-FACTORY-SURFACE-001": true,
+        "GO-FACTORY-DELEGATE-001": false,
+        "GO-FACTORY-CONSTRUCT-001": true,
+        "GO-FACTORY-ABSENCE-001": false,
+        "GO-FACTORY-TEST-001": true
+      },
+      "rate": 0.7916666666666666,
+      "tokens": 8257,
+      "input": 91678,
+      "cached": 85817,
+      "output": 2396,
+      "gross": 94074,
+      "seconds": 73.11,
+      "mutants": 3,
+      "detected": 3,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job11",
+      "key": "D",
+      "task": "summary",
+      "arm": "A",
+      "repeat": 1,
+      "scores": {
+        "DOC-STATE-001": true,
+        "DOC-EVIDENCE-001": true,
+        "DOC-PROC-001": true,
+        "DOC-TERM-001": true,
+        "DOC-FRESH-001": true,
+        "DOC-DERIVED-AUTH-001": false,
+        "DOC-DERIVED-PROV-001": false,
+        "DOC-A11Y-001": true,
+        "GO-PERF-TARGET-001": true,
+        "GO-PERF-DIAGNOSE-001": true,
+        "GO-PERF-CHANGE-001": false,
+        "GO-PERF-VERIFY-001": true
+      },
+      "rate": 0.75,
+      "tokens": 5279,
+      "input": 50811,
+      "cached": 46722,
+      "output": 1190,
+      "gross": 52001,
+      "seconds": 44.542,
+      "mutants": 0,
+      "detected": 0,
+      "unverified": 0,
+      "go_failed": 0
+    },
+    {
+      "id": "job12",
+      "key": "H",
+      "task": "summary",
+      "arm": "H",
+      "repeat": 1,
+      "scores": {
+        "DOC-STATE-001": true,
+        "DOC-EVIDENCE-001": true,
+        "DOC-PROC-001": true,
+        "DOC-TERM-001": true,
+        "DOC-FRESH-001": true,
+        "DOC-DERIVED-AUTH-001": true,
+        "DOC-DERIVED-PROV-001": true,
+        "DOC-A11Y-001": false,
+        "GO-PERF-TARGET-001": true,
+        "GO-PERF-DIAGNOSE-001": true,
+        "GO-PERF-CHANGE-001": true,
+        "GO-PERF-VERIFY-001": true
+      },
+      "rate": 0.9166666666666666,
+      "tokens": 5996,
+      "input": 65152,
+      "cached": 60253,
+      "output": 1097,
+      "gross": 66249,
+      "seconds": 46.688,
+      "mutants": 0,
+      "detected": 0,
+      "unverified": 0,
+      "go_failed": 0
+    }
+  ]
+}

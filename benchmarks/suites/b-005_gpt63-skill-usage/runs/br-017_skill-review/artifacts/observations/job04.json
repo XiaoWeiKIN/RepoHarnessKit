@@ -1,0 +1,100 @@
+{
+  "id": "job04",
+  "task": "kit",
+  "version": 1,
+  "arm": "C",
+  "tree": "93b18d821cbccfe43cb4c011dfdcfaa6b9aa435e",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 28.997,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 71657,
+    "cached_input_tokens": 64476,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 515,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "cf56bdb7167cac0d129ac360cc7e601fb8912e1883df8de26451c495d0c4fa16",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "e2ca625bc528be59e371c9bf91ea70df228a92ccfa4831fe5b4c2b0a38fee68d",
+  "prompt_sha256": "71f8d15ff7df1bda387c1bcded8421dba17c7a14423b76d845fd592b73a6aa28",
+  "responses": [
+    [
+      11937,
+      9472,
+      99
+    ],
+    [
+      12451,
+      11934,
+      60
+    ],
+    [
+      14746,
+      12448,
+      87
+    ],
+    [
+      15882,
+      14743,
+      115
+    ],
+    [
+      16641,
+      15879,
+      154
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 1153,
+      "cli": false,
+      "draft": true,
+      "writing": false,
+      "refs": [
+        "AGENTS.md"
+      ],
+      "output_sha256": "fb0ba453a6c04b107a11a8e85c6d410e445b0b0966763e6e116f08c54a671b83"
+    },
+    {
+      "code": 0,
+      "bytes": 8538,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "lite.md"
+      ],
+      "output_sha256": "40df27726f83e9de41129644fc8980b90fe3efc00d9e9f63cdc07c081c88e08d"
+    },
+    {
+      "code": 0,
+      "bytes": 3433,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "specifications.md"
+      ],
+      "output_sha256": "dad8c07ad2ca4b65abb5f5ef4431f7665d5f9f0a51f80e800886234206f0f097"
+    },
+    {
+      "code": 0,
+      "bytes": 2014,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "specifications.md"
+      ],
+      "output_sha256": "7ecde2f4e948d48218574f709b98d645b79d238ba21df01ca99f37fb624b0853"
+    }
+  ],
+  "answer_sha256": "b1b70f5ce1ee1891a74c3a866937d28d57f4b7c1fc28a294c419690940f0d173"
+}

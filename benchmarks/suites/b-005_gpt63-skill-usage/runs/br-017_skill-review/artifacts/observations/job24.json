@@ -1,0 +1,96 @@
+{
+  "id": "job24",
+  "task": "design",
+  "version": 1,
+  "arm": "C",
+  "tree": "12f57fd26cf7927a6b2066b8068bc72553e08a88",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 25.364,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 97014,
+    "cached_input_tokens": 82309,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 461,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "e6bed5fbd2255d208aed4b91089c585e1c2f04a3d255c30abe619df58b041a81",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "9adbe983fae3d8c5b1b7b923b448bdc8ba037e724b774db43f1ed082e25b9ff1",
+  "prompt_sha256": "e587281478569e393141edcd59e0bfdea7db866d54aa286ec7e58367d0af18e4",
+  "responses": [
+    [
+      11993,
+      9472,
+      98
+    ],
+    [
+      13988,
+      11990,
+      38
+    ],
+    [
+      22971,
+      13985,
+      70
+    ],
+    [
+      23897,
+      22968,
+      74
+    ],
+    [
+      24165,
+      23894,
+      181
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 8906,
+      "cli": false,
+      "draft": true,
+      "writing": true,
+      "refs": [],
+      "output_sha256": "f08684fa5b1a387e41b003669c73faa3505e53c300dbf30312181b9cdf561455"
+    },
+    {
+      "code": 0,
+      "bytes": 62229,
+      "cli": false,
+      "draft": false,
+      "writing": true,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "ac7a639c4c1d9f77eb69df57a12f486fc1dd70da7927f261aa29179e1d230cc2"
+    },
+    {
+      "code": 0,
+      "bytes": 2672,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "writing-details.md"
+      ],
+      "output_sha256": "36d55b25d7a3e53a2133743bba8e9a82fae967d22d96095970b2c2440efe0e55"
+    },
+    {
+      "code": 0,
+      "bytes": 318,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "ba9ba79c6091d0fcfd4a48d79337ec2c43822d22c6e88a538af30028dcbbca5b"
+    }
+  ],
+  "answer_sha256": "20452cd35e476718b3175497e697d1d607e23fb977c4a0b87961c88a80775166"
+}

@@ -1,0 +1,234 @@
+{
+  "fold": {
+    "sources": {
+      "changed": [
+        [
+          "binary_op.go",
+          "binaryOpEvalNumber"
+        ]
+      ],
+      "retrieved": [
+        [
+          "lexer.go",
+          "isInfOrNaN"
+        ],
+        [
+          "parser.go",
+          "appendArgInParens"
+        ],
+        [
+          "parser.go",
+          "appendModifiers"
+        ],
+        [
+          "parser.go",
+          "needParens"
+        ]
+      ],
+      "intersection": [],
+      "files_in_common": []
+    },
+    "tests": {
+      "changed": [
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "retrieved": [
+        [
+          "binary_op_test.go",
+          "TestIsBinaryOpSuccess"
+        ],
+        [
+          "lexer_test.go",
+          "TestLexerSuccess"
+        ],
+        [
+          "lexer_test.go",
+          "TestParsePositiveNumberSuccess"
+        ],
+        [
+          "optimizer_test.go",
+          "TestOptimize"
+        ],
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "intersection": [
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "files_in_common": [
+        "parser_test.go"
+      ]
+    }
+  },
+  "format": {
+    "sources": {
+      "changed": [
+        [
+          "parser.go",
+          "AppendString"
+        ],
+        [
+          "parser.go",
+          "appendLabelFilterss"
+        ],
+        [
+          "parser.go",
+          "mustGetMetricName"
+        ],
+        [
+          "prettifier.go",
+          "appendPrettifiedExpr"
+        ]
+      ],
+      "retrieved": [
+        [
+          "parser.go",
+          "parseAtExpr"
+        ],
+        [
+          "parser.go",
+          "parseDuration"
+        ],
+        [
+          "parser.go",
+          "parseOffset"
+        ],
+        [
+          "parser.go",
+          "parseSingleExpr"
+        ],
+        [
+          "prettifier.go",
+          "Prettify"
+        ]
+      ],
+      "intersection": [],
+      "files_in_common": [
+        "parser.go",
+        "prettifier.go"
+      ]
+    },
+    "tests": {
+      "changed": [
+        [
+          "prettifier_test.go",
+          "TestPrettifySuccess"
+        ]
+      ],
+      "retrieved": [
+        [
+          "parser_test.go",
+          "TestParseError"
+        ],
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ],
+        [
+          "prettifier_test.go",
+          "TestPrettifyError"
+        ],
+        [
+          "prettifier_test.go",
+          "TestPrettifyOkParseError"
+        ],
+        [
+          "prettifier_test.go",
+          "TestPrettifySuccess"
+        ]
+      ],
+      "intersection": [
+        [
+          "prettifier_test.go",
+          "TestPrettifySuccess"
+        ]
+      ],
+      "files_in_common": [
+        "prettifier_test.go"
+      ]
+    }
+  },
+  "branches": {
+    "sources": {
+      "changed": [
+        [
+          "parser.go",
+          "expandWithExpr"
+        ]
+      ],
+      "retrieved": [
+        [
+          "optimizer.go",
+          "getLabelFiltersWithoutMetricName"
+        ],
+        [
+          "parser.go",
+          "isMetricNameFilter"
+        ],
+        [
+          "parser.go",
+          "mustGetMetricName"
+        ],
+        [
+          "parser.go",
+          "parseLabelFilterExpr"
+        ],
+        [
+          "parser.go",
+          "parseMetricExpr"
+        ]
+      ],
+      "intersection": [],
+      "files_in_common": [
+        "parser.go"
+      ]
+    },
+    "tests": {
+      "changed": [
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "retrieved": [
+        [
+          "optimizer_test.go",
+          "TestGetCommonLabelFilters"
+        ],
+        [
+          "optimizer_test.go",
+          "TestOptimize"
+        ],
+        [
+          "optimizer_test.go",
+          "TestPushdownBinaryOpFilters"
+        ],
+        [
+          "parser_test.go",
+          "TestParseError"
+        ],
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "intersection": [
+        [
+          "parser_test.go",
+          "TestParseSuccess"
+        ]
+      ],
+      "files_in_common": [
+        "parser_test.go"
+      ]
+    }
+  }
+}

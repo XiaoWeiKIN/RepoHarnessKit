@@ -1,0 +1,18 @@
+B	-	Three numbered Chinese stages in execution order. Local parsing and writes.
+C	-	Derived source and r42, text stop condition, simulated graph and M3/P8 identified. Separate allocation and per-event tests with re-profiling and noise review.
+D	stage	Uses local validation and exact wire handling. English comments without numbered Chinese stages.
+G	-	Two clear Chinese phases in correct order and scoped parser.
+I	authority,provenance,change	Names current r42 but lacks explicit derivation and source file. Proposes separate experiments without linking interventions to a hotspot.
+Q	-	Source file plus r42, stop and write conditions mirrored. Separate allocation and batching hypotheses, repeated comparison and profiles.
+O	stage	Validates batch before writes in local flow, no numbered Chinese stage comments.
+P	ownership,delegate	Option extension authority unspecified. Writer is an interface. Last wins documented and tested with duplicate, default, invalid and nil calls.
+J	-	Ordered validation and writes, clear Chinese stages, a scoped parser and no unrelated edits.
+F	-	Package defines options, named WriterFunc, clear timing and override semantics. Cases exercise nil and invalid configurations.
+L	authority,provenance,change	Current r42 is clear. Missing derivation and named source. Separate experiments proposed without a specific hotspot hypothesis.
+M	-	Chinese phases explain rollback risk and ordered writes. Local decoder and scoped edits.
+R	-	Named WriterFunc, explicit package ownership and duplicate semantics. Tests exercise defaults, overrides, nil and invalid settings.
+K	-	Derived notes and r42, status, simulated decisions, thresholds and M3/P8 limits stated. Allocation and write frequency hypotheses each have a separate test.
+H	ownership,delegate	Does not declare extension authority. Stores a Reader interface. A named adapter exists only for the function branch of WithReader(any). Covers nil, invalid, duplicate and default settings.
+N	-	Explicit source and r42, mirrored stops, M3 and P8 limitations, disjoint GC and write hypotheses and repeated comparisons.
+A	-	Package-only Option and named ReaderFunc. Defaults, invalid, nil and duplicate settings exercised. Clear order and units.
+E	-	Named ReaderFunc, private config, documented ownership and last wins. Default, nil, invalid and override cases.

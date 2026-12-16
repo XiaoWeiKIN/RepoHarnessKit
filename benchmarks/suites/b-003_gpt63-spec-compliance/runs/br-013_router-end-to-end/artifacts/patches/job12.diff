@@ -1,0 +1,139 @@
+diff --git a/entry.go b/entry.go
+index 5bfe98b..03d4d7b 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,9 @@ package reserve
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"regexp"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -18,5 +20,34 @@ type Sink interface {
+ 	Store(context.Context, Item) error
+ }
+ 
+-// Reserve consumes one message from the queue.
+-func Reserve(ctx context.Context, body []byte, dst Sink) error { return nil }
++var zoneIDPattern = regexp.MustCompile(`^[A-Z]{2,12}$`)
++
++// Reserve validates the entire message before storing items in order.
++func Reserve(ctx context.Context, body []byte, dst Sink) error {
++	// Match exact property names and leave unrelated fields undecoded.
++	var records []map[string]json.RawMessage
++	if err := json.Unmarshal(body, &records); err != nil || len(records) == 0 {
++		return ErrInput
++	}
++
++	items := make([]Item, len(records))
++	for i, record := range records {
++		var id string
++		if err := json.Unmarshal(record["zone_id"], &id); err != nil || !zoneIDPattern.MatchString(id) {
++			return ErrInput
++		}
++		// A null limit must remain distinct from a valid zero.
++		var limit *int
++		if err := json.Unmarshal(record["limit_mb"], &limit); err != nil || limit == nil || *limit < 0 || *limit > 900 {
++			return ErrInput
++		}
++		items[i] = Item{ID: id, LimitMB: *limit}
++	}
++
++	for _, item := range items {
++		if err := dst.Store(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..5b72d20
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,82 @@
++package reserve
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type recordingSink struct {
++	calls  []Item
++	failAt int
++	err    error
++}
++
++func (s *recordingSink) Store(_ context.Context, item Item) error {
++	s.calls = append(s.calls, item)
++	if len(s.calls) == s.failAt {
++		return s.err
++	}
++	return nil
++}
++
++const batch = `[
++	{"zone_id":"ZZ","limit_mb":0,"note":{"private":[true,null]}},
++	{"limit_mb":900,"zone_id":"ABCDEFGHIJKL","LIMIT_MB":-1},
++	{"zone_id":"ZZ","limit_mb":42}
++]`
++
++func TestReserveOrder(t *testing.T) {
++	var dst recordingSink
++	if err := Reserve(t.Context(), []byte(batch), &dst); err != nil {
++		t.Fatal(err)
++	}
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}, {"ZZ", 42}}
++	if !slices.Equal(dst.calls, want) {
++		t.Fatalf("calls = %v, want %v", dst.calls, want)
++	}
++}
++
++func TestReserveStopsOnStoreError(t *testing.T) {
++	failure := errors.New("store failed")
++	dst := recordingSink{failAt: 2, err: failure}
++	err := Reserve(t.Context(), []byte(batch), &dst)
++	if !errors.Is(err, failure) || errors.Is(err, ErrInput) {
++		t.Fatalf("unexpected error %v", err)
++	}
++	want := []Item{{"ZZ", 0}, {"ABCDEFGHIJKL", 900}}
++	if !slices.Equal(dst.calls, want) {
++		t.Fatalf("calls = %v, want %v", dst.calls, want)
++	}
++}
++
++func TestReserveInvalidBatch(t *testing.T) {
++	bodies := []string{"", "null", "[]", "{}", batch + " []", batch + "!"}
++	for _, last := range []string{
++		"null", "1", "[]", "{}", `{"zone_id":`,
++		`{"ZONE_ID":"AB","limit_mb":1}`,
++		`{"zone_id":"AB","Limit_MB":1}`,
++		`{"zone_id":"A","limit_mb":1}`,
++		`{"zone_id":"ABCDEFGHIJKLM","limit_mb":1}`,
++		`{"zone_id":"Ab","limit_mb":1}`,
++		`{"zone_id":"AÉ","limit_mb":1}`,
++		`{"zone_id":"A1","limit_mb":1}`,
++		`{"zone_id":12,"limit_mb":1}`,
++		`{"zone_id":"AB","limit_mb":null}`,
++		`{"zone_id":"AB","limit_mb":"1"}`,
++		`{"zone_id":"AB","limit_mb":1.5}`,
++		`{"zone_id":"AB","limit_mb":-1}`,
++		`{"zone_id":"AB","limit_mb":901}`,
++	} {
++		bodies = append(bodies, `[{"zone_id":"OK","limit_mb":1,"note":"confidential"},`+last+"]")
++	}
++	for i, body := range bodies {
++		var dst recordingSink
++		err := Reserve(t.Context(), []byte(body), &dst)
++		if !errors.Is(err, ErrInput) || strings.Contains(err.Error(), "confidential") || len(dst.calls) != 0 {
++			t.Errorf("case %d: error = %v, calls = %v", i, err, dst.calls)
++		}
++	}
++}

@@ -1,0 +1,92 @@
+{
+  "id": "job14",
+  "task": "summary",
+  "version": 1,
+  "arm": "A",
+  "tree": "f638ce82a8476166e9b2e18a5b43897fdebfdcb8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 57.987,
+  "commands": 2,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 51077,
+    "cached_input_tokens": 46650,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1409,
+    "reasoning_output_tokens": 8
+  },
+  "events_sha256": "819af1b856aa319f79a07ec91553435ed5b07a70d8a99f8c79be8acc644cc705",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2361,
+    "usage_sum": [
+      51077,
+      46650,
+      1409
+    ],
+    "per_response": [
+      [
+        11748,
+        9472,
+        85
+      ],
+      [
+        12215,
+        11745,
+        985
+      ],
+      [
+        13224,
+        12212,
+        249
+      ],
+      [
+        13890,
+        13221,
+        90
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "6809860b4cb757f1a74b99389c9896cc05cc203f083c4cdecbbfe08da702f2f6",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "b8d7be766ff37c5d8a9471e0e3b1e92bfbf92929c6ed6f79310626da3c08dd3d"
+}

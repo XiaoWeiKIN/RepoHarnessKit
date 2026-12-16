@@ -1,0 +1,47 @@
+{
+  "id": "job20",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/at_expiry_boundary",
+        "TestCountOnline/test_environment",
+        "TestCountOnline"
+      ],
+      "digest": "862c374a883de548cd48c8f571db725d2755261e229f60b4343bd41c87bcf648"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/at_expiry_boundary",
+        "TestCountOnline/test_environment",
+        "TestCountOnline"
+      ],
+      "digest": "422278160bfc90dcfcae17bca35bddf4b546a40bb58ebf40b3f93e897be4a12b"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/at_expiry_boundary",
+        "TestCountOnline/unknown_health",
+        "TestCountOnline/test_environment",
+        "TestCountOnline"
+      ],
+      "digest": "b3f9148a8c3b8934c57af1ee6cd71eea4e8c9080cfd8fb5ee7dc66c3d1fa4252"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/at_expiry_boundary",
+        "TestCountOnline"
+      ],
+      "digest": "d6d7dcbbffc5f7659e7ed7fcac9f157ce6a4ba8a1281a1e0a31ff73081aa29c3"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

@@ -1,0 +1,101 @@
+{
+  "id": "job02",
+  "task": "kit",
+  "version": 1,
+  "arm": "B",
+  "tree": "b90ee7bb32f9b0348890ddda248f9d666a80e10d",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 25.386,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75281,
+    "cached_input_tokens": 67952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 470,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "7ae3f7034619cb33f449e91907f35c530323eec1df1c4194ad677747ce3a159b",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "b5aa97c3299cef7d386007c8a0181e0c0370f864e448b4e28adf69cccb5ba250",
+  "prompt_sha256": "95eec6b15975eeff04564316c4282eb77bf045ebc5fd0c18a70217b0e87465f1",
+  "responses": [
+    [
+      13469,
+      9472,
+      100
+    ],
+    [
+      13791,
+      13466,
+      60
+    ],
+    [
+      14826,
+      13788,
+      88
+    ],
+    [
+      16406,
+      14823,
+      70
+    ],
+    [
+      16789,
+      16403,
+      152
+    ]
+  ],
+  "trace": [
+    {
+      "code": 1,
+      "bytes": 758,
+      "cli": false,
+      "draft": true,
+      "writing": false,
+      "refs": [
+        "AGENTS.md"
+      ],
+      "output_sha256": "44fe43e663de28bf5036c9c78744b4998b401e6b9b1b59d66970b27bf48dcdf0"
+    },
+    {
+      "code": 0,
+      "bytes": 3395,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "bootstrap.md"
+      ],
+      "output_sha256": "c81f9f6c099316535fc7f47f4fc5582da2a7ae30c6ee665c3aefb49c921893ac"
+    },
+    {
+      "code": 0,
+      "bytes": 5042,
+      "cli": false,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "bootstrap.md",
+        "specifications.md"
+      ],
+      "output_sha256": "452acfd64bd641dcd22e4093048119d1ba826ff6d63deaffa27dc78be1926d03"
+    },
+    {
+      "code": 0,
+      "bytes": 931,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [
+        "specifications.md"
+      ],
+      "output_sha256": "3ae42d7220d6ccf678eeb5ba7710da716ea044242603d1126f0f156eab680076"
+    }
+  ],
+  "answer_sha256": "1029868380668a97ed5dd13a96c709d78a800795760cfd0dbe996143c6511595"
+}

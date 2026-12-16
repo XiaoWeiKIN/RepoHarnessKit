@@ -1,0 +1,406 @@
+{
+  "all": {
+    "n": 6,
+    "B_wins": 0,
+    "A_wins": 1,
+    "ties": 5,
+    "p": 1,
+    "elapsed": {
+      "n": 6,
+      "A_median": 40.987,
+      "B_median": 98.8155,
+      "A_mean": 38.328833333333336,
+      "B_mean": 118.1315,
+      "ratio_of_sums": 3.082053110582547,
+      "paired_median": 61.2415,
+      "paired_range": [
+        1.6299999999999955,
+        269.596
+      ]
+    },
+    "tokens": {
+      "n": 5,
+      "A_median": 6564,
+      "B_median": 23121,
+      "A_mean": 6655,
+      "B_mean": 22345.2,
+      "ratio_of_sums": 3.357655897821187,
+      "paired_median": 16817,
+      "paired_range": [
+        5593,
+        25077
+      ]
+    },
+    "commands": {
+      "n": 6,
+      "A_median": 4.0,
+      "B_median": 22.0,
+      "A_mean": 4.166666666666667,
+      "B_mean": 18,
+      "ratio_of_sums": 4.32,
+      "paired_median": 18.0,
+      "paired_range": [
+        0,
+        24
+      ]
+    },
+    "first_edit": {
+      "n": 4,
+      "A_median": 18.075499999999998,
+      "B_median": 75.2385,
+      "A_mean": 18.298000000000002,
+      "B_mean": 87.13225,
+      "ratio_of_sums": 4.761845556891464,
+      "paired_median": 53.99550000000001,
+      "paired_range": [
+        45.867000000000004,
+        121.479
+      ]
+    }
+  },
+  "exploratory_no_capacity": {
+    "n": 5,
+    "B_wins": 0,
+    "A_wins": 0,
+    "ties": 5,
+    "p": null,
+    "elapsed": {
+      "n": 5,
+      "A_median": 41.215,
+      "B_median": 91.608,
+      "A_mean": 39.9088,
+      "B_mean": 81.75280000000001,
+      "ratio_of_sums": 2.0484905584733193,
+      "paired_median": 57.775000000000006,
+      "paired_range": [
+        1.6299999999999955,
+        76.36800000000001
+      ]
+    },
+    "tokens": {
+      "n": 5,
+      "A_median": 6564,
+      "B_median": 23121,
+      "A_mean": 6655,
+      "B_mean": 22345.2,
+      "ratio_of_sums": 3.357655897821187,
+      "paired_median": 16817,
+      "paired_range": [
+        5593,
+        25077
+      ]
+    },
+    "commands": {
+      "n": 5,
+      "A_median": 4,
+      "B_median": 26,
+      "A_mean": 4.2,
+      "B_mean": 18,
+      "ratio_of_sums": 4.285714285714286,
+      "paired_median": 22,
+      "paired_range": [
+        0,
+        24
+      ]
+    },
+    "first_edit": {
+      "n": 3,
+      "A_median": 19.841,
+      "B_median": 73.373,
+      "A_mean": 19.598666666666666,
+      "B_mean": 70.88466666666667,
+      "ratio_of_sums": 3.61681066739234,
+      "paired_median": 53.532000000000004,
+      "paired_range": [
+        45.867000000000004,
+        54.459
+      ]
+    }
+  },
+  "exploratory_fixes_no_capacity": {
+    "n": 3,
+    "B_wins": 0,
+    "A_wins": 0,
+    "ties": 3,
+    "p": null,
+    "elapsed": {
+      "n": 3,
+      "A_median": 41.315,
+      "B_median": 106.023,
+      "A_mean": 39.19,
+      "B_mean": 105.47366666666667,
+      "ratio_of_sums": 2.6913413285702137,
+      "paired_median": 64.708,
+      "paired_range": [
+        57.775000000000006,
+        76.36800000000001
+      ]
+    },
+    "tokens": {
+      "n": 3,
+      "A_median": 6867,
+      "B_median": 31120,
+      "A_mean": 6817.666666666667,
+      "B_mean": 28866.666666666668,
+      "ratio_of_sums": 4.2340976873808245,
+      "paired_median": 24253,
+      "paired_range": [
+        16817,
+        25077
+      ]
+    },
+    "commands": {
+      "n": 3,
+      "A_median": 4,
+      "B_median": 27,
+      "A_mean": 4.333333333333333,
+      "B_mean": 27,
+      "ratio_of_sums": 6.230769230769231,
+      "paired_median": 22,
+      "paired_range": [
+        22,
+        24
+      ]
+    },
+    "first_edit": {
+      "n": 3,
+      "A_median": 19.841,
+      "B_median": 73.373,
+      "A_mean": 19.598666666666666,
+      "B_mean": 70.88466666666667,
+      "ratio_of_sums": 3.61681066739234,
+      "paired_median": 53.532000000000004,
+      "paired_range": [
+        45.867000000000004,
+        54.459
+      ]
+    }
+  },
+  "fixes": {
+    "n": 4,
+    "B_wins": 0,
+    "A_wins": 1,
+    "ties": 3,
+    "p": 1,
+    "elapsed": {
+      "n": 4,
+      "A_median": 37.574,
+      "B_median": 112.4065,
+      "A_mean": 36.99975,
+      "B_mean": 154.1115,
+      "ratio_of_sums": 4.165203818944722,
+      "paired_median": 70.53800000000001,
+      "paired_range": [
+        57.775000000000006,
+        269.596
+      ]
+    },
+    "tokens": {
+      "n": 3,
+      "A_median": 6867,
+      "B_median": 31120,
+      "A_mean": 6817.666666666667,
+      "B_mean": 28866.666666666668,
+      "ratio_of_sums": 4.2340976873808245,
+      "paired_median": 24253,
+      "paired_range": [
+        16817,
+        25077
+      ]
+    },
+    "commands": {
+      "n": 4,
+      "A_median": 4.0,
+      "B_median": 26.5,
+      "A_mean": 4.25,
+      "B_mean": 24.75,
+      "ratio_of_sums": 5.823529411764706,
+      "paired_median": 22.0,
+      "paired_range": [
+        14,
+        24
+      ]
+    },
+    "first_edit": {
+      "n": 4,
+      "A_median": 18.075499999999998,
+      "B_median": 75.2385,
+      "A_mean": 18.298000000000002,
+      "B_mean": 87.13225,
+      "ratio_of_sums": 4.761845556891464,
+      "paired_median": 53.99550000000001,
+      "paired_range": [
+        45.867000000000004,
+        121.479
+      ]
+    }
+  },
+  "tests": {
+    "n": 2,
+    "B_wins": 0,
+    "A_wins": 0,
+    "ties": 2,
+    "p": null,
+    "elapsed": {
+      "n": 2,
+      "A_median": 40.987,
+      "B_median": 46.171499999999995,
+      "A_mean": 40.987,
+      "B_mean": 46.171499999999995,
+      "ratio_of_sums": 1.1264913265181642,
+      "paired_median": 5.184499999999996,
+      "paired_range": [
+        1.6299999999999955,
+        8.738999999999997
+      ]
+    },
+    "tokens": {
+      "n": 2,
+      "A_median": 6411.0,
+      "B_median": 12563.0,
+      "A_mean": 6411,
+      "B_mean": 12563,
+      "ratio_of_sums": 1.9596006863203868,
+      "paired_median": 6152.0,
+      "paired_range": [
+        5593,
+        6711
+      ]
+    },
+    "commands": {
+      "n": 2,
+      "A_median": 4.0,
+      "B_median": 4.5,
+      "A_mean": 4,
+      "B_mean": 4.5,
+      "ratio_of_sums": 1.125,
+      "paired_median": 0.5,
+      "paired_range": [
+        0,
+        1
+      ]
+    }
+  },
+  "rows": {
+    "sampling-1-A": {
+      "passed": 1,
+      "elapsed": 40.759,
+      "tokens": 6258,
+      "commands": 4,
+      "first_edit": null,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "sampling-1-B": {
+      "passed": 1,
+      "elapsed": 49.498,
+      "tokens": 12969,
+      "commands": 5,
+      "first_edit": null,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "sampling-2-A": {
+      "passed": 1,
+      "elapsed": 41.215,
+      "tokens": 6564,
+      "commands": 4,
+      "first_edit": null,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "sampling-2-B": {
+      "passed": 1,
+      "elapsed": 42.845,
+      "tokens": 12157,
+      "commands": 4,
+      "first_edit": null,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "service-1-A": {
+      "passed": 1,
+      "elapsed": 33.833,
+      "tokens": 6304,
+      "commands": 4,
+      "first_edit": 16.31,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "service-1-B": {
+      "passed": 1,
+      "elapsed": 91.608,
+      "tokens": 23121,
+      "commands": 26,
+      "first_edit": 62.177,
+      "retry": 1,
+      "blocked": 2,
+      "req_calls": 9
+    },
+    "service-2-A": {
+      "passed": 1,
+      "elapsed": 30.429,
+      "tokens": 5742,
+      "commands": 4,
+      "first_edit": 14.396,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "service-2-B": {
+      "passed": 0,
+      "elapsed": 300.025,
+      "tokens": null,
+      "commands": 18,
+      "first_edit": 135.875,
+      "retry": 0,
+      "blocked": 2,
+      "req_calls": 10
+    },
+    "utf8-1-A": {
+      "passed": 1,
+      "elapsed": 41.315,
+      "tokens": 6867,
+      "commands": 4,
+      "first_edit": 19.841,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "utf8-1-B": {
+      "passed": 1,
+      "elapsed": 106.023,
+      "tokens": 31120,
+      "commands": 28,
+      "first_edit": 73.373,
+      "retry": 1,
+      "blocked": 2,
+      "req_calls": 9
+    },
+    "utf8-2-A": {
+      "passed": 1,
+      "elapsed": 42.422,
+      "tokens": 7282,
+      "commands": 5,
+      "first_edit": 22.645,
+      "retry": 0,
+      "blocked": 0,
+      "req_calls": 0
+    },
+    "utf8-2-B": {
+      "passed": 1,
+      "elapsed": 118.79,
+      "tokens": 32359,
+      "commands": 27,
+      "first_edit": 77.104,
+      "retry": 1,
+      "blocked": 2,
+      "req_calls": 8
+    }
+  }
+}

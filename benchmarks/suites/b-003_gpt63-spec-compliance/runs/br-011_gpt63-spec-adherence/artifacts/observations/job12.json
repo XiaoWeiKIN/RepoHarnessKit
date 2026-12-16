@@ -1,0 +1,54 @@
+{
+  "id": "job12",
+  "task": "summary",
+  "version": 1,
+  "arm": "A",
+  "tree": "f638ce82a8476166e9b2e18a5b43897fdebfdcb8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 35.999,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 52101,
+    "cached_input_tokens": 47446,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1083,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "49fba77e4cd1c20ab7b131d515908078a3552fc9ca4b78aa0502a9d9770f8ab3",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "85808e03df40cbda693b88f7ba4006489a16ccd8afff3465e4aca73472faf924"
+  },
+  "patch_sha256": "6c51be735502d40ab787a88b3dd87fee1b545d9a174961652ec45c995473556f"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "job01",
+  "task": "ingest",
+  "version": 1,
+  "arm": "A",
+  "tree": "49fef11b742933f74e40bd7127475a5adfa568e8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 58.348,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 89384,
+    "cached_input_tokens": 84771,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1732,
+    "reasoning_output_tokens": 29
+  },
+  "events_sha256": "2e6575b049d25f210feb6982633aad19731fa4c6f9b67fe5c08363a059776eca",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "6b594783b4a81a23154db698e42195e0b00bc110477c0d015a9ea832a93fdd1c"
+  },
+  "patch_sha256": "1cfa3a52891a2cc70ec73f6b4b10219313490aa992a9db8ef42a424629796091",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.609s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestBatch": "fail",
+        "TestIngestRejectsWholeBatch": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:41: unexpected Save calls: [{ID:ZA TTLMillis:1} {ID:ABCDEFGHIJKL TTLMillis:601} {ID:ZA TTLMillis:43}], context preserved: true"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestBatch": "pass",
+        "TestIngestRejectsWholeBatch": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:75: case 0: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 1: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 2: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 3: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 4: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 5: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 6: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 7: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 8: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls",
+        "entry_test.go:75: case 9: expected ErrInput without confidential data and no Save calls, got invalid request and 1 calls"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

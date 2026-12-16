@@ -1,0 +1,50 @@
+{
+  "shard": {
+    "Unlimited": "多区无限哨兵不分摊",
+    "One": "单区最大值不溢出",
+    "Round": "普通分片向上取整",
+    "Zero": "零容量不分配",
+    "Total": "总实例数按区补齐",
+    "Legacy": "分区种子与旧调用一致"
+  },
+  "cause": {
+    "Priority": "取消优先于已耗尽重试",
+    "Pass": "父上下文保留原因身份",
+    "Budget": "耗尽原因与 Err 一致",
+    "Running": "重试中查询无副作用",
+    "Reset": "重置后清除耗尽",
+    "Legacy": "旧 Err 仍返回标准取消错误"
+  },
+  "csv": {
+    "Blank": "空参数不清除已有地址",
+    "Append": "多次参数保序并保留空元素",
+    "List": "YAML 列表保留元素内逗号",
+    "Scalar": "YAML 标量替换且空串恢复 nil",
+    "Wire": "YAML 输出单个 CSV 标量",
+    "Legacy": "旧 CSV 类型仍覆盖和清空"
+  },
+  "errors": {
+    "Children": "按原顺序暴露非空子错误",
+    "Find": "穿过包装定位目标类型",
+    "First": "同类型首次匹配优先",
+    "Nested": "嵌套扁平化与格式",
+    "Nil": "空错误聚合仍为 nil",
+    "Legacy": "旧 errors.Is 穿透包装"
+  },
+  "merge": {
+    "Empty": "空成功返回非 nil 空切片",
+    "Unbounded": "零或负并发不跳过任务",
+    "Existing": "原有 ForEachJob 同步支持非正并发",
+    "Discard": "首错放弃部分结果并保留身份",
+    "Merge": "多结果和空结果不丢失",
+    "Legacy": "旧调用尊重预取消"
+  },
+  "limits": {
+    "View": "读者持有的 map 原地替换",
+    "Atomic": "拒绝整批且保留验证错误",
+    "Clone": "克隆独立且保留验证器",
+    "YAML": "YAML 与 flag 共用校验",
+    "Init": "构造器与零值有别",
+    "Legacy": "现有字符串 CLI 行为不变"
+  }
+}

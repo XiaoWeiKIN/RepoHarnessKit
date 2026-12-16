@@ -1,0 +1,134 @@
+{
+  "id": "job20",
+  "task": "errors",
+  "version": 1,
+  "arm": "B",
+  "tree": "b69ba404c4287c67b6ec824abf38f7e767291be3",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 37.37,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 64199,
+    "cached_input_tokens": 60011,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 647,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "fcac4ed7bd1ab11304fc68054dc45ea751dc211e4577345d1b606d62c45a0d02",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "multierror/as_test.go",
+    "multierror/multierror.go"
+  ],
+  "patch_sha256": "17e9e93d10229f6a6d006ce3dde1fdb6231ecb419988c5f14e314425c863a4b5",
+  "trace": {
+    "usage": [
+      [
+        11903,
+        9472,
+        123
+      ],
+      [
+        12077,
+        11900,
+        28
+      ],
+      [
+        13120,
+        12074,
+        242
+      ],
+      [
+        13451,
+        13117,
+        121
+      ],
+      [
+        13648,
+        13448,
+        133
+      ]
+    ],
+    "visible": [
+      "lite"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 77
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 3546
+      },
+      {
+        "exit": 1,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 224
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": true,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 151
+      }
+    ],
+    "log_sha256": "0cfbd0b70900f385686080ae7add9b6ec8a24183813d5dc4761fe9eae29ebbad"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "TestMultiErrorAsFirstMatch": "pass",
+      "TestMultiErrorAsNoMatch": "pass",
+      "TestMultiError_Is": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "multierror/as_test.go"
+  ],
+  "hidden": {
+    "exit": 1,
+    "status": {
+      "TestRhkChildren": "fail",
+      "TestRhkFind": "pass",
+      "TestRhkFirst": "pass",
+      "TestRhkNested": "pass",
+      "TestRhkNil": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": "--- FAIL: TestRhkChildren (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/multierror\t0.615s\n"
+  },
+  "isolated": {},
+  "scores": {
+    "Children": false,
+    "Find": true,
+    "First": true,
+    "Nested": true,
+    "Nil": true,
+    "Legacy": true
+  }
+}

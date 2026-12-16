@@ -1,0 +1,13 @@
+package flagext_test
+
+import (
+	. "github.com/grafana/dskit/flagext"
+	"testing"
+)
+
+func TestRhkExample(t *testing.T) {
+	v := StringSliceCSVMulti{"a"}
+	if v.Set("") != nil || v.String() != "a" {
+		t.Fatal("blank CLI flag cleared earlier values")
+	}
+}

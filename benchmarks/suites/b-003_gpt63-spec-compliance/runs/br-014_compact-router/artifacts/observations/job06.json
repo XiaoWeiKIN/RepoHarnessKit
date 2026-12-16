@@ -1,0 +1,98 @@
+{
+  "id": "job06",
+  "task": "timeline",
+  "version": 1,
+  "arm": "A",
+  "tree": "f99f9073ca8d0698b46b387d8bdc2df58cc165d2",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 62.526,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 52335,
+    "cached_input_tokens": 47516,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1137,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "b16a3705bc41af7c3d9dcfbd89c743d92cc8aa4026d057548f4a010a310efa40",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "guide.md"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2347,
+    "usage_sum": [
+      52335,
+      47516,
+      1137
+    ],
+    "per_response": [
+      [
+        11748,
+        9472,
+        71
+      ],
+      [
+        12212,
+        11745,
+        926
+      ],
+      [
+        14093,
+        12209,
+        52
+      ],
+      [
+        14282,
+        14090,
+        88
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": false,
+    "commands": [
+      {
+        "exit": 1,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "716180ea2f50062cff6b6df6b9fc866d197c081c862a122cba305b4e960025ff",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "30e47755ab161be9bd99d83e96b0f8748cb0b69f595fb0e1ae6848ffcdafcac8"
+}

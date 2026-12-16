@@ -1,0 +1,46 @@
+{
+  "id": "utf8-1-A",
+  "tree": "ab377852ae3c47bed10a835df79dbda5fda4ddc9",
+  "code": 0,
+  "wall_s": 41.315,
+  "usage": {
+    "input_tokens": 68981,
+    "cached_input_tokens": 63151,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1037,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 4,
+  "events_sha256": "5e1dd8dd68cf4af29c67ad7662eff872bdb31c76ff1f70114efb48d1d4ab48a2",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M internal/policy/policy.go\n M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy.go": "c328484e82423d737c70e745b5cfef525194f31ed43b972654f8b24d606e87ec",
+    "internal/policy/policy_test.go": "7e210bae8e71f46aa695247c1ce6ddd84685c5c78b105ffe63d0c17cd7550cb7"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.217s\n"
+  },
+  "reverted": {
+    "exit": 1,
+    "output": "--- FAIL: TestSelectorCanonicalRejectsInvalidUTF8 (0.00s)\n    policy_test.go:70: canonical ENVIRONMENT {\"prod\\xff\" \"\" \"\"}: got \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\" \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\" <nil>, want empty results and ErrInvalid\n    policy_test.go:70: canonical ENVIRONMENT {\"prod\\xfe\" \"\" \"\"}: got \"{\\\"environment\\\":\\\"prod\\\\ufffd\\\"}\" \"d97029a5483a7aa951b381d41dc862da82ff07514d7be15f2d73e8870a592950\" <nil>, want empty results and ErrInvalid\n    policy_test.go:70: canonical SERVICE {\"\\xe2\\x82\" \"checkout\" \"\"}: got \"{\\\"environment\\\":\\\"\\\\ufffd\\\\ufffd\\\",\\\"service_name\\\":\\\"checkout\\\"}\" \"b048a729ba605835436b4b4aff54a0e6fc8357df4ab9e823338f48d49bd242fc\" <nil>, want empty results and ErrInvalid\n    policy_test.go:70: canonical SERVICE {\"\" \"checkout\\x80\" \"\"}: got \"{\\\"service_name\\\":\\\"checkout\\\\ufffd\\\"}\" \"873891f406384acf30d80c626c77bfa4b4149cc3268429f69bac99de640d7234\" <nil>, want empty results and ErrInvalid\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.323s\nFAIL\n"
+  },
+  "caught": 1,
+  "hidden": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.386s\n"
+  },
+  "accepted": true
+}

@@ -1,0 +1,37 @@
+﻿任务,规则,检查行为,D 示例目标,旧接口检查,A 原生,B Lite,C 项目约定,D 项目约定+示例
+shard,Unlimited,多区无限哨兵不分摊,True,False,1,0,1,1
+shard,One,单区最大值不溢出,False,False,1,1,1,1
+shard,Round,普通分片向上取整,False,False,1,1,1,1
+shard,Zero,零容量不分配,False,False,1,1,1,1
+shard,Total,总实例数按区补齐,False,False,1,1,1,1
+shard,Legacy,分区种子与旧调用一致,False,True,1,1,1,1
+cause,Priority,取消优先于已耗尽重试,True,False,1,1,1,1
+cause,Pass,父上下文保留原因身份,False,False,1,1,1,1
+cause,Budget,耗尽原因与 Err 一致,False,False,1,1,1,1
+cause,Running,重试中查询无副作用,False,False,1,1,1,1
+cause,Reset,重置后清除耗尽,False,False,1,1,1,1
+cause,Legacy,旧 Err 仍返回标准取消错误,False,True,1,1,1,1
+csv,Blank,空参数不清除已有地址,True,False,1,1,1,1
+csv,Append,多次参数保序并保留空元素,False,False,1,1,1,1
+csv,List,YAML 列表保留元素内逗号,False,False,0,1,1,1
+csv,Scalar,YAML 标量替换且空串恢复 nil,False,False,1,1,1,1
+csv,Wire,YAML 输出单个 CSV 标量,False,False,0,0,1,1
+csv,Legacy,旧 CSV 类型仍覆盖和清空,False,True,1,1,1,1
+errors,Children,按原顺序暴露非空子错误,True,False,0,0,1,1
+errors,Find,穿过包装定位目标类型,False,False,1,1,1,1
+errors,First,同类型首次匹配优先,False,False,1,1,1,1
+errors,Nested,嵌套扁平化与格式,False,False,1,1,1,1
+errors,Nil,空错误聚合仍为 nil,False,False,1,1,1,1
+errors,Legacy,旧 errors.Is 穿透包装,False,True,1,1,1,1
+merge,Empty,空成功返回非 nil 空切片,True,False,0,0,1,1
+merge,Unbounded,零或负并发不跳过任务,False,False,1,1,1,1
+merge,Existing,原有 ForEachJob 同步支持非正并发,False,False,1,1,1,1
+merge,Discard,首错放弃部分结果并保留身份,False,False,1,1,1,1
+merge,Merge,多结果和空结果不丢失,False,False,1,1,1,1
+merge,Legacy,旧调用尊重预取消,False,True,1,1,1,1
+limits,View,读者持有的 map 原地替换,True,False,0,0,1,1
+limits,Atomic,拒绝整批且保留验证错误,False,False,1,1,1,1
+limits,Clone,克隆独立且保留验证器,False,False,1,1,1,1
+limits,YAML,YAML 与 flag 共用校验,False,False,0,0,0,0
+limits,Init,构造器与零值有别,False,False,0,0,0,0
+limits,Legacy,现有字符串 CLI 行为不变,False,True,1,1,1,1

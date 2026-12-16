@@ -1,0 +1,39 @@
+{
+  "id": "job23",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "f5686f0876a1cb58b8b53a68cde36e8a451371fabed64b560bffad5424c098be"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "a8ff2e31734572421bdae353873f7bc9629c3c5be0848d43bd9943306d908b05"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "85454d97129f25bbbe0c416e8bb63b38b223a9754a9eb00ef36f561100cc0754"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestPageOperator"
+      ],
+      "digest": "edb2b5fa86ff7005a7a5f6908eb4862d883e6b82a658c9aada18bffdd1416ca5"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

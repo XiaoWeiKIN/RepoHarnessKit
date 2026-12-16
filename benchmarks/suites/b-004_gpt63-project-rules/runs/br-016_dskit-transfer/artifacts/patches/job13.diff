@@ -1,0 +1,81 @@
+diff --git a/backoff/backoff.go b/backoff/backoff.go
+index 7ce5564..67cc46b 100644
+--- a/backoff/backoff.go
++++ b/backoff/backoff.go
+@@ -56,9 +56,22 @@ func (b *Backoff) Ongoing() bool {
+ 
+ // Err returns the reason for terminating the backoff, or nil if it didn't terminate
+ func (b *Backoff) Err() error {
+-	if b.ctx.Err() != nil {
+-		return b.ctx.Err()
++	if err := b.ctx.Err(); err != nil {
++		return err
+ 	}
++	return b.retryErr()
++}
++
++// ErrCause is like Err but returns context.Cause when the context is done,
++// even if the retry limit has also been reached.
++func (b *Backoff) ErrCause() error {
++	if cause := context.Cause(b.ctx); cause != nil {
++		return cause
++	}
++	return b.retryErr()
++}
++
++func (b *Backoff) retryErr() error {
+ 	if b.cfg.MaxRetries != 0 && b.numRetries >= b.cfg.MaxRetries {
+ 		return fmt.Errorf("terminated after %d retries", b.numRetries)
+ 	}
+diff --git a/backoff/err_cause_test.go b/backoff/err_cause_test.go
+new file mode 100644
+index 0000000..5134590
+--- /dev/null
++++ b/backoff/err_cause_test.go
+@@ -0,0 +1,46 @@
++package backoff
++
++import (
++	"context"
++	"errors"
++	"testing"
++)
++
++func TestBackoff_ErrCause(t *testing.T) {
++	ctx, cancel := context.WithCancelCause(context.Background())
++	defer cancel(nil)
++	b := New(ctx, Config{MaxRetries: 2})
++	b.NextDelay()
++	if err := b.ErrCause(); err != nil {
++		t.Fatalf("ongoing backoff returned %v", err)
++	}
++
++	b.NextDelay()
++	for _, err := range []error{b.Err(), b.ErrCause()} {
++		if err == nil || err.Error() != "terminated after 2 retries" {
++			t.Fatalf("unexpected retry limit error %v", err)
++		}
++	}
++
++	cause := errors.New("shutting down")
++	cancel(cause)
++	if got := b.ErrCause(); got != cause {
++		t.Errorf("ErrCause() = %v, want %v", got, cause)
++	}
++	if got := b.Err(); got != context.Canceled {
++		t.Errorf("Err() = %v, want context.Canceled", got)
++	}
++}
++
++func TestBackoff_ErrCauseDeadline(t *testing.T) {
++	cause := errors.New("retry budget expired")
++	ctx, cancel := context.WithTimeoutCause(context.Background(), 0, cause)
++	defer cancel()
++	b := New(ctx, Config{})
++	if got := b.ErrCause(); got != cause {
++		t.Errorf("ErrCause() = %v, want %v", got, cause)
++	}
++	if got := b.Err(); got != context.DeadlineExceeded {
++		t.Errorf("Err() = %v, want context.DeadlineExceeded", got)
++	}
++}

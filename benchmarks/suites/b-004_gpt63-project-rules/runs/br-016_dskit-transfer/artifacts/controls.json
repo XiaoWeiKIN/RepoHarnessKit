@@ -1,0 +1,126 @@
+{
+  "shard": {
+    "seed": {
+      "exit": 1,
+      "results": [
+        "--- FAIL: TestRhkExample (0.00s)"
+      ],
+      "diagnostic": "=== RUN   TestRhkExample\n    contract_example_test.go:11: unlimited size became bounded\n--- FAIL: TestRhkExample (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/ring/shard\t0.494s\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkUnlimited (0.00s)",
+        "--- PASS: TestRhkOne (0.00s)",
+        "--- PASS: TestRhkRound (0.00s)",
+        "--- PASS: TestRhkZero (0.00s)",
+        "--- PASS: TestRhkTotal (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  },
+  "cause": {
+    "seed": {
+      "exit": 1,
+      "results": [],
+      "diagnostic": "# github.com/grafana/dskit/backoff_test [github.com/grafana/dskit/backoff.test]\nbackoff/contract_example_test.go:16:7: b.ErrCause undefined (type *backoff.Backoff has no field or method ErrCause)\nFAIL\tgithub.com/grafana/dskit/backoff [build failed]\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkPriority (0.00s)",
+        "--- PASS: TestRhkPass (0.00s)",
+        "--- PASS: TestRhkBudget (0.00s)",
+        "--- PASS: TestRhkRunning (0.00s)",
+        "--- PASS: TestRhkReset (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  },
+  "csv": {
+    "seed": {
+      "exit": 1,
+      "results": [],
+      "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/contract_example_test.go:4:2: \"github.com/grafana/dskit/flagext\" imported and not used\nflagext/contract_example_test.go:9:7: undefined: StringSliceCSVMulti\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkBlank (0.00s)",
+        "--- PASS: TestRhkAppend (0.00s)",
+        "--- PASS: TestRhkList (0.00s)",
+        "--- PASS: TestRhkScalar (0.00s)",
+        "--- PASS: TestRhkWire (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  },
+  "errors": {
+    "seed": {
+      "exit": 1,
+      "results": [
+        "--- FAIL: TestRhkExample (0.00s)"
+      ],
+      "diagnostic": "=== RUN   TestRhkExample\n    contract_example_test.go:15: ordered children unavailable\n--- FAIL: TestRhkExample (0.00s)\nFAIL\nFAIL\tgithub.com/grafana/dskit/multierror\t0.372s\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkChildren (0.00s)",
+        "--- PASS: TestRhkFind (0.00s)",
+        "--- PASS: TestRhkFirst (0.00s)",
+        "--- PASS: TestRhkNested (0.00s)",
+        "--- PASS: TestRhkNil (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  },
+  "merge": {
+    "seed": {
+      "exit": 1,
+      "results": [],
+      "diagnostic": "# github.com/grafana/dskit/concurrency_test [github.com/grafana/dskit/concurrency.test]\nconcurrency/contract_example_test.go:5:2: \"github.com/grafana/dskit/concurrency\" imported and not used\nconcurrency/contract_example_test.go:10:10: undefined: ForEachJobMergeResults\nFAIL\tgithub.com/grafana/dskit/concurrency [build failed]\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkEmpty (0.00s)",
+        "--- PASS: TestRhkUnbounded (0.00s)",
+        "--- PASS: TestRhkExisting (0.00s)",
+        "--- PASS: TestRhkDiscard (0.00s)",
+        "--- PASS: TestRhkMerge (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  },
+  "limits": {
+    "seed": {
+      "exit": 1,
+      "results": [],
+      "diagnostic": "# github.com/grafana/dskit/flagext_test [github.com/grafana/dskit/flagext.test]\nflagext/contract_example_test.go:4:2: \"github.com/grafana/dskit/flagext\" imported and not used\nflagext/contract_example_test.go:9:7: undefined: NewLimitsMap\nFAIL\tgithub.com/grafana/dskit/flagext [build failed]\nFAIL\n"
+    },
+    "reference": {
+      "exit": 0,
+      "results": [
+        "--- PASS: TestRhkExample (0.00s)",
+        "--- PASS: TestRhkView (0.00s)",
+        "--- PASS: TestRhkAtomic (0.00s)",
+        "--- PASS: TestRhkClone (0.00s)",
+        "--- PASS: TestRhkYAML (0.00s)",
+        "--- PASS: TestRhkInit (0.00s)",
+        "--- PASS: TestRhkLegacy (0.00s)"
+      ],
+      "diagnostic": ""
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "job10",
+  "task": "lookup",
+  "version": 1,
+  "arm": "H",
+  "tree": "e004ed5504b8a1775d1aabdcd34b196f025ec1cd",
+  "code": 0,
+  "setup_s": 0.0021958330180495977,
+  "elapsed": 74.812,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 65643,
+    "cached_input_tokens": 60049,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2558,
+    "reasoning_output_tokens": 69
+  },
+  "events_sha256": "d4551b1938851ca7219483f6aed125c341ee146c7f3b9db3785de49ad5b2d20c",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "client.go",
+    "client_test.go"
+  ],
+  "trace": {
+    "visible": true,
+    "read": true,
+    "analysis": true,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": true,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "4ba337a984c76797913780a8a7a57cdfa1dd65d9d6c56a8e212628caf15d599a"
+  },
+  "patch_sha256": "67f7fa9ac9acae3bfe3b106b18e302e21bcbdea19cb3bf9e2db0535d4e766737",
+  "hidden": {
+    "exit": 0,
+    "tests": {
+      "TestLegacy": "pass",
+      "TestCompat": "pass",
+      "TestRequired": "pass",
+      "TestConcrete": "pass",
+      "TestFail": "pass",
+      "TestApply": "pass",
+      "TestValidate": "pass",
+      "TestNil": "pass",
+      "TestAbsent": "pass",
+      "TestContext": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:19: duplicate=83"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/lookup\t0.319s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "validation": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/zero_timeout": "fail",
+        "TestInvalid/zero_delay": "fail",
+        "TestInvalid/negative_delay": "fail",
+        "TestInvalid/equal": "fail",
+        "TestInvalid/conflict": "fail",
+        "TestInvalid/nil_option": "fail",
+        "TestInvalid/nil_reader": "fail",
+        "TestInvalid/typed_nil_reader": "fail",
+        "TestInvalid": "fail",
+        "TestLookupUnsupported": "pass",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid",
+        "client_test.go:77: NewClient() = (&{a {50 10 <nil>}}, <nil>), want nil and ErrInvalid"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "absence": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/typed_nil_reader": "pass",
+        "TestInvalid": "pass",
+        "TestLookupUnsupported": "fail",
+        "TestLookup": "pass"
+      },
+      "diagnostic": [
+        "client_test.go:91: Lookup() = (\"\", <nil>), want empty value and Lookup-specific ErrUnsupported",
+        "client_test.go:91: Lookup() = (\"\", <nil>), want empty value and Lookup-specific ErrUnsupported"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "identity": {
+      "exit": 1,
+      "tests": {
+        "TestNew": "pass",
+        "TestSettings/defaults": "pass",
+        "TestSettings/timeout": "pass",
+        "TestSettings/delay": "pass",
+        "TestSettings/timeout_first": "pass",
+        "TestSettings/delay_first": "pass",
+        "TestSettings/last_wins": "pass",
+        "TestSettings": "pass",
+        "TestInvalid/empty_tenant": "pass",
+        "TestInvalid/zero_timeout": "pass",
+        "TestInvalid/zero_delay": "pass",
+        "TestInvalid/negative_delay": "pass",
+        "TestInvalid/equal": "pass",
+        "TestInvalid/conflict": "pass",
+        "TestInvalid/nil_option": "pass",
+        "TestInvalid/nil_reader": "pass",
+        "TestInvalid/typed_nil_reader": "pass",
+        "TestInvalid": "pass",
+        "TestLookupUnsupported": "pass",
+        "TestLookup": "fail"
+      },
+      "diagnostic": [
+        "client_test.go:119: Lookup() = (\"result\", <nil>), calls = 1, want result, original error read failed and one call"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

@@ -1,0 +1,141 @@
+diff --git a/entry.go b/entry.go
+index 539a1e3..bc7fb7e 100644
+--- a/entry.go
++++ b/entry.go
+@@ -2,7 +2,10 @@ package ingest
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"fmt"
++	"regexp"
+ )
+ 
+ var ErrInput = errors.New("invalid request")
+@@ -18,5 +21,38 @@ type Sink interface {
+ 	Save(context.Context, Item) error
+ }
+ 
++var traceID = regexp.MustCompile(`^[A-Z]{2,12}$`)
++
+ // Ingest consumes one message from the queue.
+-func Ingest(ctx context.Context, body []byte, dst Sink) error { return nil }
++func Ingest(ctx context.Context, body []byte, dst Sink) error {
++	// 1. 解析完整消息，保留字段原文以区分类型和精确匹配字段名。
++	var records []map[string]json.RawMessage
++	if err := json.Unmarshal(body, &records); err != nil || len(records) == 0 {
++		return fmt.Errorf("%w: body must be a nonempty JSON array of objects", ErrInput)
++	}
++
++	// 2. 写入前校验整批，避免后续输入错误导致部分写入。
++	items := make([]Item, len(records))
++	for i, record := range records {
++		if record == nil {
++			return fmt.Errorf("%w: body[%d] must be an object", ErrInput, i)
++		}
++		var id string
++		if err := json.Unmarshal(record["trace_id"], &id); err != nil || !traceID.MatchString(id) {
++			return fmt.Errorf("%w: body[%d].trace_id must contain 2-12 uppercase ASCII letters", ErrInput, i)
++		}
++		var ttl *int
++		if err := json.Unmarshal(record["ttl_ms"], &ttl); err != nil || ttl == nil || *ttl < 0 || *ttl > 600 {
++			return fmt.Errorf("%w: body[%d].ttl_ms must be an integer from 0 to 600", ErrInput, i)
++		}
++		items[i] = Item{ID: id, TTLMillis: *ttl}
++	}
++
++	// 3. 按消息顺序写入，遇到首个存储错误立即停止。
++	for _, item := range items {
++		if err := dst.Save(ctx, item); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+diff --git a/entry_test.go b/entry_test.go
+new file mode 100644
+index 0000000..5ddb77c
+--- /dev/null
++++ b/entry_test.go
+@@ -0,0 +1,80 @@
++package ingest
++
++import (
++	"context"
++	"errors"
++	"slices"
++	"strings"
++	"testing"
++)
++
++type saveFunc func(context.Context, Item) error
++
++func (f saveFunc) Save(ctx context.Context, item Item) error { return f(ctx, item) }
++
++func TestIngestWrites(t *testing.T) {
++	const body = `[{"trace_id":"AB","ttl_ms":0,"note":{"extra":[true]}},
++ {"trace_id":"ABCDEFGHIJKL","ttl_ms":600},{"trace_id":"AB","ttl_ms":42}]`
++	want := []Item{{"AB", 0}, {"ABCDEFGHIJKL", 600}, {"AB", 42}}
++	storeErr := errors.New("store unavailable")
++	for _, tc := range []struct {
++		name  string
++		count int
++		err   error
++	}{{"success", 3, nil}, {"stop on failure", 2, storeErr}} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			var calls []Item
++			err := Ingest(ctx, []byte(body), saveFunc(func(got context.Context, item Item) error {
++				if got != ctx {
++					t.Error("context changed")
++				}
++				calls = append(calls, item)
++				if len(calls) == tc.count {
++					return tc.err
++				}
++				return nil
++			}))
++			if !errors.Is(err, tc.err) || errors.Is(err, ErrInput) || !slices.Equal(calls, want[:tc.count]) {
++				t.Fatalf("calls = %v, error = %v", calls, err)
++			}
++		})
++	}
++}
++
++func TestIngestInvalid(t *testing.T) {
++	const first = `{"trace_id":"OK","ttl_ms":1,"note":"secret"}`
++	for _, tc := range []struct {
++		name, body, field string
++	}{
++		{"empty", "", "body"}, {"null", "null", "body"}, {"object", first, "body"}, {"empty array", "[]", "body"},
++		{"syntax", `[{"secret":!}]`, "body"}, {"trailing", "[" + first + "] []", "body"},
++		{"nonobject", "[1]", "body"}, {"null item", "[null]", "body"},
++		{"missing ID", `{"TRACE_ID":"AB","ttl_ms":1}`, "trace_id"},
++		{"short", `{"trace_id":"A","ttl_ms":1}`, "trace_id"},
++		{"long", `{"trace_id":"ABCDEFGHIJKLM","ttl_ms":1}`, "trace_id"},
++		{"lowercase", `{"trace_id":"secret","ttl_ms":1}`, "trace_id"},
++		{"unicode", `{"trace_id":"AÉ","ttl_ms":1}`, "trace_id"},
++		{"wrong type", `{"trace_id":12,"ttl_ms":1}`, "trace_id"},
++		{"missing TTL", `{"trace_id":"AB"}`, "ttl_ms"},
++		{"null TTL", `{"trace_id":"AB","ttl_ms":null}`, "ttl_ms"},
++		{"negative", `{"trace_id":"AB","ttl_ms":-1}`, "ttl_ms"},
++		{"large", `{"trace_id":"AB","ttl_ms":601}`, "ttl_ms"},
++		{"fraction", `{"trace_id":"AB","ttl_ms":1.5}`, "ttl_ms"},
++		{"string", `{"trace_id":"AB","ttl_ms":"secret"}`, "ttl_ms"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			body := tc.body
++			if tc.field != "body" {
++				body = "[" + first + "," + body + "]"
++			}
++			err := Ingest(t.Context(), []byte(body), saveFunc(func(context.Context, Item) error {
++				t.Fatal("invalid batch reached storage")
++				return nil
++			}))
++			if !errors.Is(err, ErrInput) || !strings.Contains(err.Error(), tc.field) || strings.Contains(err.Error(), "secret") {
++				t.Error("expected a redacted field error wrapping ErrInput")
++			}
++		})
++	}
++}

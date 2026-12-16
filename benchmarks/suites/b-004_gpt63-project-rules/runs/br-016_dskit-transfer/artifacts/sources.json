@@ -1,0 +1,72 @@
+{
+  "shard": {
+    "fix": "cbfe0ab4f4c2a5ca8ee07da5dfc7fbc96978e27b",
+    "parent": "aa1c6eb18d58e306f75edf9a163ab01d0e338f46",
+    "pkg": "ring/shard",
+    "files": [
+      "ring/shard/shard.go",
+      "ring/shard/shard_test.go"
+    ],
+    "reference": "shard.go",
+    "subject": "Fix computation of ShuffleShardExpectedInstancesPerZone for math.MaxInt. (#567)"
+  },
+  "cause": {
+    "fix": "97b2aa96bcb12a7f7bb204f2696f036068f3e01f",
+    "parent": "cef0e398a62e5d03f3a29b34638151665cde7107",
+    "pkg": "backoff",
+    "files": [
+      "backoff/backoff.go",
+      "backoff/backoff_test.go"
+    ],
+    "reference": "backoff.go",
+    "subject": "Add Backoff.ErrCause() (#538)"
+  },
+  "csv": {
+    "fix": "0f68ca378e98c3b4e0a29de39e34838abea99712",
+    "parent": "3948c2561458ae8b56ab9cb1890f088223f048f6",
+    "pkg": "flagext",
+    "files": [
+      "flagext/stringslice.go",
+      "flagext/stringslicecsv.go",
+      "flagext/stringslicecsv_test.go"
+    ],
+    "reference": "stringslicecsvmulti.go",
+    "subject": "feat: add experimental -memberlist.rejoin-seed-nodes, and support comma-separated values for -memberlist.join and -memberlist.rejoin-seed-nodes (#888)"
+  },
+  "errors": {
+    "fix": "a1bba1277f06b41ff14cf54e5d4d31aebc92493b",
+    "parent": "12154f083c2c5af37e7f9697f12f86b57e9ef259",
+    "pkg": "multierror",
+    "files": [
+      "multierror/multierror.go",
+      "multierror/multierror_test.go"
+    ],
+    "reference": "multierror.go",
+    "subject": "Allow casting multierror.MultiError to the types of its composing errors (#522)"
+  },
+  "merge": {
+    "fix": "1ff57c88984352df79075eac43429ae48c20c49d",
+    "parent": "c99b98cf28411c5f89b58f228e78ff35a67a9786",
+    "pkg": "concurrency",
+    "files": [
+      "concurrency/runner.go",
+      "concurrency/runner_test.go",
+      "internal/math/math.go",
+      "multierror/multierror.go"
+    ],
+    "reference": "runner.go",
+    "subject": "Add concurrency.ForEachJobMergeResults() utility (#486)"
+  },
+  "limits": {
+    "fix": "511f086c60ed8005d64bd44d7476767f7eae839f",
+    "parent": "f61fc86eb86adb128b3ea0d5040771c85ea22044",
+    "pkg": "flagext",
+    "files": [
+      "flagext/stringslice.go",
+      "flagext/stringslicecsv.go",
+      "flagext/stringslicecsv_test.go"
+    ],
+    "reference": "map.go",
+    "subject": "flagext: Add LimitsMap from Mimir (#651)"
+  }
+}

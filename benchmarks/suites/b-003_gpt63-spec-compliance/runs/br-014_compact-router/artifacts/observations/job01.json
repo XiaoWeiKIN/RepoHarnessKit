@@ -1,0 +1,167 @@
+{
+  "id": "job01",
+  "task": "ingest",
+  "version": 1,
+  "arm": "A",
+  "tree": "49fef11b742933f74e40bd7127475a5adfa568e8",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 58.177,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 74772,
+    "cached_input_tokens": 70422,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1748,
+    "reasoning_output_tokens": 54
+  },
+  "events_sha256": "a810713dbbbaddbe53477580256d8fe66b63bfa37d5264e1d59ba166a2391c60",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "hook": false,
+    "view": "native",
+    "developer_hook_bytes": 0,
+    "visible": false,
+    "expected_hint_ids": [],
+    "mode": null,
+    "activation": null,
+    "capsule_bytes": 0,
+    "direct": [],
+    "resolved": [],
+    "epoch": null,
+    "delivered": false,
+    "budget_events": 0,
+    "handoff_retries": 0,
+    "blocks": 0,
+    "first_tokens": 2371,
+    "usage_sum": [
+      74772,
+      70422,
+      1748
+    ],
+    "per_response": [
+      [
+        11736,
+        9472,
+        107
+      ],
+      [
+        11922,
+        11733,
+        23
+      ],
+      [
+        12175,
+        11919,
+        79
+      ],
+      [
+        12304,
+        12172,
+        500
+      ],
+      [
+        12828,
+        12301,
+        898
+      ],
+      [
+        13807,
+        12825,
+        141
+      ]
+    ],
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      }
+    ],
+    "log_sha256": "6eff3b2b77eda0dfe8b51649f4451763e7c15ae81672133e316f07bd8ea3b872",
+    "router_commands": []
+  },
+  "scope_ok": true,
+  "patch_sha256": "14266691a49ddb6d04ac35ed801b89147248d15c2e4d23456d708b4ec11c5b97",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/ingest\t0.341s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndStoreFailure": "fail",
+        "TestIngestRejectsInvalidBatchBeforeSaving": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:43: success: calls [{AB 1} {ABCDEFGHIJKL 601} {AB 18}], error <nil>"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestIngestOrderAndStoreFailure": "pass",
+        "TestIngestRejectsInvalidBatchBeforeSaving": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:65: unexpected Save for \"\""
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

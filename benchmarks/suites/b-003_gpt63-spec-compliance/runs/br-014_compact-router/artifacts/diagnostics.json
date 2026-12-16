@@ -1,0 +1,1607 @@
+{
+  "job01": {
+    "commands": [
+      [
+        "other",
+        0,
+        196
+      ],
+      [
+        "other",
+        0,
+        936
+      ],
+      [
+        "other",
+        0,
+        67
+      ],
+      [
+        "other",
+        0,
+        60
+      ]
+    ],
+    "output_bytes": {
+      "other": 1259
+    },
+    "first_filechange_after_responses": 4,
+    "proxy_through_first_filechange": 3550,
+    "responses": 6,
+    "first": 2371,
+    "later": 3727,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job02": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        9711
+      ],
+      [
+        "candidates",
+        0,
+        8226
+      ],
+      [
+        "requirements",
+        0,
+        2926
+      ],
+      [
+        "requirements",
+        0,
+        2938
+      ],
+      [
+        "requirements",
+        0,
+        5599
+      ],
+      [
+        "requirements",
+        0,
+        6386
+      ],
+      [
+        "requirements",
+        0,
+        3176
+      ],
+      [
+        "requirements",
+        0,
+        3864
+      ],
+      [
+        "requirements",
+        0,
+        3477
+      ],
+      [
+        "requirements",
+        0,
+        2250
+      ],
+      [
+        "guidance",
+        0,
+        3995
+      ],
+      [
+        "activate",
+        2,
+        1798
+      ],
+      [
+        "activate",
+        0,
+        1052
+      ],
+      [
+        "activate",
+        0,
+        35015
+      ],
+      [
+        "rehydrate",
+        0,
+        59365
+      ],
+      [
+        "guidance",
+        0,
+        18761
+      ],
+      [
+        "preflight",
+        0,
+        903
+      ],
+      [
+        "other",
+        0,
+        122
+      ],
+      [
+        "evidence",
+        0,
+        17187
+      ],
+      [
+        "other",
+        0,
+        222
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 32467,
+      "candidates": 8226,
+      "requirements": 30616,
+      "activate": 37865,
+      "rehydrate": 59365,
+      "preflight": 903,
+      "other": 344,
+      "evidence": 17187
+    },
+    "first_filechange_after_responses": 15,
+    "proxy_through_first_filechange": 31020,
+    "responses": 19,
+    "first": 3947,
+    "later": 31365,
+    "router_count": 15,
+    "router_bytes": 154162,
+    "card_count": 8,
+    "rehydrate_count": 1,
+    "activation_bytes": 53196,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 1
+  },
+  "job03": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        5221
+      ],
+      [
+        "other",
+        0,
+        1024
+      ],
+      [
+        "classify",
+        0,
+        607
+      ],
+      [
+        "candidates",
+        0,
+        17591
+      ],
+      [
+        "activate",
+        2,
+        1681
+      ],
+      [
+        "activate",
+        0,
+        1039
+      ],
+      [
+        "rehydrate",
+        0,
+        50036
+      ],
+      [
+        "rehydrate",
+        0,
+        394
+      ],
+      [
+        "guidance",
+        0,
+        4912
+      ],
+      [
+        "guidance",
+        0,
+        1878
+      ],
+      [
+        "preflight",
+        0,
+        886
+      ],
+      [
+        "other",
+        0,
+        91
+      ],
+      [
+        "evidence",
+        0,
+        1214
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 12011,
+      "other": 1115,
+      "classify": 607,
+      "candidates": 17591,
+      "activate": 2720,
+      "rehydrate": 50430,
+      "preflight": 886,
+      "evidence": 1214
+    },
+    "first_filechange_after_responses": 12,
+    "proxy_through_first_filechange": 24746,
+    "responses": 16,
+    "first": 3970,
+    "later": 25784,
+    "router_count": 8,
+    "router_bytes": 73448,
+    "card_count": 0,
+    "rehydrate_count": 2,
+    "activation_bytes": 50036,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 0
+  },
+  "job04": {
+    "commands": [
+      [
+        "guidance",
+        1,
+        10772
+      ],
+      [
+        "candidates",
+        0,
+        2572
+      ],
+      [
+        "candidates",
+        0,
+        4054
+      ],
+      [
+        "requirements",
+        0,
+        2905
+      ],
+      [
+        "requirements",
+        0,
+        2905
+      ],
+      [
+        "guidance",
+        0,
+        137
+      ],
+      [
+        "requirements",
+        0,
+        2917
+      ],
+      [
+        "guidance",
+        0,
+        163
+      ],
+      [
+        "requirements",
+        0,
+        5578
+      ],
+      [
+        "guidance",
+        0,
+        158
+      ],
+      [
+        "requirements",
+        0,
+        3307
+      ],
+      [
+        "guidance",
+        0,
+        203
+      ],
+      [
+        "requirements",
+        0,
+        2229
+      ],
+      [
+        "guidance",
+        0,
+        202
+      ],
+      [
+        "guidance",
+        0,
+        1303
+      ],
+      [
+        "guidance",
+        0,
+        1988
+      ],
+      [
+        "activate",
+        0,
+        14772
+      ],
+      [
+        "rehydrate",
+        0,
+        33161
+      ],
+      [
+        "preflight",
+        0,
+        539
+      ],
+      [
+        "preflight",
+        0,
+        539
+      ],
+      [
+        "guidance",
+        0,
+        3246
+      ],
+      [
+        "other",
+        0,
+        15
+      ],
+      [
+        "evidence",
+        0,
+        7773
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 18172,
+      "candidates": 6626,
+      "requirements": 19841,
+      "activate": 14772,
+      "rehydrate": 33161,
+      "preflight": 1078,
+      "other": 15,
+      "evidence": 7773
+    },
+    "first_filechange_after_responses": 14,
+    "proxy_through_first_filechange": 25853,
+    "responses": 18,
+    "first": 3941,
+    "later": 24353,
+    "router_count": 13,
+    "router_bytes": 83251,
+    "card_count": 6,
+    "rehydrate_count": 1,
+    "activation_bytes": 27585,
+    "modes": "governed",
+    "budget_errors": 0,
+    "retries": 1
+  },
+  "job05": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        6241
+      ],
+      [
+        "guidance",
+        0,
+        5335
+      ],
+      [
+        "classify",
+        0,
+        586
+      ],
+      [
+        "candidates",
+        0,
+        10402
+      ],
+      [
+        "activate",
+        0,
+        618
+      ],
+      [
+        "rehydrate",
+        0,
+        26460
+      ],
+      [
+        "preflight",
+        0,
+        496
+      ],
+      [
+        "other",
+        0,
+        12
+      ],
+      [
+        "other",
+        0,
+        3
+      ],
+      [
+        "evidence",
+        0,
+        883
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 11576,
+      "classify": 586,
+      "candidates": 10402,
+      "activate": 618,
+      "rehydrate": 26460,
+      "preflight": 496,
+      "other": 15,
+      "evidence": 883
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 12,
+    "first": 3939,
+    "later": 15622,
+    "router_count": 6,
+    "router_bytes": 39445,
+    "card_count": 0,
+    "rehydrate_count": 1,
+    "activation_bytes": 26460,
+    "modes": "governed",
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job06": {
+    "commands": [
+      [
+        "other",
+        1,
+        1288
+      ],
+      [
+        "other",
+        0,
+        2816
+      ],
+      [
+        "other",
+        0,
+        278
+      ]
+    ],
+    "output_bytes": {
+      "other": 4382
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 4,
+    "first": 2347,
+    "later": 3609,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job07": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        5924
+      ],
+      [
+        "candidates",
+        0,
+        18666
+      ],
+      [
+        "activate",
+        2,
+        2402
+      ],
+      [
+        "activate",
+        0,
+        1293
+      ],
+      [
+        "rehydrate",
+        0,
+        73937
+      ],
+      [
+        "guidance",
+        0,
+        205
+      ],
+      [
+        "guidance",
+        0,
+        1337
+      ],
+      [
+        "guidance",
+        0,
+        26936
+      ],
+      [
+        "preflight",
+        0,
+        1024
+      ],
+      [
+        "guidance",
+        0,
+        2395
+      ],
+      [
+        "guidance",
+        0,
+        64
+      ],
+      [
+        "guidance",
+        2,
+        248
+      ],
+      [
+        "evidence",
+        0,
+        1577
+      ],
+      [
+        "guidance",
+        0,
+        126
+      ],
+      [
+        "evidence",
+        0,
+        1577
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 37235,
+      "candidates": 18666,
+      "activate": 3695,
+      "rehydrate": 73937,
+      "preflight": 1024,
+      "evidence": 3154
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 19,
+    "first": 4090,
+    "later": 35478,
+    "router_count": 7,
+    "router_bytes": 100476,
+    "card_count": 0,
+    "rehydrate_count": 1,
+    "activation_bytes": 73937,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 0
+  },
+  "job08": {
+    "commands": [
+      [
+        "other",
+        0,
+        696
+      ],
+      [
+        "other",
+        0,
+        497
+      ],
+      [
+        "other",
+        0,
+        657
+      ],
+      [
+        "other",
+        0,
+        63
+      ]
+    ],
+    "output_bytes": {
+      "other": 1913
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 5,
+    "first": 2398,
+    "later": 4468,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job09": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        10414
+      ],
+      [
+        "candidates",
+        0,
+        7798
+      ],
+      [
+        "requirements",
+        0,
+        2928
+      ],
+      [
+        "requirements",
+        0,
+        2940
+      ],
+      [
+        "requirements",
+        0,
+        5601
+      ],
+      [
+        "requirements",
+        0,
+        6388
+      ],
+      [
+        "requirements",
+        0,
+        3178
+      ],
+      [
+        "requirements",
+        0,
+        3866
+      ],
+      [
+        "requirements",
+        0,
+        3479
+      ],
+      [
+        "requirements",
+        0,
+        2252
+      ],
+      [
+        "guidance",
+        0,
+        9220
+      ],
+      [
+        "activate",
+        2,
+        2625
+      ],
+      [
+        "activate",
+        0,
+        1052
+      ],
+      [
+        "activate",
+        0,
+        49827
+      ],
+      [
+        "rehydrate",
+        0,
+        86259
+      ],
+      [
+        "preflight",
+        0,
+        1149
+      ],
+      [
+        "other",
+        0,
+        474
+      ],
+      [
+        "other",
+        1,
+        1045
+      ],
+      [
+        "other",
+        0,
+        127
+      ],
+      [
+        "other",
+        0,
+        188
+      ],
+      [
+        "evidence",
+        0,
+        23720
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 19634,
+      "candidates": 7798,
+      "requirements": 30632,
+      "activate": 53504,
+      "rehydrate": 86259,
+      "preflight": 1149,
+      "other": 1834,
+      "evidence": 23720
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 21,
+    "first": 4015,
+    "later": 37464,
+    "router_count": 15,
+    "router_bytes": 203062,
+    "card_count": 8,
+    "rehydrate_count": 1,
+    "activation_bytes": 79510,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 1
+  },
+  "job10": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        5214
+      ],
+      [
+        "candidates",
+        0,
+        18529
+      ],
+      [
+        "classify",
+        0,
+        603
+      ],
+      [
+        "activate",
+        2,
+        1681
+      ],
+      [
+        "activate",
+        0,
+        1055
+      ],
+      [
+        "rehydrate",
+        0,
+        50036
+      ],
+      [
+        "guidance",
+        1,
+        2660
+      ],
+      [
+        "guidance",
+        0,
+        1821
+      ],
+      [
+        "preflight",
+        0,
+        824
+      ],
+      [
+        "other",
+        0,
+        158
+      ],
+      [
+        "evidence",
+        0,
+        1214
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 9695,
+      "candidates": 18529,
+      "classify": 603,
+      "activate": 2736,
+      "rehydrate": 50036,
+      "preflight": 824,
+      "other": 158,
+      "evidence": 1214
+    },
+    "first_filechange_after_responses": 11,
+    "proxy_through_first_filechange": 25071,
+    "responses": 15,
+    "first": 3968,
+    "later": 25014,
+    "router_count": 7,
+    "router_bytes": 73942,
+    "card_count": 0,
+    "rehydrate_count": 1,
+    "activation_bytes": 50036,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 0
+  },
+  "job11": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        9711
+      ],
+      [
+        "guidance",
+        0,
+        8237
+      ],
+      [
+        "guidance",
+        0,
+        1343
+      ],
+      [
+        "requirements",
+        0,
+        2926
+      ],
+      [
+        "requirements",
+        0,
+        2938
+      ],
+      [
+        "requirements",
+        0,
+        5599
+      ],
+      [
+        "requirements",
+        0,
+        6386
+      ],
+      [
+        "requirements",
+        0,
+        3176
+      ],
+      [
+        "requirements",
+        0,
+        3864
+      ],
+      [
+        "requirements",
+        0,
+        3477
+      ],
+      [
+        "requirements",
+        0,
+        2250
+      ],
+      [
+        "guidance",
+        0,
+        7261
+      ],
+      [
+        "activate",
+        2,
+        1798
+      ],
+      [
+        "activate",
+        0,
+        1052
+      ],
+      [
+        "activate",
+        0,
+        32765
+      ],
+      [
+        "rehydrate",
+        0,
+        59373
+      ],
+      [
+        "preflight",
+        0,
+        903
+      ],
+      [
+        "guidance",
+        0,
+        93
+      ],
+      [
+        "evidence",
+        0,
+        17178
+      ],
+      [
+        "other",
+        0,
+        1886
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 26645,
+      "requirements": 30616,
+      "activate": 35615,
+      "rehydrate": 59373,
+      "preflight": 903,
+      "evidence": 17178,
+      "other": 1886
+    },
+    "first_filechange_after_responses": 18,
+    "proxy_through_first_filechange": 30618,
+    "responses": 22,
+    "first": 4050,
+    "later": 31040,
+    "router_count": 14,
+    "router_bytes": 143685,
+    "card_count": 8,
+    "rehydrate_count": 1,
+    "activation_bytes": 53196,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 1
+  },
+  "job12": {
+    "commands": [
+      [
+        "other",
+        0,
+        385
+      ],
+      [
+        "other",
+        0,
+        938
+      ],
+      [
+        "other",
+        0,
+        1521
+      ],
+      [
+        "other",
+        0,
+        61
+      ]
+    ],
+    "output_bytes": {
+      "other": 2905
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 5,
+    "first": 2358,
+    "later": 3747,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job13": {
+    "commands": [
+      [
+        "guidance",
+        1,
+        10773
+      ],
+      [
+        "candidates",
+        0,
+        7349
+      ],
+      [
+        "guidance",
+        0,
+        3096
+      ],
+      [
+        "requirements",
+        0,
+        2905
+      ],
+      [
+        "requirements",
+        0,
+        2917
+      ],
+      [
+        "requirements",
+        0,
+        5578
+      ],
+      [
+        "requirements",
+        0,
+        3307
+      ],
+      [
+        "requirements",
+        0,
+        2229
+      ],
+      [
+        "requirements",
+        2,
+        65
+      ],
+      [
+        "other",
+        0,
+        247
+      ],
+      [
+        "guidance",
+        0,
+        5991
+      ],
+      [
+        "guidance",
+        0,
+        1015
+      ],
+      [
+        "activate",
+        0,
+        14756
+      ],
+      [
+        "guidance",
+        0,
+        6282
+      ],
+      [
+        "preflight",
+        0,
+        312
+      ],
+      [
+        "other",
+        0,
+        391
+      ],
+      [
+        "evidence",
+        0,
+        340
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 27157,
+      "candidates": 7349,
+      "requirements": 17001,
+      "other": 638,
+      "activate": 14756,
+      "preflight": 312,
+      "evidence": 340
+    },
+    "first_filechange_after_responses": 13,
+    "proxy_through_first_filechange": 28399,
+    "responses": 17,
+    "first": 3935,
+    "later": 26982,
+    "router_count": 10,
+    "router_bytes": 39758,
+    "card_count": 6,
+    "rehydrate_count": 0,
+    "activation_bytes": 27585,
+    "modes": "governed",
+    "budget_errors": 0,
+    "retries": 1
+  },
+  "job14": {
+    "commands": [
+      [
+        "other",
+        0,
+        1248
+      ],
+      [
+        "other",
+        0,
+        1016
+      ]
+    ],
+    "output_bytes": {
+      "other": 2264
+    },
+    "first_filechange_after_responses": 2,
+    "proxy_through_first_filechange": 3816,
+    "responses": 4,
+    "first": 2361,
+    "later": 3475,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job15": {
+    "commands": [
+      [
+        "guidance",
+        1,
+        6283
+      ],
+      [
+        "classify",
+        0,
+        604
+      ],
+      [
+        "candidates",
+        0,
+        10402
+      ],
+      [
+        "guidance",
+        1,
+        557
+      ],
+      [
+        "activate",
+        0,
+        3869
+      ],
+      [
+        "guidance",
+        0,
+        987
+      ],
+      [
+        "activate",
+        2,
+        65
+      ],
+      [
+        "activate",
+        0,
+        638
+      ],
+      [
+        "rehydrate",
+        0,
+        27585
+      ],
+      [
+        "preflight",
+        0,
+        539
+      ],
+      [
+        "guidance",
+        0,
+        6041
+      ],
+      [
+        "other",
+        0,
+        12
+      ],
+      [
+        "evidence",
+        0,
+        903
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 13868,
+      "classify": 604,
+      "candidates": 10402,
+      "activate": 4572,
+      "rehydrate": 27585,
+      "preflight": 539,
+      "other": 12,
+      "evidence": 903
+    },
+    "first_filechange_after_responses": 13,
+    "proxy_through_first_filechange": 20317,
+    "responses": 16,
+    "first": 3949,
+    "later": 18642,
+    "router_count": 8,
+    "router_bytes": 44605,
+    "card_count": 0,
+    "rehydrate_count": 1,
+    "activation_bytes": 27585,
+    "modes": "governed",
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job16": {
+    "commands": [
+      [
+        "other",
+        0,
+        1051
+      ],
+      [
+        "other",
+        0,
+        456
+      ],
+      [
+        "other",
+        0,
+        656
+      ],
+      [
+        "other",
+        0,
+        0
+      ],
+      [
+        "other",
+        0,
+        62
+      ],
+      [
+        "other",
+        0,
+        3635
+      ]
+    ],
+    "output_bytes": {
+      "other": 5860
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 7,
+    "first": 2371,
+    "later": 6890,
+    "router_count": 0,
+    "router_bytes": 0,
+    "card_count": 0,
+    "rehydrate_count": 0,
+    "activation_bytes": 0,
+    "modes": null,
+    "budget_errors": 0,
+    "retries": 0
+  },
+  "job17": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        5923
+      ],
+      [
+        "classify",
+        0,
+        591
+      ],
+      [
+        "candidates",
+        0,
+        17591
+      ],
+      [
+        "activate",
+        2,
+        2452
+      ],
+      [
+        "activate",
+        0,
+        1328
+      ],
+      [
+        "rehydrate",
+        0,
+        75823
+      ],
+      [
+        "rehydrate",
+        0,
+        5677
+      ],
+      [
+        "other",
+        0,
+        107
+      ],
+      [
+        "other",
+        0,
+        370
+      ],
+      [
+        "other",
+        0,
+        264
+      ],
+      [
+        "other",
+        0,
+        243
+      ],
+      [
+        "guidance",
+        0,
+        189
+      ],
+      [
+        "guidance",
+        0,
+        1473
+      ],
+      [
+        "guidance",
+        1,
+        89
+      ],
+      [
+        "guidance",
+        0,
+        1196
+      ],
+      [
+        "guidance",
+        0,
+        28895
+      ],
+      [
+        "preflight",
+        0,
+        1045
+      ],
+      [
+        "other",
+        0,
+        33
+      ],
+      [
+        "other",
+        0,
+        3430
+      ],
+      [
+        "other",
+        0,
+        62
+      ],
+      [
+        "other",
+        0,
+        672
+      ],
+      [
+        "evidence",
+        0,
+        1598
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 37765,
+      "classify": 591,
+      "candidates": 17591,
+      "activate": 3780,
+      "rehydrate": 81500,
+      "other": 5181,
+      "preflight": 1045,
+      "evidence": 1598
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 30,
+    "first": 4003,
+    "later": 40660,
+    "router_count": 8,
+    "router_bytes": 106105,
+    "card_count": 0,
+    "rehydrate_count": 2,
+    "activation_bytes": 75823,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 0
+  },
+  "job18": {
+    "commands": [
+      [
+        "guidance",
+        0,
+        10413
+      ],
+      [
+        "candidates",
+        1,
+        12576
+      ],
+      [
+        "guidance",
+        0,
+        1343
+      ],
+      [
+        "requirements",
+        0,
+        6388
+      ],
+      [
+        "requirements",
+        0,
+        2928
+      ],
+      [
+        "requirements",
+        0,
+        2940
+      ],
+      [
+        "requirements",
+        0,
+        5601
+      ],
+      [
+        "requirements",
+        0,
+        6388
+      ],
+      [
+        "requirements",
+        0,
+        3178
+      ],
+      [
+        "requirements",
+        0,
+        3866
+      ],
+      [
+        "requirements",
+        0,
+        3479
+      ],
+      [
+        "requirements",
+        0,
+        2252
+      ],
+      [
+        "guidance",
+        0,
+        8811
+      ],
+      [
+        "activate",
+        2,
+        2575
+      ],
+      [
+        "activate",
+        0,
+        1052
+      ],
+      [
+        "activate",
+        0,
+        46061
+      ],
+      [
+        "rehydrate",
+        0,
+        84812
+      ],
+      [
+        "preflight",
+        0,
+        1128
+      ],
+      [
+        "other",
+        0,
+        2488
+      ],
+      [
+        "other",
+        0,
+        95
+      ],
+      [
+        "other",
+        0,
+        740
+      ],
+      [
+        "other",
+        0,
+        281
+      ],
+      [
+        "other",
+        0,
+        3621
+      ],
+      [
+        "other",
+        0,
+        155
+      ],
+      [
+        "evidence",
+        0,
+        23162
+      ]
+    ],
+    "output_bytes": {
+      "guidance": 20567,
+      "candidates": 12576,
+      "requirements": 37020,
+      "activate": 49688,
+      "rehydrate": 84812,
+      "preflight": 1128,
+      "other": 7380,
+      "evidence": 23162
+    },
+    "first_filechange_after_responses": null,
+    "proxy_through_first_filechange": null,
+    "responses": 26,
+    "first": 4019,
+    "later": 42358,
+    "router_count": 16,
+    "router_bytes": 208386,
+    "card_count": 9,
+    "rehydrate_count": 1,
+    "activation_bytes": 78096,
+    "modes": "governed",
+    "budget_errors": 1,
+    "retries": 1
+  }
+}

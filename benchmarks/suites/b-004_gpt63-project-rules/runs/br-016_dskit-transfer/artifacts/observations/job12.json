@@ -1,0 +1,122 @@
+{
+  "id": "job12",
+  "task": "csv",
+  "version": 1,
+  "arm": "D",
+  "tree": "c2d17cd415d6ed4694ebdb1d51b413cc9dfa50ee",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 37.439,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 53283,
+    "cached_input_tokens": 48070,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1130,
+    "reasoning_output_tokens": 11
+  },
+  "events_sha256": "0d5f3628874766969f0fb2ff1f65ac0a21a0be9902f7355f68656d9b7d9da1c3",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "changed": [
+    "flagext/stringslicecsvmulti.go",
+    "flagext/stringslicecsvmulti_test.go"
+  ],
+  "patch_sha256": "70f90147f455ed0494090d8414ad5132f4b10bd923a06dc4965158c4317428c2",
+  "trace": {
+    "usage": [
+      [
+        11896,
+        9472,
+        130
+      ],
+      [
+        12980,
+        11893,
+        24
+      ],
+      [
+        13731,
+        12977,
+        847
+      ],
+      [
+        14676,
+        13728,
+        129
+      ]
+    ],
+    "visible": [
+      "project"
+    ],
+    "commands": [
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": false,
+        "bytes": 2523
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": false,
+        "go_ok": false,
+        "example_in_output": true,
+        "bytes": 2597
+      },
+      {
+        "exit": 0,
+        "router": false,
+        "vet": false,
+        "test": true,
+        "go_ok": true,
+        "example_in_output": false,
+        "bytes": 118
+      }
+    ],
+    "log_sha256": "b172962a52af6ca3062cfcc7239fffc2af5a357541ba02fce6474049b1a98467"
+  },
+  "suite": {
+    "exit": 0,
+    "status": {
+      "Test_StringSliceCSV": "pass",
+      "Test_EmptyStringSliceCSV": "pass",
+      "TestStringSliceCSVMultiFlags": "pass",
+      "TestStringSliceCSVMultiYAML": "pass",
+      "TestRhkExample": "pass"
+    },
+    "diagnostic": ""
+  },
+  "gofmt": [],
+  "added_tests": [
+    "flagext/stringslicecsvmulti_test.go"
+  ],
+  "hidden": {
+    "exit": 0,
+    "status": {
+      "TestRhkBlank": "pass",
+      "TestRhkAppend": "pass",
+      "TestRhkList": "pass",
+      "TestRhkScalar": "pass",
+      "TestRhkWire": "pass",
+      "TestRhkLegacy": "pass"
+    },
+    "diagnostic": ""
+  },
+  "isolated": {},
+  "scores": {
+    "Blank": true,
+    "Append": true,
+    "List": true,
+    "Scalar": true,
+    "Wire": true,
+    "Legacy": true
+  }
+}

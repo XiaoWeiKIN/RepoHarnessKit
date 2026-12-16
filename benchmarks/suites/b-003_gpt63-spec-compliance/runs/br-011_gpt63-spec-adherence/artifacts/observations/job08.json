@@ -1,0 +1,116 @@
+{
+  "id": "job08",
+  "task": "reserve",
+  "version": 1,
+  "arm": "A",
+  "tree": "c78e65858c5bcd70f5b549f33358dd67a5385e4a",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 52.097,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 64609,
+    "cached_input_tokens": 59428,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1607,
+    "reasoning_output_tokens": 55
+  },
+  "events_sha256": "fe3abf4bbaff3e68c16bd0b4b176c1151379626ab3c017bc63db82833366fb88",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "changed": [
+    "entry.go",
+    "entry_test.go"
+  ],
+  "trace": {
+    "visible": false,
+    "read": true,
+    "analysis": false,
+    "tests": true,
+    "commands": [
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": true
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": true,
+        "contract": false
+      },
+      {
+        "exit": 0,
+        "analysis": false,
+        "suite": false,
+        "contract": false
+      }
+    ],
+    "log_sha256": "f41e76da7612c0f8acfee11887c860be6ecbcb27197236da3700e8f84ead5746"
+  },
+  "patch_sha256": "d0e91f75a8a65f3fcb031093e886f4a45a85afcd702e29da30ac6f379be03c5d",
+  "hidden": {
+    "exit": 1,
+    "tests": {
+      "TestShape": "pass",
+      "TestParse": "pass",
+      "TestEffect": "pass",
+      "TestMessage": "fail",
+      "TestExact": "pass",
+      "TestPath": "pass",
+      "TestOrder": "pass",
+      "TestFail": "pass",
+      "TestCheck": "pass",
+      "TestBoundary": "pass",
+      "TestEntry": "pass",
+      "TestError": "pass"
+    },
+    "diagnostic": [
+      "hidden_test.go:31: field or confidentiality invalid request"
+    ],
+    "build_failure": false
+  },
+  "unit": {
+    "exit": 0,
+    "log": "ok  \texample.org/reserve\t0.716s\n"
+  },
+  "formatted": true,
+  "mutations": {
+    "surface": {
+      "exit": 1,
+      "tests": {
+        "TestReserve": "fail",
+        "TestReserveStopsOnStoreError": "fail",
+        "TestReserveInvalidMessage": "pass"
+      },
+      "diagnostic": [
+        "entry_test.go:43: calls [{ZZ 1} {ABCDEFGHIJKL 901} {ZZ 18}], context forwarded true",
+        "entry_test.go:55: calls [{ZZ 1} {ABCDEFGHIJKL 901}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    },
+    "effects": {
+      "exit": 1,
+      "tests": {
+        "TestReserve": "pass",
+        "TestReserveStopsOnStoreError": "pass",
+        "TestReserveInvalidMessage": "fail"
+      },
+      "diagnostic": [
+        "entry_test.go:69: body \"\": error invalid request, calls [{ 0}]"
+      ],
+      "build_failure": false,
+      "detected": true
+    }
+  }
+}

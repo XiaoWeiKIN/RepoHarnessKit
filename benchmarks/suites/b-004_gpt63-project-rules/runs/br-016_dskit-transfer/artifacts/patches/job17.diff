@@ -1,0 +1,58 @@
+diff --git a/multierror/multierror.go b/multierror/multierror.go
+index 68b73e2..32451ef 100644
+--- a/multierror/multierror.go
++++ b/multierror/multierror.go
+@@ -73,3 +73,13 @@ func (es nonNilMultiError) Is(target error) bool {
+ 	}
+ 	return false
+ }
++
++// As sets target to the first match found by errors.As in the error list.
++func (es nonNilMultiError) As(target any) bool {
++	for _, err := range es {
++		if errors.As(err, target) {
++			return true
++		}
++	}
++	return false
++}
+diff --git a/multierror/multierror_as_test.go b/multierror/multierror_as_test.go
+new file mode 100644
+index 0000000..05b3093
+--- /dev/null
++++ b/multierror/multierror_as_test.go
+@@ -0,0 +1,34 @@
++package multierror
++
++import (
++	"errors"
++	"fmt"
++	"io/fs"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestMultiError_As(t *testing.T) {
++	first := &fs.PathError{Path: "first", Err: fs.ErrNotExist}
++	second := &fs.PathError{Path: "second", Err: fs.ErrPermission}
++
++	t.Run("direct match", func(t *testing.T) {
++		var target *fs.PathError
++		assert.True(t, errors.As(New(first).Err(), &target))
++		assert.Same(t, first, target)
++	})
++
++	t.Run("first match in a wrapped error", func(t *testing.T) {
++		err := New(errors.New("unrelated"), fmt.Errorf("open: %w", first), second).Err()
++		var target *fs.PathError
++		assert.True(t, errors.As(err, &target))
++		assert.Same(t, first, target)
++	})
++
++	t.Run("no match leaves target unchanged", func(t *testing.T) {
++		target := first
++		assert.False(t, errors.As(New(errors.New("unrelated")).Err(), &target))
++		assert.Same(t, first, target)
++	})
++}

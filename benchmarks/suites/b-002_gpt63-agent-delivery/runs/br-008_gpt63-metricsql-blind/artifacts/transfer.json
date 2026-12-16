@@ -1,0 +1,482 @@
+{
+  "fold": {
+    "legacy": "ValueError: No known business domain",
+    "portable": {
+      "sources": [
+        {
+          "path": "lexer.go",
+          "line": 429,
+          "symbol": "isInfOrNaN"
+        },
+        {
+          "path": "parser.go",
+          "line": 2138,
+          "symbol": "needParens"
+        },
+        {
+          "path": "parser.go",
+          "line": 1965,
+          "symbol": "appendModifiers"
+        },
+        {
+          "path": "parser.go",
+          "line": 1900,
+          "symbol": "appendArgInParens"
+        },
+        {
+          "path": "parser.go",
+          "line": 1997,
+          "symbol": "appendModifiers"
+        }
+      ],
+      "docs": [
+        {
+          "path": "utils.go",
+          "line": 108,
+          "text": "// IsSupportedFunction returns true if funcName contains supported MetricsQL function"
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 87,
+          "text": "// Default returns left or right if left is NaN."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "README.md",
+          "line": 7,
+          "text": "Package metricsql implements [MetricsQL](https://docs.victoriametrics.com/metricsql/)"
+        },
+        {
+          "path": "README.md",
+          "line": 17,
+          "text": "// Now expr contains parsed MetricsQL as `*Expr` structs."
+        },
+        {
+          "path": "prettifier.go",
+          "line": 3,
+          "text": "// Prettify returns prettified representation of MetricsQL query q."
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 95,
+          "text": "// If returns left if right is not NaN. Otherwise NaN is returned."
+        }
+      ],
+      "tests": [
+        {
+          "path": "lexer_test.go",
+          "line": 363,
+          "name": "TestLexerSuccess",
+          "examples": [
+            [
+              408,
+              "s = `a+b or c % d and e unless f`"
+            ],
+            [
+              409,
+              "expectedTokens = []string{`a`, `+`, `b`, `or`, `c`, `%`, `d`, `and`, `e`, `unless`, `f`}"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              202,
+              "same(`NaN`)"
+            ],
+            [
+              76,
+              "// metricExpr with 'or'"
+            ]
+          ]
+        },
+        {
+          "path": "lexer_test.go",
+          "line": 101,
+          "name": "TestParsePositiveNumberSuccess",
+          "examples": [
+            [
+              122,
+              "f(\"NaN\", math.NaN())"
+            ],
+            [
+              108,
+              "if math.IsNaN(v) {"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 128,
+          "name": "TestOptimize",
+          "examples": [
+            [
+              149,
+              "// reserved words. See https://github.com/VictoriaMetrics/VictoriaMetrics/issues/4422"
+            ],
+            [
+              162,
+              "f(`foo or bar{x=\"y\"}`, `foo or bar{x=\"y\"}`)"
+            ]
+          ]
+        },
+        {
+          "path": "binary_op_test.go",
+          "line": 7,
+          "name": "TestIsBinaryOpSuccess",
+          "examples": [
+            [
+              14,
+              "f(\"and\")"
+            ],
+            [
+              15,
+              "f(\"AND\")"
+            ]
+          ]
+        }
+      ]
+    },
+    "pretest": {
+      "text": "Go · PASS\nTestIsBinaryOpSuccess pass\nTestLexerSuccess pass\nTestOptimize pass\nTestParsePositiveNumberSuccess pass\nTestParseSuccess pass",
+      "states": {
+        "TestIsBinaryOpSuccess": "pass",
+        "TestParsePositiveNumberSuccess": "pass",
+        "TestLexerSuccess": "pass",
+        "TestOptimize": "pass",
+        "TestParseSuccess": "pass"
+      },
+      "source": "527fd1326ada56f3698edba7250af4c9ead55f104340c41bbdfdb78633e6a8e2",
+      "ok": true,
+      "seconds": 1.251,
+      "stable": true
+    }
+  },
+  "format": {
+    "legacy": "ValueError: No known business domain",
+    "portable": {
+      "sources": [
+        {
+          "path": "prettifier.go",
+          "line": 4,
+          "symbol": "Prettify"
+        },
+        {
+          "path": "parser.go",
+          "line": 1578,
+          "symbol": "parseDuration"
+        },
+        {
+          "path": "parser.go",
+          "line": 1564,
+          "symbol": "parseOffset"
+        },
+        {
+          "path": "parser.go",
+          "line": 1550,
+          "symbol": "parseAtExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 439,
+          "symbol": "parseSingleExpr"
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "prettifier.go",
+          "line": 3,
+          "text": "// Prettify returns prettified representation of MetricsQL query q."
+        },
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1677,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "parser.go",
+          "line": 1662,
+          "text": "// Duration returns the duration from de in milliseconds."
+        },
+        {
+          "path": "README.md",
+          "line": 15,
+          "text": "// parse error"
+        }
+      ],
+      "tests": [
+        {
+          "path": "prettifier_test.go",
+          "line": 25,
+          "name": "TestPrettifyOkParseError",
+          "examples": [
+            [
+              29,
+              "// check prettify ok"
+            ],
+            [
+              31,
+              "result, err := Prettify(s)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 61,
+          "name": "TestPrettifySuccess",
+          "examples": [
+            [
+              65,
+              "result, err := Prettify(s)"
+            ],
+            [
+              74,
+              "result2, err := Prettify(result)"
+            ]
+          ]
+        },
+        {
+          "path": "prettifier_test.go",
+          "line": 8,
+          "name": "TestPrettifyError",
+          "examples": [
+            [
+              12,
+              "result, err := Prettify(s)"
+            ],
+            [
+              9,
+              "f := func(s string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              11,
+              "e, err := Parse(s)"
+            ],
+            [
+              8,
+              "another := func(s string, sExpected string) {"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 638,
+          "name": "TestParseError",
+          "examples": [
+            [
+              642,
+              "e, err := Parse(s)"
+            ],
+            [
+              639,
+              "f := func(s string) {"
+            ]
+          ]
+        }
+      ]
+    },
+    "pretest": {
+      "text": "Go · PASS\nTestParseError pass\nTestParseSuccess pass\nTestPrettifyError pass\nTestPrettifyOkParseError pass\nTestPrettifySuccess pass",
+      "states": {
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass",
+        "TestPrettifyError": "pass",
+        "TestPrettifyOkParseError": "pass",
+        "TestPrettifySuccess": "pass"
+      },
+      "source": "40265212968b0c68fb035e19b29d1c4c01e34d48e27d9a47be68feeeead9000d",
+      "ok": true,
+      "seconds": 0.91,
+      "stable": true
+    }
+  },
+  "branches": {
+    "legacy": "ValueError: No known business domain",
+    "portable": {
+      "sources": [
+        {
+          "path": "parser.go",
+          "line": 1734,
+          "symbol": "parseMetricExpr"
+        },
+        {
+          "path": "optimizer.go",
+          "line": 334,
+          "symbol": "getLabelFiltersWithoutMetricName"
+        },
+        {
+          "path": "parser.go",
+          "line": 2466,
+          "symbol": "isMetricNameFilter"
+        },
+        {
+          "path": "parser.go",
+          "line": 1394,
+          "symbol": "parseLabelFilterExpr"
+        },
+        {
+          "path": "parser.go",
+          "line": 2365,
+          "symbol": "mustGetMetricName"
+        }
+      ],
+      "docs": [
+        {
+          "path": "parser.go",
+          "line": 269,
+          "text": "// parseWithExpr parses `WITH (withArgExpr...) expr`."
+        },
+        {
+          "path": "parser.go",
+          "line": 1697,
+          "text": "// parseIdentExpr parses expressions starting with `ident` token."
+        },
+        {
+          "path": "parser.go",
+          "line": 438,
+          "text": "// parseSingleExpr parses non-binaryOp expressions."
+        },
+        {
+          "path": "parser.go",
+          "line": 10,
+          "text": "// Parse parses MetricsQL query s. // // All the `WITH` expressions are expanded in the returned Expr. // // MetricsQL is backwards-compatible with PromQL."
+        },
+        {
+          "path": "binaryop/funcs.go",
+          "line": 124,
+          "text": "// Or return the first non-NaN item. If both left and right are NaN, it returns NaN."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 345,
+          "text": "// // e must be a part of binary operation - either left or right. // // For example, if e contains `foo + sum(bar)` and commonFilters={x=\"y\"}, // then the returned expression will contain `foo{x=\"y\"} + sum(bar)`. // The `{x=\"y\"}` cannot be pusehd down to `sum(bar)`, since this may change binary operation results."
+        },
+        {
+          "path": "optimizer.go",
+          "line": 302,
+          "text": "// TrimFiltersByGroupModifier trims lfs by the specified be.GroupModifier.Op (e.g. on() or ignoring()). // // The following cases are possible: // - It returns lfs as is if be doesn't contain any group modifier // - It returns only filters specified in on() // - It drops filters specified inside ignoring()"
+        }
+      ],
+      "tests": [
+        {
+          "path": "optimizer_test.go",
+          "line": 68,
+          "name": "TestGetCommonLabelFilters",
+          "examples": [
+            [
+              87,
+              "f(`{__name__=\"foo\"}`, `{}`)"
+            ],
+            [
+              88,
+              "f(`{__name__=~\"bar\"}`, `{}`)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 642,
+          "name": "TestParseError",
+          "examples": [
+            [
+              679,
+              "f(`{\"foo\", __name__=\"bar\"}`)"
+            ],
+            [
+              646,
+              "e, err := Parse(s)"
+            ]
+          ]
+        },
+        {
+          "path": "parser_test.go",
+          "line": 7,
+          "name": "TestParseSuccess",
+          "examples": [
+            [
+              128,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ],
+            [
+              129,
+              "another(`{__name__=\"a\",bar=\"baz\" or __name__=\"a\" or __name__=\"a\"}`, `a{bar=\"baz\"}`)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 7,
+          "name": "TestPushdownBinaryOpFilters",
+          "examples": [
+            [
+              10,
+              "e, err := Parse(q)"
+            ],
+            [
+              12,
+              "t.Fatalf(\"unexpected error in Parse(%s): %s\", q, err)"
+            ]
+          ]
+        },
+        {
+          "path": "optimizer_test.go",
+          "line": 128,
+          "name": "TestOptimize",
+          "examples": [
+            [
+              177,
+              "f(`{x=\"y\",__name__=\"a\"} + {a=\"b\"}`, `a{a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ],
+            [
+              178,
+              "f(`{x=\"y\",__name__=~\"a|b\"} + {a=\"b\"}`, `{__name__=~\"a|b\",a=\"b\",x=\"y\"} + {a=\"b\",x=\"y\"}`)"
+            ]
+          ]
+        }
+      ]
+    },
+    "pretest": {
+      "text": "Go · PASS\nTestGetCommonLabelFilters pass\nTestOptimize pass\nTestParseError pass\nTestParseSuccess pass\nTestPushdownBinaryOpFilters pass",
+      "states": {
+        "TestPushdownBinaryOpFilters": "pass",
+        "TestGetCommonLabelFilters": "pass",
+        "TestOptimize": "pass",
+        "TestParseSuccess": "pass",
+        "TestParseError": "pass"
+      },
+      "source": "e257a359b230490a15723ce4a60517e18c1be49f7e658de2fc6d04e511ab99e1",
+      "ok": true,
+      "seconds": 0.91,
+      "stable": true
+    }
+  }
+}

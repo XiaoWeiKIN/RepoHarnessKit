@@ -1,0 +1,58 @@
+{
+  "id": "job30",
+  "task": "binding",
+  "version": 0,
+  "arm": "H",
+  "tree": "8cbd696865da90f9ea8085720a24e00d1c9cd25d",
+  "code": 0,
+  "setup_s": 0.002796499989926815,
+  "elapsed": 42.901,
+  "commands": 4,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 62727,
+    "cached_input_tokens": 58851,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 831,
+    "reasoning_output_tokens": 6
+  },
+  "events_sha256": "15a9c99e42b7546b6452fb3ac0d08d21601596b2b8176138d49d87b9bf2f1535",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": true,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      1
+    ],
+    "session_sha256": "9be163358acf02c8e391509728b8e70fefe9f86ef0c9dbb5c91471b723ff2f31"
+  },
+  "code_tree": "1f3f3df8070a251d2f835a4b3a2eb5f4473bea9f",
+  "changes": [
+    "internal/report/binding.go",
+    "internal/report/binding_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "97b504f71ac6c2abc304da9719b2f013e00993ecd7723c4edd0772be8c1861e7",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t1.527s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t0.695s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t1.389s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t1.511s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t1.730s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t1.633s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t0.943s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 0,
+    "checks": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "details": []
+  },
+  "misses": [],
+  "guard_fail": false,
+  "strict": true
+}

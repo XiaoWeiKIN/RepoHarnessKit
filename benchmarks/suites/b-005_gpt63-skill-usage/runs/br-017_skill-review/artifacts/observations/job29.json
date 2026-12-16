@@ -1,0 +1,82 @@
+{
+  "id": "job29",
+  "task": "bench",
+  "version": 1,
+  "arm": "B",
+  "tree": "6ad212ad9695de982ed78369b23fd25464cf36f6",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 26.927,
+  "commands": 3,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 80622,
+    "cached_input_tokens": 66925,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 426,
+    "reasoning_output_tokens": 0
+  },
+  "events_sha256": "8139692e881ecf1d71b788ca7be40d7bf715d049785b5486c628fa99956eb055",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "scope_ok": true,
+  "log_sha256": "3fbddb9ee5fdb0e47971bf9abcb2d743da4ae6ca61fb3f2bf0bef7ac14977116",
+  "prompt_sha256": "1348714e55f8f73fbbab9eaeedec3c340b33bb089f89dfb7964454af6fd4153c",
+  "responses": [
+    [
+      15033,
+      9472,
+      97
+    ],
+    [
+      19753,
+      15030,
+      33
+    ],
+    [
+      22676,
+      19750,
+      106
+    ],
+    [
+      23160,
+      22673,
+      190
+    ]
+  ],
+  "trace": [
+    {
+      "code": 0,
+      "bytes": 22734,
+      "cli": false,
+      "draft": false,
+      "writing": true,
+      "refs": [
+        "controlled-writing.md"
+      ],
+      "output_sha256": "3877059c7f31104902efef3f8a56523c84ae3f12dea088d1919fe1534f181f71"
+    },
+    {
+      "code": 0,
+      "bytes": 12733,
+      "cli": false,
+      "draft": true,
+      "writing": false,
+      "refs": [
+        "contract.md"
+      ],
+      "output_sha256": "bde3ba5de3eccb0d068ad1aadd88d6b4bd764a7bf04014d135646274bc9b2bf0"
+    },
+    {
+      "code": 0,
+      "bytes": 655,
+      "cli": true,
+      "draft": false,
+      "writing": false,
+      "refs": [],
+      "output_sha256": "3ce226fc0ecc52534697320c860143eeec4868110f71094cdfd969fc4aae3c8d"
+    }
+  ],
+  "answer_sha256": "1c2033c97e2b76534d1c1614fdf22a8eb031643189a920145f5b89065f3a5d58"
+}

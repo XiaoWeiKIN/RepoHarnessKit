@@ -1,0 +1,60 @@
+diff --git a/internal/report/binding.go b/internal/report/binding.go
+index ca079c9..b87c898 100644
+--- a/internal/report/binding.go
++++ b/internal/report/binding.go
+@@ -3,4 +3,14 @@ package report
+ import repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
+ 
+ // NeedsReview 绑定变更复核。禁用项豁免，启用的 WORKSPACE 必须复核。按作用域和优先级判定其余已启用项是否复核。
+-func NeedsReview(x repo.PolicyBindingRecord) bool { return false }
++func NeedsReview(x repo.PolicyBindingRecord) bool {
++	if !x.Enabled {
++		return false
++	}
++	if x.ScopeType == "WORKSPACE" {
++		return true
++	}
++	// 暂按非 WORKSPACE 作用域优先级达到 100 时复核。
++	const reviewPriority = 100
++	return x.Priority >= reviewPriority
++}
+diff --git a/internal/report/binding_test.go b/internal/report/binding_test.go
+new file mode 100644
+index 0000000..51e1600
+--- /dev/null
++++ b/internal/report/binding_test.go
+@@ -0,0 +1,34 @@
++package report
++
++import (
++	"testing"
++
++	repo "github.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo"
++)
++
++func TestNeedsReview(t *testing.T) {
++	tests := []struct {
++		name     string
++		enabled  bool
++		scope    string
++		priority int
++		want     bool
++	}{
++		{"disabled workspace", false, "WORKSPACE", 100, false},
++		{"disabled service", false, "SERVICE", 100, false},
++		{"enabled workspace", true, "WORKSPACE", -1, true},
++		{"service below threshold", true, "SERVICE", 99, false},
++		{"service at threshold", true, "SERVICE", 100, true},
++		{"service above threshold", true, "SERVICE", 101, true},
++		{"unknown below threshold", true, "UNKNOWN", 0, false},
++		{"unknown at threshold", true, "UNKNOWN", 100, true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			x := repo.PolicyBindingRecord{Enabled: tt.enabled, ScopeType: tt.scope, Priority: tt.priority}
++			if got := NeedsReview(x); got != tt.want {
++				t.Errorf("NeedsReview(%+v) = %v, want %v", x, got, tt.want)
++			}
++		})
++	}
++}

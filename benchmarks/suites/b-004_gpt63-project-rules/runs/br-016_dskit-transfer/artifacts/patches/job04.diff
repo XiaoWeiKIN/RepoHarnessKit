@@ -1,0 +1,51 @@
+diff --git a/ring/shard/shard.go b/ring/shard/shard.go
+index 26d6955..f53d5f2 100644
+--- a/ring/shard/shard.go
++++ b/ring/shard/shard.go
+@@ -29,13 +29,23 @@ func ShuffleShardSeed(identifier, zone string) int64 {
+ // ShuffleShardExpectedInstancesPerZone returns the number of instances that should be selected for each
+ // zone when zone-aware replication is enabled. The algorithm expects the shard size to be divisible
+ // by the number of zones, in order to have nodes balanced across zones. If it's not, we do round up.
++// A shard size of math.MaxInt means unlimited instances in every zone.
+ func ShuffleShardExpectedInstancesPerZone(shardSize, numZones int) int {
++	if shardSize == math.MaxInt {
++		return math.MaxInt
++	}
++
+ 	return int(math.Ceil(float64(shardSize) / float64(numZones)))
+ }
+ 
+ // ShuffleShardExpectedInstances returns the total number of instances that should be selected for a given
+ // tenant. If zone-aware replication is disabled, the input numZones should be 1.
+ func ShuffleShardExpectedInstances(shardSize, numZones int) int {
++	// Multiplying the unlimited value by the number of zones would overflow.
++	if shardSize == math.MaxInt {
++		return math.MaxInt
++	}
++
+ 	return ShuffleShardExpectedInstancesPerZone(shardSize, numZones) * numZones
+ }
+ 
+diff --git a/ring/shard/maxint_test.go b/ring/shard/maxint_test.go
+new file mode 100644
+index 0000000..084c46b
+--- /dev/null
++++ b/ring/shard/maxint_test.go
+@@ -0,0 +1,17 @@
++package shard
++
++import (
++	"math"
++	"testing"
++)
++
++func TestShuffleShardExpectedInstancesPerZoneMaxInt(t *testing.T) {
++	for _, zones := range []int{1, 2, 3} {
++		if got := ShuffleShardExpectedInstancesPerZone(math.MaxInt, zones); got != math.MaxInt {
++			t.Errorf("with %d zones, got %d per zone, want %d", zones, got, math.MaxInt)
++		}
++		if got := ShuffleShardExpectedInstances(math.MaxInt, zones); got != math.MaxInt {
++			t.Errorf("with %d zones, got %d total, want %d", zones, got, math.MaxInt)
++		}
++	}
++}

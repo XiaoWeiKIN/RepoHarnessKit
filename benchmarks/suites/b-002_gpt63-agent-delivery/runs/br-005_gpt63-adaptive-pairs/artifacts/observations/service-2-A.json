@@ -1,0 +1,46 @@
+{
+  "id": "service-2-A",
+  "tree": "ab377852ae3c47bed10a835df79dbda5fda4ddc9",
+  "code": 0,
+  "wall_s": 30.429,
+  "usage": {
+    "input_tokens": 67461,
+    "cached_input_tokens": 62339,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 620,
+    "reasoning_output_tokens": 0
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 4,
+  "events_sha256": "9bd6afc86ead988d5b2f0e4cbf0527fae22ad199c6213047356e3861de4cecc7",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M internal/policy/policy.go\n M internal/policy/policy_test.go",
+  "other": [],
+  "go_changes": {
+    "internal/policy/policy.go": "32bcb48f447589df3c9744de36a03dbb3854108507555c8478a1121abbb3cb7b",
+    "internal/policy/policy_test.go": "3f06d1a31078c7e5110af2e17c9cdf19f311035baeb2ce8e5fc9c6e400bacade"
+  },
+  "scope": true,
+  "format": {
+    "exit": 0,
+    "output": ""
+  },
+  "submitted": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.236s\n"
+  },
+  "reverted": {
+    "exit": 1,
+    "output": "--- FAIL: TestSelectorScopesAndCanonicalHash (0.00s)\n    --- FAIL: TestSelectorScopesAndCanonicalHash/SERVICE/checkoutdev (0.00s)\n        policy_test.go:33: selector match: SERVICE {Environment:dev ServiceName:checkout InstanceUID:}\n    --- FAIL: TestSelectorScopesAndCanonicalHash/SERVICE/checkoutPROD (0.00s)\n        policy_test.go:33: selector match: SERVICE {Environment:PROD ServiceName:checkout InstanceUID:}\nFAIL\nFAIL\tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.387s\nFAIL\n"
+  },
+  "caught": 1,
+  "hidden": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t0.320s\n"
+  },
+  "accepted": true
+}

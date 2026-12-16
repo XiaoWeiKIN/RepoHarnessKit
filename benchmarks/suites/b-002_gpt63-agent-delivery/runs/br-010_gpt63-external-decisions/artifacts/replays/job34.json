@@ -1,0 +1,41 @@
+{
+  "id": "job34",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "b31869a0c3b822f2a62835f1bf0aa0a366327e2780b6dc01947f582335f2dc9f"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "b28d51086bf12e4f4bdc7ea27eda837fe2652db1cc3d2edd3cf4837b25de0902"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "852722439f8913fe2cad7f8d00e56138286946d74ce0ee2a9a5c0e571e7d2d55"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestForwardEvent"
+      ],
+      "digest": "0580a1678f410e0c4b0ca655974529154e6fa03f3231f09d5e2ebd32693a7e04"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

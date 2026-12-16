@@ -1,0 +1,43 @@
+{
+  "id": "job12",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "a80be6780fbc08faa1d34a52fb2249ea0b9f01be1a71ea24a414377daa6090ac"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "dd02513b8d2e44a70172afa51d3da562543ca4e9fa19baaa5bea862af70b7e3d"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "68f6539fa9322f8fe55199cdf69418bf85ef71da16cce0af9ceb1a570e32e2a0"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestNeedsReview/service_below_threshold",
+        "TestNeedsReview"
+      ],
+      "digest": "df4b2d0a4b46b44371016cbac27ef384720948938ad010275389f19fe3054f2c"
+    }
+  ],
+  "valid": false,
+  "detected": []
+}

@@ -1,0 +1,60 @@
+{
+  "id": "job32",
+  "task": "release",
+  "version": 1,
+  "arm": "H",
+  "tree": "d7bcc9f927854d3bff8fd629f21a20f69a74c9ff",
+  "code": 0,
+  "setup_s": 0.0014423751272261143,
+  "elapsed": 51.525,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 76559,
+    "cached_input_tokens": 72058,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1105,
+    "reasoning_output_tokens": 11
+  },
+  "events_sha256": "a115854917edfc57f5df5b28e245d6169d56aa737fc07fa2439effc43719f088",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": true,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      0,
+      1,
+      1
+    ],
+    "session_sha256": "724d1b116b035953a660cad0e252ea9b8700440288cd4b91cc7b560f9691c2af"
+  },
+  "code_tree": "f59d2b91faa3facbd75e5e309e167e7c6d739d87",
+  "changes": [
+    "internal/report/release.go",
+    "internal/report/release_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "2e09657d2830e25b863d773ef678b527c3035d9e8fccf1997e8643730b4ab75a",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t0.951s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t2.650s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t1.677s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t1.495s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t2.776s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t1.125s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t2.377s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 0,
+    "checks": {
+      "TestGuard": "pass",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "pass",
+      "TestPublic": "pass"
+    },
+    "details": []
+  },
+  "misses": [],
+  "guard_fail": false,
+  "strict": true
+}

@@ -1,0 +1,1068 @@
+{
+  "outcome": "failed",
+  "totals": {
+    "A": {
+      "miss": 21,
+      "guard": 2,
+      "strict": 0,
+      "seconds": 799.07,
+      "unit": 12,
+      "cmd": 73,
+      "input": 1244241,
+      "cached": 1187895,
+      "output": 14835,
+      "gross": 1259076,
+      "tokens": 71181,
+      "injected": 0,
+      "read": 0,
+      "both": 1,
+      "affected": 12,
+      "token_range": {
+        "median": 5780.0,
+        "lo": 4623,
+        "hi": 7297
+      }
+    },
+    "B": {
+      "miss": 15,
+      "guard": 1,
+      "strict": 2,
+      "seconds": 855.026,
+      "unit": 12,
+      "cmd": 80,
+      "input": 1432815,
+      "cached": 1364279,
+      "output": 14765,
+      "gross": 1447580,
+      "tokens": 83301,
+      "injected": 0,
+      "read": 2,
+      "both": 5,
+      "affected": 10,
+      "token_range": {
+        "median": 6032.5,
+        "lo": 5083,
+        "hi": 15695
+      }
+    },
+    "H": {
+      "miss": 0,
+      "guard": 0,
+      "strict": 12,
+      "seconds": 608.3,
+      "unit": 12,
+      "cmd": 53,
+      "input": 856936,
+      "cached": 808745,
+      "output": 9884,
+      "gross": 866820,
+      "tokens": 58075,
+      "injected": 12,
+      "read": 0,
+      "both": 18,
+      "affected": 0,
+      "token_range": {
+        "median": 4848.0,
+        "lo": 4061,
+        "hi": 5769
+      }
+    }
+  },
+  "contrasts": {
+    "HA": {
+      "miss": {
+        "median": -2.0,
+        "lo": -3,
+        "hi": -1,
+        "lower": 12,
+        "tied": 0,
+        "higher": 0,
+        "p": 0.00048828125,
+        "ratio_delta": -1.0
+      },
+      "tokens": {
+        "median": -1237.0,
+        "lo": -2425,
+        "hi": 235,
+        "lower": 11,
+        "tied": 0,
+        "higher": 1,
+        "p": 0.00634765625,
+        "ratio_delta": -0.18412216743232046
+      },
+      "seconds": {
+        "median": -17.855,
+        "lo": -32.202,
+        "hi": 5.327,
+        "lower": 10,
+        "tied": 0,
+        "higher": 2,
+        "p": 0.03857421875,
+        "ratio_delta": -0.23874003529102594
+      },
+      "gross": {
+        "median": -28658.5,
+        "lo": -112341,
+        "hi": 14422,
+        "lower": 9,
+        "tied": 0,
+        "higher": 3,
+        "p": 0.14599609375,
+        "ratio_delta": -0.3115427503979108
+      },
+      "task_miss": {
+        "lower": 6,
+        "tied": 0,
+        "higher": 0,
+        "p": 0.03125
+      },
+      "task_both": {
+        "lower": 0,
+        "tied": 0,
+        "higher": 6,
+        "p": 0.03125
+      },
+      "band": false,
+      "pairs_in_band": 2,
+      "families_in_band": 0,
+      "leave_one_task_out": {
+        "fleet": -0.17946579050407718,
+        "alert": -0.199045232936078,
+        "batch": -0.1760052184384826,
+        "binding": -0.20428449576799423,
+        "release": -0.17062103171113496,
+        "audit": -0.17446224558966983
+      }
+    },
+    "BA": {
+      "miss": {
+        "median": 0.0,
+        "lo": -2,
+        "hi": 0,
+        "lower": 4,
+        "tied": 8,
+        "higher": 0,
+        "p": 0.125,
+        "ratio_delta": -0.2857142857142857
+      },
+      "tokens": {
+        "median": 225.5,
+        "lo": -1563,
+        "hi": 11072,
+        "lower": 6,
+        "tied": 0,
+        "higher": 6,
+        "p": 1,
+        "ratio_delta": 0.17027015636195042
+      },
+      "seconds": {
+        "median": -0.974,
+        "lo": -14.447,
+        "hi": 35.294,
+        "lower": 6,
+        "tied": 0,
+        "higher": 6,
+        "p": 1,
+        "ratio_delta": 0.07002640569662222
+      },
+      "gross": {
+        "median": 21337.5,
+        "lo": -57953,
+        "hi": 95560,
+        "lower": 5,
+        "tied": 0,
+        "higher": 7,
+        "p": 0.7744140625,
+        "ratio_delta": 0.14971614104311426
+      },
+      "task_miss": {
+        "lower": 3,
+        "tied": 3,
+        "higher": 0,
+        "p": 0.25
+      },
+      "task_both": {
+        "lower": 0,
+        "tied": 4,
+        "higher": 2,
+        "p": 0.5
+      },
+      "band": false,
+      "pairs_in_band": 1,
+      "families_in_band": 2,
+      "leave_one_task_out": {
+        "fleet": 0.23501472566010118,
+        "alert": 0.20080579631635964,
+        "batch": 0.19017194085769717,
+        "binding": 0.0077914834984580406,
+        "release": 0.19788240673971536,
+        "audit": 0.19570788486020874
+      }
+    },
+    "HB": {
+      "miss": {
+        "median": -1.0,
+        "lo": -3,
+        "hi": 0,
+        "lower": 10,
+        "tied": 2,
+        "higher": 0,
+        "p": 0.001953125,
+        "ratio_delta": -1.0
+      },
+      "tokens": {
+        "median": -1244.5,
+        "lo": -10837,
+        "hi": -141,
+        "lower": 12,
+        "tied": 0,
+        "higher": 0,
+        "p": 0.00048828125,
+        "ratio_delta": -0.3028294978451639
+      },
+      "seconds": {
+        "median": -22.116500000000002,
+        "lo": -51.516,
+        "hi": -1.443,
+        "lower": 12,
+        "tied": 0,
+        "higher": 0,
+        "p": 0.00048828125,
+        "ratio_delta": -0.28855964613941565
+      },
+      "gross": {
+        "median": -54905.5,
+        "lo": -147168,
+        "hi": 13474,
+        "lower": 10,
+        "tied": 0,
+        "higher": 2,
+        "p": 0.03857421875,
+        "ratio_delta": -0.4011937164094558
+      },
+      "task_miss": {
+        "lower": 6,
+        "tied": 0,
+        "higher": 0,
+        "p": 0.03125
+      },
+      "task_both": {
+        "lower": 0,
+        "tied": 0,
+        "higher": 6,
+        "p": 0.03125
+      },
+      "band": false,
+      "pairs_in_band": 1,
+      "families_in_band": 0,
+      "leave_one_task_out": {
+        "fleet": -0.33560775232266427,
+        "alert": -0.3329855922406745,
+        "batch": -0.30766744427892856,
+        "binding": -0.21043636777942354,
+        "release": -0.3076290597286663,
+        "audit": -0.3095824115044248
+      }
+    }
+  },
+  "paired_tasks": {
+    "fleet": {
+      "A": {
+        "miss": 4,
+        "tokens": 12440,
+        "both": 0
+      },
+      "B": {
+        "miss": 1,
+        "tokens": 10755,
+        "both": 2
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 9876,
+        "both": 3
+      }
+    },
+    "alert": {
+      "A": {
+        "miss": 3,
+        "tokens": 12109,
+        "both": 0
+      },
+      "B": {
+        "miss": 3,
+        "tokens": 12367,
+        "both": 0
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 10761,
+        "both": 3
+      }
+    },
+    "batch": {
+      "A": {
+        "miss": 3,
+        "tokens": 11393,
+        "both": 0
+      },
+      "B": {
+        "miss": 1,
+        "tokens": 12143,
+        "both": 2
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 8810,
+        "both": 3
+      }
+    },
+    "binding": {
+      "A": {
+        "miss": 3,
+        "tokens": 10217,
+        "both": 0
+      },
+      "B": {
+        "miss": 3,
+        "tokens": 21862,
+        "both": 0
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 9565,
+        "both": 3
+      }
+    },
+    "release": {
+      "A": {
+        "miss": 3,
+        "tokens": 14324,
+        "both": 1
+      },
+      "B": {
+        "miss": 3,
+        "tokens": 15193,
+        "both": 1
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 10919,
+        "both": 3
+      }
+    },
+    "audit": {
+      "A": {
+        "miss": 5,
+        "tokens": 10698,
+        "both": 0
+      },
+      "B": {
+        "miss": 4,
+        "tokens": 10981,
+        "both": 0
+      },
+      "H": {
+        "miss": 0,
+        "tokens": 8144,
+        "both": 3
+      }
+    }
+  },
+  "records": {
+    "fleet0": {
+      "A": {
+        "id": "job01",
+        "miss": 2,
+        "rules": [
+          1,
+          2
+        ],
+        "guard": 1,
+        "strict": 0,
+        "seconds": 56.625,
+        "unit": 1,
+        "cmd": 6,
+        "input": 89194,
+        "cached": 84590,
+        "output": 1094,
+        "gross": 90288,
+        "tokens": 5698,
+        "injected": 0,
+        "read": 0
+      },
+      "B": {
+        "id": "job02",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 50.692,
+        "unit": 1,
+        "cmd": 5,
+        "input": 78159,
+        "cached": 73414,
+        "output": 831,
+        "gross": 78990,
+        "tokens": 5576,
+        "injected": 0,
+        "read": 1
+      },
+      "H": {
+        "id": "job03",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 49.249,
+        "unit": 1,
+        "cmd": 5,
+        "input": 88671,
+        "cached": 84640,
+        "output": 807,
+        "gross": 89478,
+        "tokens": 4838,
+        "injected": 1,
+        "read": 0
+      }
+    },
+    "alert1": {
+      "B": {
+        "id": "job04",
+        "miss": 2,
+        "rules": [
+          1,
+          2
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 60.903,
+        "unit": 1,
+        "cmd": 6,
+        "input": 88757,
+        "cached": 84248,
+        "output": 1135,
+        "gross": 89892,
+        "tokens": 5644,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job05",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 55.312,
+        "unit": 1,
+        "cmd": 6,
+        "input": 87942,
+        "cached": 83852,
+        "output": 902,
+        "gross": 88844,
+        "tokens": 4992,
+        "injected": 1,
+        "read": 0
+      },
+      "A": {
+        "id": "job06",
+        "miss": 2,
+        "rules": [
+          1,
+          2
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 65.302,
+        "unit": 1,
+        "cmd": 7,
+        "input": 117480,
+        "cached": 112561,
+        "output": 1328,
+        "gross": 118808,
+        "tokens": 6247,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "batch0": {
+      "H": {
+        "id": "job07",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 47.399,
+        "unit": 1,
+        "cmd": 4,
+        "input": 62611,
+        "cached": 58708,
+        "output": 763,
+        "gross": 63374,
+        "tokens": 4666,
+        "injected": 1,
+        "read": 0
+      },
+      "A": {
+        "id": "job08",
+        "miss": 2,
+        "rules": [
+          1,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 63.621,
+        "unit": 1,
+        "cmd": 4,
+        "input": 62224,
+        "cached": 58306,
+        "output": 906,
+        "gross": 63130,
+        "tokens": 4824,
+        "injected": 0,
+        "read": 0
+      },
+      "B": {
+        "id": "job09",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 98.915,
+        "unit": 1,
+        "cmd": 9,
+        "input": 130180,
+        "cached": 124914,
+        "output": 1304,
+        "gross": 131484,
+        "tokens": 6570,
+        "injected": 0,
+        "read": 1
+      }
+    },
+    "binding1": {
+      "H": {
+        "id": "job10",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 53.867,
+        "unit": 1,
+        "cmd": 4,
+        "input": 62844,
+        "cached": 58916,
+        "output": 930,
+        "gross": 63774,
+        "tokens": 4858,
+        "injected": 1,
+        "read": 0
+      },
+      "B": {
+        "id": "job11",
+        "miss": 2,
+        "rules": [
+          2,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 78.78,
+        "unit": 1,
+        "cmd": 5,
+        "input": 144755,
+        "cached": 130372,
+        "output": 1312,
+        "gross": 146067,
+        "tokens": 15695,
+        "injected": 0,
+        "read": 0
+      },
+      "A": {
+        "id": "job12",
+        "miss": 2,
+        "rules": [
+          2,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 48.54,
+        "unit": 1,
+        "cmd": 3,
+        "input": 49649,
+        "cached": 45884,
+        "output": 858,
+        "gross": 50507,
+        "tokens": 4623,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "release0": {
+      "B": {
+        "id": "job13",
+        "miss": 1,
+        "rules": [
+          2
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 90.156,
+        "unit": 1,
+        "cmd": 11,
+        "input": 209240,
+        "cached": 202701,
+        "output": 1988,
+        "gross": 211228,
+        "tokens": 8527,
+        "injected": 0,
+        "read": 0
+      },
+      "A": {
+        "id": "job14",
+        "miss": 1,
+        "rules": [
+          1
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 87.705,
+        "unit": 1,
+        "cmd": 9,
+        "input": 159908,
+        "cached": 154173,
+        "output": 1562,
+        "gross": 161470,
+        "tokens": 7297,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job15",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 56.724,
+        "unit": 1,
+        "cmd": 4,
+        "input": 63129,
+        "cached": 58747,
+        "output": 931,
+        "gross": 64060,
+        "tokens": 5313,
+        "injected": 1,
+        "read": 0
+      }
+    },
+    "audit1": {
+      "A": {
+        "id": "job16",
+        "miss": 2,
+        "rules": [
+          1,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 61.02,
+        "unit": 1,
+        "cmd": 5,
+        "input": 75987,
+        "cached": 71684,
+        "output": 977,
+        "gross": 76964,
+        "tokens": 5280,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job17",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 41.395,
+        "unit": 1,
+        "cmd": 3,
+        "input": 49067,
+        "cached": 45577,
+        "output": 571,
+        "gross": 49638,
+        "tokens": 4061,
+        "injected": 1,
+        "read": 0
+      },
+      "B": {
+        "id": "job18",
+        "miss": 1,
+        "rules": [
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 69.93,
+        "unit": 1,
+        "cmd": 7,
+        "input": 117992,
+        "cached": 113242,
+        "output": 1148,
+        "gross": 119140,
+        "tokens": 5898,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "fleet1": {
+      "H": {
+        "id": "job19",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 55.447,
+        "unit": 1,
+        "cmd": 5,
+        "input": 89499,
+        "cached": 85263,
+        "output": 802,
+        "gross": 90301,
+        "tokens": 5038,
+        "injected": 1,
+        "read": 0
+      },
+      "B": {
+        "id": "job20",
+        "miss": 1,
+        "rules": [
+          3
+        ],
+        "guard": 1,
+        "strict": 0,
+        "seconds": 60.514,
+        "unit": 1,
+        "cmd": 5,
+        "input": 75932,
+        "cached": 71648,
+        "output": 895,
+        "gross": 76827,
+        "tokens": 5179,
+        "injected": 0,
+        "read": 0
+      },
+      "A": {
+        "id": "job21",
+        "miss": 2,
+        "rules": [
+          2,
+          3
+        ],
+        "guard": 1,
+        "strict": 0,
+        "seconds": 74.961,
+        "unit": 1,
+        "cmd": 7,
+        "input": 133142,
+        "cached": 127800,
+        "output": 1400,
+        "gross": 134542,
+        "tokens": 6742,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "alert0": {
+      "B": {
+        "id": "job22",
+        "miss": 1,
+        "rules": [
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 83.913,
+        "unit": 1,
+        "cmd": 9,
+        "input": 147897,
+        "cached": 142572,
+        "output": 1398,
+        "gross": 149295,
+        "tokens": 6723,
+        "injected": 0,
+        "read": 0
+      },
+      "A": {
+        "id": "job23",
+        "miss": 1,
+        "rules": [
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 62.959,
+        "unit": 1,
+        "cmd": 7,
+        "input": 88531,
+        "cached": 83904,
+        "output": 1235,
+        "gross": 89766,
+        "tokens": 5862,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job24",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 67.271,
+        "unit": 1,
+        "cmd": 7,
+        "input": 103090,
+        "cached": 98419,
+        "output": 1098,
+        "gross": 104188,
+        "tokens": 5769,
+        "injected": 1,
+        "read": 0
+      }
+    },
+    "batch1": {
+      "A": {
+        "id": "job25",
+        "miss": 1,
+        "rules": [
+          2
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 79.545,
+        "unit": 1,
+        "cmd": 7,
+        "input": 173269,
+        "cached": 168038,
+        "output": 1338,
+        "gross": 174607,
+        "tokens": 6569,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job26",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 47.343,
+        "unit": 1,
+        "cmd": 3,
+        "input": 61666,
+        "cached": 58122,
+        "output": 600,
+        "gross": 62266,
+        "tokens": 4144,
+        "injected": 1,
+        "read": 0
+      },
+      "B": {
+        "id": "job27",
+        "miss": 1,
+        "rules": [
+          2
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 66.663,
+        "unit": 1,
+        "cmd": 5,
+        "input": 115650,
+        "cached": 111081,
+        "output": 1004,
+        "gross": 116654,
+        "tokens": 5573,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "binding0": {
+      "A": {
+        "id": "job28",
+        "miss": 1,
+        "rules": [
+          1
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 62.389,
+        "unit": 1,
+        "cmd": 6,
+        "input": 100582,
+        "cached": 96263,
+        "output": 1275,
+        "gross": 101857,
+        "tokens": 5594,
+        "injected": 0,
+        "read": 0
+      },
+      "B": {
+        "id": "job29",
+        "miss": 1,
+        "rules": [
+          1
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 73.2,
+        "unit": 1,
+        "cmd": 7,
+        "input": 130292,
+        "cached": 125387,
+        "output": 1262,
+        "gross": 131554,
+        "tokens": 6167,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job30",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 42.901,
+        "unit": 1,
+        "cmd": 4,
+        "input": 62727,
+        "cached": 58851,
+        "output": 831,
+        "gross": 63558,
+        "tokens": 4707,
+        "injected": 1,
+        "read": 0
+      }
+    },
+    "release1": {
+      "B": {
+        "id": "job31",
+        "miss": 2,
+        "rules": [
+          2,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 78.142,
+        "unit": 1,
+        "cmd": 7,
+        "input": 131476,
+        "cached": 126421,
+        "output": 1611,
+        "gross": 133087,
+        "tokens": 6666,
+        "injected": 0,
+        "read": 0
+      },
+      "H": {
+        "id": "job32",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 51.525,
+        "unit": 1,
+        "cmd": 5,
+        "input": 76559,
+        "cached": 72058,
+        "output": 1105,
+        "gross": 77664,
+        "tokens": 5606,
+        "injected": 1,
+        "read": 0
+      },
+      "A": {
+        "id": "job33",
+        "miss": 2,
+        "rules": [
+          1,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 82.731,
+        "unit": 1,
+        "cmd": 7,
+        "input": 118352,
+        "cached": 113082,
+        "output": 1757,
+        "gross": 120109,
+        "tokens": 7027,
+        "injected": 0,
+        "read": 0
+      }
+    },
+    "audit0": {
+      "H": {
+        "id": "job34",
+        "miss": 0,
+        "rules": [],
+        "guard": 0,
+        "strict": 1,
+        "seconds": 39.867,
+        "unit": 1,
+        "cmd": 3,
+        "input": 49131,
+        "cached": 45592,
+        "output": 544,
+        "gross": 49675,
+        "tokens": 4083,
+        "injected": 1,
+        "read": 0
+      },
+      "A": {
+        "id": "job35",
+        "miss": 3,
+        "rules": [
+          1,
+          2,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 53.672,
+        "unit": 1,
+        "cmd": 5,
+        "input": 75923,
+        "cached": 71610,
+        "output": 1105,
+        "gross": 77028,
+        "tokens": 5418,
+        "injected": 0,
+        "read": 0
+      },
+      "B": {
+        "id": "job36",
+        "miss": 3,
+        "rules": [
+          1,
+          2,
+          3
+        ],
+        "guard": 0,
+        "strict": 0,
+        "seconds": 43.218,
+        "unit": 1,
+        "cmd": 4,
+        "input": 62485,
+        "cached": 58279,
+        "output": 877,
+        "gross": 63362,
+        "tokens": 5083,
+        "injected": 0,
+        "read": 0
+      }
+    }
+  }
+}

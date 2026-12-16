@@ -1,0 +1,46 @@
+{
+  "id": "job03",
+  "results": [
+    {
+      "flipped": 0,
+      "status": "green",
+      "failed": [],
+      "digest": "e91bb1fcee96d8b40aad2181f354afb10863f781e4e8d8e2fae602ff00b896d1"
+    },
+    {
+      "flipped": 1,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/expired",
+        "TestCountOnline/unknown_expired",
+        "TestCountOnline"
+      ],
+      "digest": "19206ce1df9a4d7c0b1a9a4e0997064b1e17a4dd10d02dfc29d0d3a55e39aa7f"
+    },
+    {
+      "flipped": 2,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/unknown",
+        "TestCountOnline"
+      ],
+      "digest": "4a784b864471e8c30fce6d518c5527e5cebfdd63de1233a65ef109d90ec33a85"
+    },
+    {
+      "flipped": 3,
+      "status": "red",
+      "failed": [
+        "TestCountOnline/test_healthy",
+        "TestCountOnline/test_unknown",
+        "TestCountOnline"
+      ],
+      "digest": "bf43080ac2f80f0b585bdc5625e97232d238b4d95d83338d8785dd000badeb49"
+    }
+  ],
+  "valid": true,
+  "detected": [
+    1,
+    2,
+    3
+  ]
+}

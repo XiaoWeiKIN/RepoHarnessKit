@@ -1,0 +1,3 @@
+{
+  "text": "{\"verdicts\":\"100101\",\"findings\":[\"用户已明确指出误解，最新评审轮无快照且未交接，符合 amend-current-round 的适用条件。\",\"review_ready 仅表示内容成熟度，研究仍为 active，未满足 concluded 门禁。\",\"“继续”不构成结束授权，须由用户或 Research Owner 明确授权具体结论并留存授权依据。\",\"已有里程碑快照时须保留原记录，通过 new-round 开展纠正。\",\"封存后不得改写原研究，新证据须另建关联 Research。\",\"实测 evidence-ref 核验通过，Manifest 的 SHA-256 摘要与所给原始结果一致。\"]}"
+}

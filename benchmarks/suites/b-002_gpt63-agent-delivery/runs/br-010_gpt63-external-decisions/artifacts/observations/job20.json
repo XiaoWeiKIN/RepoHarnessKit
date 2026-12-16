@@ -1,0 +1,66 @@
+{
+  "id": "job20",
+  "task": "fleet",
+  "version": 1,
+  "arm": "B",
+  "tree": "3666afa5ade3e3f480ca5ea131cc5a8f0b2797f0",
+  "code": 0,
+  "setup_s": 0,
+  "elapsed": 60.514,
+  "commands": 5,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "usage": {
+    "input_tokens": 75932,
+    "cached_input_tokens": 71648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 895,
+    "reasoning_output_tokens": 30
+  },
+  "events_sha256": "1e0a680197b32bb5cdf80c282cd0a4718acbf832d781ac49f91d83ef6b935800",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "view": {
+    "guide_visible": false,
+    "decision_in_output": false,
+    "docs_command": false,
+    "go_test_exit": [
+      1,
+      0,
+      1
+    ],
+    "session_sha256": "ae6c572f4af9b1f0b453bae8a1981f8967e2f1dd83f3196043633b6e7f4fdd6d"
+  },
+  "code_tree": "afc314d59f77bc4143a6f56762167295624f17e7",
+  "changes": [
+    "internal/report/fleet.go",
+    "internal/report/fleet_test.go"
+  ],
+  "in_scope": true,
+  "test_changed": true,
+  "patch_sha256": "e7b2869c5a6f6fad9da4577fd573083bc68c6160dc05c98117cc1e75c8d8e9fc",
+  "unit": {
+    "exit": 0,
+    "log": "ok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/server\t2.402s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/cmd/testagent\t2.048s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/appconfig\t2.362s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/auth\t2.912s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/config\t2.491s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/policy\t2.798s\nok  \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/report\t2.629s\n?   \tgithub.com/XiaoWeiKIN/apm-control-plane/internal/storage/gormrepo\t[no test files]\n"
+  },
+  "hidden": {
+    "exit": 1,
+    "checks": {
+      "TestGuard": "fail",
+      "TestRule1": "pass",
+      "TestRule2": "pass",
+      "TestRule3": "fail",
+      "TestPublic": "pass"
+    },
+    "details": [
+      "hidden_test.go:18: sample 2 got true",
+      "hidden_test.go:47: sample 0 got false",
+      "hidden_test.go:50: sample 1 got false"
+    ]
+  },
+  "misses": [
+    3
+  ],
+  "guard_fail": true,
+  "strict": false
+}

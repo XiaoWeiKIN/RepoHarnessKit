@@ -1,0 +1,57 @@
+{
+  "id": "branches-2-A",
+  "tree": "2d1dd501d4a9611f2b9d8f0d7852119d625006c7",
+  "code": 0,
+  "wall_s": 118.365,
+  "usage": {
+    "input_tokens": 335840,
+    "cached_input_tokens": 311003,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3974,
+    "reasoning_output_tokens": 313
+  },
+  "reported_models": [
+    "gpt-6.3-astra"
+  ],
+  "commands": 12,
+  "events_sha256": "0ccc0b264bbbcc53879fbae52cbc5dfa2cb59451e6d66bb9caa9d914bc73c9e6",
+  "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+  "modes": [],
+  "activated": [],
+  "status": "M lexer.go\n M parser.go\n M parser_test.go\n M prettifier.go",
+  "leak_markers": [],
+  "confirmed": true,
+  "complete": true,
+  "changes": {
+    "lexer.go": "ac0695e8983d5cd452bbfb655346b86775268b160cf91158f7bfe4f4068ede72",
+    "parser.go": "c7cd3faf3b944067d71bd2a25b281c6d5bdbeea5c43a81c26cb97e2e3257def9",
+    "parser_test.go": "0655b6528f5c3e5db15bfd1c22ece1a287ed47ebad7c12432fac27ad6b20aedf",
+    "prettifier.go": "dceded2f9d630d9275aa1e9280b9215cffe1439b5a24306fe37ff39a24385d25"
+  },
+  "tests_changed": [
+    "parser_test.go"
+  ],
+  "scope_ok": true,
+  "unit": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.250s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "future": {
+    "exit": 0,
+    "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.400s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+  },
+  "values": [
+    "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+    "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+    "{__name__=\"cpu\" or __name__!=\"mem\"}",
+    "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+    "x{a=\"b\" or a=\"c\"}",
+    "#error",
+    "up{zone=\"east\" or zone=\"west\"}"
+  ],
+  "residual_probes": [],
+  "regressions": [],
+  "missed": 0,
+  "accepted": true
+}

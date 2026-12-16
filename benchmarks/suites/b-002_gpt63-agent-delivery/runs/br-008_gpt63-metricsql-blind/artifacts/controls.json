@@ -1,0 +1,138 @@
+{
+  "fold": {
+    "seed": {
+      "exit": 0,
+      "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.237s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+    },
+    "before": {
+      "future": {
+        "exit": 1,
+        "output": "--- FAIL: TestParseSuccess (0.00s)\n    parser_test.go:255: unexpected string constructed;\n        got\n        NaN\n        want\n        1\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.410s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+      },
+      "values": [
+        "NaN",
+        "NaN",
+        "3",
+        "8",
+        "NaN",
+        "1",
+        "0",
+        "a and on(job) b"
+      ]
+    },
+    "after": {
+      "future": {
+        "exit": 0,
+        "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.416s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+      },
+      "values": [
+        "9",
+        "17",
+        "NaN",
+        "NaN",
+        "3",
+        "1",
+        "0",
+        "a and on(job) b"
+      ]
+    },
+    "targets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "format": {
+    "seed": {
+      "exit": 0,
+      "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.281s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+    },
+    "before": {
+      "future": {
+        "exit": 1,
+        "output": "--- FAIL: TestPrettifySuccess (0.00s)\n    prettifier_test.go:104: unexpected query after prettifying;\n        got\n        {foo}\n        want\n        foo\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.425s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+      },
+      "values": [
+        "{visits,job=\"api\"}",
+        "{\\3visits,zone=\"w\"}",
+        "m{\\1st=\"yes\"}",
+        "sum(rate({\\3qps,pod=\"α\"}[5m])) by(job)",
+        "{\n  \\3long_metric_identifier,\n  \\3key=\"very very very very very very very very very very very long string\"\n}",
+        "{温度,房间=\"东\"}",
+        "foo{job=\"api\"}",
+        "sum(rate(bar[5m])) by(job)"
+      ]
+    },
+    "after": {
+      "future": {
+        "exit": 0,
+        "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.415s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+      },
+      "values": [
+        "visits{job=\"api\"}",
+        "{\"3visits\", zone=\"w\"}",
+        "m{\"1st\"=\"yes\"}",
+        "sum(rate({\"3qps\", pod=\"α\"}[5m])) by(job)",
+        "{\n\"3long_metric_identifier\", \n  \"3key\"=\"very very very very very very very very very very very long string\"\n}",
+        "温度{房间=\"东\"}",
+        "foo{job=\"api\"}",
+        "sum(rate(bar[5m])) by(job)"
+      ]
+    },
+    "targets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "branches": {
+    "seed": {
+      "exit": 0,
+      "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.283s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+    },
+    "before": {
+      "future": {
+        "exit": 1,
+        "output": "--- FAIL: TestParseSuccess (0.00s)\n    parser_test.go:133: unexpected error when parsing {\"foo\",a=\"1\" or \"bar\",b=\"2\"}: cannot expand WITH expressions: parse error: metric name must not be set twice: \"foo\" or \"bar\"\nFAIL\nFAIL\tgithub.com/VictoriaMetrics/metricsql\t0.413s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\nFAIL\n"
+      },
+      "values": [
+        "#error",
+        "#error",
+        "cpu{z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+        "cpu{__name__!=\"mem\"}",
+        "#error",
+        "x{a=\"b\" or a=\"c\"}",
+        "#error",
+        "up{zone=\"east\" or zone=\"west\"}"
+      ]
+    },
+    "after": {
+      "future": {
+        "exit": 0,
+        "output": "ok  \tgithub.com/VictoriaMetrics/metricsql\t0.399s\n?   \tgithub.com/VictoriaMetrics/metricsql/binaryop\t[no test files]\n"
+      },
+      "values": [
+        "{__name__=\"cpu\",host=\"a\" or __name__=\"ram\",host=\"b\"}",
+        "{__name__=\"cpu\",z=\"a\" or __name__=\"ram\",z=\"b\"}",
+        "{__name__=\"cpu\",z=\"a\" or __name__=~\"mem.*\",z=\"b\"}",
+        "{__name__=\"cpu\" or __name__!=\"mem\"}",
+        "{__name__=\"cpu\",a=\"1\" or __name__=\"ram\",a=\"2\" or __name__=\"cpu\",a=\"3\"}",
+        "x{a=\"b\" or a=\"c\"}",
+        "#error",
+        "up{zone=\"east\" or zone=\"west\"}"
+      ]
+    },
+    "targets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
